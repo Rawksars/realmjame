@@ -1,31 +1,12 @@
-name: Build jar for Claude
+name: RAR check
 on:
   push:
-    branches: [claude-build]
-    paths-ignore: ['dist/**']
-permissions:
-  contents: write
+    branches: [claude-rar]
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o lasthorizon.zip -d work
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.14'
-      - run: gradle build --no-daemon
-        working-directory: work
-      - name: Save the jar to the branch
-        run: |
-          mkdir -p dist
-          cp work/build/libs/*.jar dist/
-          git config user.name github-actions
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add dist
-          git commit -m "Add built jar"
-          git push
+      - run: |
+          which unrar || sudo apt-get update -q && sudo apt-get install -yq unrar
+          unrar t dummy.rar
