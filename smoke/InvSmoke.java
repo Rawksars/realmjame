@@ -61,7 +61,7 @@ public class InvSmoke {
             if (mc.screen instanceof TitleScreen && ++wait > 40) {
                 started = true;
                 mc.createWorldOpenFlows().createFreshLevel("smoke",
-                        new LevelSettings("smoke", GameType.SURVIVAL, false, Difficulty.EASY, true, new GameRules(), WorldDataConfiguration.DEFAULT),
+                        new LevelSettings("smoke", GameType.CREATIVE, false, Difficulty.EASY, true, new GameRules(), WorldDataConfiguration.DEFAULT),
                         new WorldOptions(1234L, true, false), WorldPresets::createNormalWorldDimensions, mc.screen);
             }
             return;
@@ -73,172 +73,110 @@ public class InvSmoke {
         mc.player.yBodyRot = yaw;
         mc.player.yHeadRot = yaw;
         var server = mc.getSingleplayerServer();
-        if (t == 20) {
-            cmd("gamerule doMobSpawning false");
-            cmd("time set 6000");
-            cmd("xp add @s 200 levels");
-            cmd("jr gold 100000");
-            cmd("effect give @s night_vision 600 0 true");
-            cmd("effect give @s resistance 600 4 true");
-            cmd("give @s diamond_sword");
-            cmd("give @s jamesrealm:perfect_jasper_gemstone 2");
-            cmd("give @s jamesrealm:rough_ruby_gemstone 12");
-            cmd("item replace entity @s weapon.offhand with iron_sword");
-        }
-        if (t == 60) server.execute(() -> {
+        if (t == 20) { cmd("gamerule doMobSpawning false"); cmd("time set 6000"); cmd("effect give @s night_vision 900 0 true"); mc.options.fov().set(85); }
+        if (t > 30 && t < 1400) mc.player.getAbilities().flying = true;
+        // the two show-piece mines, built into solid ground
+        if (t == 40) { mc.options.hideGui = true; cmd("tp @s 200 -8 0"); yaw = -90; pitch = 0; }
+        if (t == 90) cmd("jr lapisquarry");
+        if (t == 100) { cmd("tp @s 207 -3 -6"); yaw = -67; pitch = 14; }
+        if (t == 240) shot("a_lapis");
+        if (t == 245) { cmd("tp @s 228 -5 -9"); yaw = 45; pitch = 6; }
+        if (t == 320) shot("b_lapis_other");
+        if (t == 330) { cmd("tp @s 320 -44 0"); yaw = -90; pitch = 0; }
+        if (t == 380) cmd("jr diamondreserve");
+        if (t == 390) { cmd("tp @s 327 -39 -6"); yaw = -67; pitch = 14; }
+        if (t == 530) shot("c_diamond");
+        if (t == 535) { cmd("tp @s 348 -41 -9"); yaw = 45; pitch = 6; }
+        if (t == 610) shot("d_diamond_other");
+        if (t == 615) server.execute(() -> {
             var p = p(server);
-            var level = p.serverLevel();
-            int cx = p.chunkPosition().x, cz = p.chunkPosition().z;
-            int spawners = 0, chests = 0, crystals = 0, mithril = 0, lanterns = 0;
-            for (int x = cx - 6; x <= cx + 6; x++)
-                for (int z = cz - 6; z <= cz + 6; z++) {
-                    var chunk = level.getChunk(x, z);
-                    var at = new net.minecraft.core.BlockPos.MutableBlockPos();
-                    for (int dx = 0; dx < 16; dx++) for (int dz = 0; dz < 16; dz++) for (int y = -59; y < 60; y++) {
-                        var st = chunk.getBlockState(at.set(x * 16 + dx, y, z * 16 + dz));
-                        if (st.getBlock() instanceof Mines.TreasureChest) { chests++; chest = at.immutable(); }
-                        else if (st.is(net.minecraft.world.level.block.Blocks.SPAWNER)) {
-                            var be = level.getBlockEntity(at.immutable());
-                            if (be != null && be.saveWithoutMetadata(level.registryAccess()).toString().contains("jr_mine")) { spawners++; mines.add(at.immutable()); }
-                        } else if (Gems.CRYSTALS.values().stream().anyMatch(c -> st.is(c.get()))) crystals++;
-                        else if (st.is(Mines.MITHRIL_ORE.get())) mithril++;
-                        else if (st.is(net.minecraft.world.level.block.Blocks.LANTERN)) lanterns++;
-                    }
-                }
-            System.out.println("SHOT world spawners=" + spawners + " chests=" + chests + " crystals=" + crystals + " mithril=" + mithril + " lanterns=" + lanterns);
-            for (var m : mines) System.out.println("SHOT mine at " + m.toShortString());
-            var key = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("jamesrealm", "flawed_ruby");
-            System.out.println("SHOT recipe " + server.getRecipeManager().byKey(key).isPresent());
+            for (var m : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(32)))
+                System.out.println("SHOT miner " + m.getName().getString());
         });
-        if (t == 100) server.execute(() -> {
-            var p = p(server);
-            var v = EntityType.VILLAGER.spawn(p.serverLevel(), p.blockPosition().offset(3, 0, 0), MobSpawnType.EVENT);
-            var v2 = EntityType.VILLAGER.spawn(p.serverLevel(), p.blockPosition().offset(3, 0, 1), MobSpawnType.EVENT);
-        });
-        if (t == 220) server.execute(() -> {
-            var p = p(server);
-            var smiths = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, p.getBoundingBox().inflate(16),
-                    v -> v.getVillagerData().getProfession() == Blacksmith.SMITH.get());
-            System.out.println("SHOT smiths=" + smiths.size());
-            if (!smiths.isEmpty()) { var v = smiths.get(0); v.setNoAi(true); p.interactOn(v, net.minecraft.world.InteractionHand.MAIN_HAND); Blacksmith.open(p); }
-        });
-        if (t == 260) send("smith:punch:" + find("diamond_sword"));
-        if (t == 270) send("smith:punch:" + find("diamond_sword"));
-        if (t == 300 && mc.screen != null) { var sc = mc.screen; int i = find("diamond_sword");
-            sc.mouseClicked(sc.width / 2 - 100 + 19 + i * 18 + 8, Math.max(2, sc.height / 2 - 118) + 210 + 8, 0); }
-        if (t == 320) { shot("a_smith"); mc.setScreen(null); }
-        if (t == 330) server.execute(() -> {
-            var p = p(server);
-            var sword = p.getInventory().getItem(0);
-            var menu = new net.minecraft.world.inventory.AnvilMenu(99, p.getInventory(), net.minecraft.world.inventory.ContainerLevelAccess.create(p.serverLevel(), p.blockPosition()));
-            menu.getSlot(0).set(sword.copy());
-            var gem = p.getInventory().getItem(findServer(p, "perfect_jasper_gemstone")).copy();
-            menu.getSlot(1).set(gem);
-            menu.createResult();
-            var out = menu.getSlot(2).getItem();
-            System.out.println("SHOT anvil gems=" + Gems.gems(out) + " str " + Gear.item(sword, Stat.STRENGTH) + " -> " + Gear.item(out, Stat.STRENGTH));
-            if (!out.isEmpty()) p.getInventory().setItem(0, out.copy());
-        });
-        if (t == 350) mc.player.getInventory().selected = 0;
-        if (t == 370) mc.setScreen(new InventoryScreen(mc.player));
-        if (t == 380) { var sc = mc.screen; shot("b_inventory"); mc.setScreen(null); }
-        if (t == 430) server.execute(() -> {
-            var p = p(server);
-            Data.of(p).putDouble("CRIT_CHANCE", 0);
-            var sword = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
-            Forge.bonus(sword);
-            p.getInventory().setItem(0, sword.copy());
-        });
-        if (t == 480 || t == 500) {
-            final boolean off = t == 500;
-            server.execute(() -> {
-                var p = p(server);
-                var sword = p.getInventory().getItem(0).copy();
-                if (off) p.getInventory().offhand.set(0, sword);
-                var mob = EntityType.IRON_GOLEM.spawn(p.serverLevel(), p.blockPosition().offset(0, 0, 2), MobSpawnType.EVENT);
-                mob.setNoAi(true);
-                float before = mob.getHealth();
-                if (off) Dual.strike(p, mob.getId()); else p.attack(mob);
-                System.out.println("SHOT hit " + (off ? "offhand " : "mainhand ") + (before - mob.getHealth()) + " sword=" + sword.getComponents().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
-                        + " str=" + Gear.total(p, Stat.STRENGTH) + " mainAfter=" + p.getMainHandItem() + " offAfter=" + p.getOffhandItem());
-                mob.discard();
-            });
-        }
-        if (t == 520 && !mines.isEmpty()) {
-            var m = mines.get(0);
-            cmd("tp @s " + (m.getX() - 6) + " " + (m.getY() + 1) + " " + (m.getZ() + 5) + " -90 12");
-            yaw = -90; pitch = 12;
-        }
-        if (t == 640) { mc.options.hideGui = true; mc.options.fov().set(90); }
-        if (t == 660) shot("c_mine");
-        if (t == 665) yaw = -135;
-        if (t == 700) { shot("d_mine_side"); }
-        if (t == 710) server.execute(() -> {
-            var p = p(server);
-            for (var m : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(20)))
-                System.out.println("SHOT miner " + m.getName().getString() + " head=" + m.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD));
-        });
-        if (t == 720 && chest != null) {
-            cmd("tp @s " + (chest.getX() - 2) + " " + (chest.getY() + 1) + " " + chest.getZ() + " -90 30");
-            yaw = -90; pitch = 30;
-        }
-        if (t == 800) shot("e_chest");
-        if (t == 810 && mines.size() > 1) {
-            var m = mines.get(mines.size() - 1);
-            cmd("tp @s " + (m.getX() + 7) + " " + (m.getY() + 1) + " " + (m.getZ() + 4) + " 90 8");
-            yaw = 90; pitch = 8;
-        }
-        if (t == 920) shot("f_mine_other");
-        if (t == 930) { mc.options.hideGui = false; mc.options.fov().set(70); server.execute(() -> {
-            var p = p(server);
-            var level = p.serverLevel();
+        // ordinary caves, one per theme we can find
+        if (t == 620) server.execute(() -> {
+            var level = p(server).serverLevel();
+            int[][] places = {{0, 0}, {1500, 1500}, {-2000, 700}, {3000, -2500}, {-3500, -3500}, {5000, 2000}};
             var at = new net.minecraft.core.BlockPos.MutableBlockPos();
-            for (int x = -520; x < -300 && cave == null; x++) for (int z = -160; z < 40 && cave == null; z++) for (int y = 0; y < 40; y++) {
-                if (!level.getBlockState(at.set(x, y, z)).is(net.minecraft.world.level.block.Blocks.LANTERN)) continue;
-                if (mines.stream().anyMatch(m -> m.distSqr(at) < 625)) continue;
-                int open = 0;
-                for (int i = 1; i <= 8; i++) if (level.getBlockState(at.offset(i, 1, 0)).isAir()) open++; else break;
-                if (open >= 7) { cave = at.immutable(); break; }
+            for (int[] c : places) {
+                if (themes.size() >= 6) break;
+                for (int cx = (c[0] >> 4) - 3; cx <= (c[0] >> 4) + 3; cx++)
+                    for (int cz = (c[1] >> 4) - 3; cz <= (c[1] >> 4) + 3; cz++) {
+                        level.getChunk(cx, cz);
+                        for (int tries = 0; tries < 400; tries++) {
+                            at.set(cx * 16 + tries % 16, -55 + (tries * 7) % 100, cz * 16 + (tries / 16) % 16);
+                            if (!level.getBlockState(at).isAir() || !level.getBlockState(at.below()).isSolid()) continue;
+                            if (at.getY() > level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, at.getX(), at.getZ()) - 12) continue;
+                            int open = 0;
+                            while (open < 9 && level.getBlockState(at.offset(open + 1, 1, 0)).isAir()) open++;
+                            if (open < 8) continue;
+                            var th = Caves.theme(level, at.getX(), at.getY(), at.getZ());
+                            themes.putIfAbsent(th.title, at.immutable());
+                        }
+                    }
             }
-            System.out.println("SHOT cave " + cave);
-        }); }
-        if (t == 990 && cave != null) { cmd("tp @s " + cave.getX() + " " + (cave.getY() + 1) + " " + cave.getZ() + " -90 15"); yaw = -90; pitch = 15; }
-        if (t == 1090) { mc.options.hideGui = true; }
-        if (t == 1100) shot("g_cave");
-        if (t == 1110) { mc.options.hideGui = false; yaw = 0; pitch = 5; cmd("tp @s 0 120 0"); cmd("fill -3 118 -3 6 118 6 stone"); cmd("tp @s 0 119 0"); }
-        if (t == 1160) server.execute(() -> {
-            var p = p(server);
-            for (int i = 0; i < 2; i++) { var v = EntityType.VILLAGER.spawn(p.serverLevel(), p.blockPosition().offset(3, 0, i), MobSpawnType.EVENT); v.setNoAi(true); }
+            System.out.println("SHOT themes " + themes.keySet());
         });
-        if (t == 1500) server.execute(() -> {
+        if (t >= 700 && t < 1300 && (t - 700) % 100 == 0) {
+            int i = (t - 700) / 100;
+            var list = new java.util.ArrayList<>(themes.entrySet());
+            if (i < list.size()) { var v = list.get(i).getValue(); cmd("tp @s " + v.getX() + " " + (v.getY() + 1) + " " + v.getZ()); yaw = -90; pitch = 8; }
+        }
+        if (t >= 795 && t < 1300 && (t - 795) % 100 == 0) {
+            int i = (t - 795) / 100;
+            if (i < themes.size()) shot("e_cave" + i);
+        }
+        // the vault
+        if (t == 1310) { mc.options.hideGui = false; mc.options.fov().set(70); cmd("tp @s 0 150 0"); cmd("fill -4 147 -4 8 147 8 stone"); cmd("tp @s 0 148 0"); yaw = -90; pitch = 5; cmd("clear @s"); cmd("jr gold 9000"); }
+        if (t == 1380) { cmd("jr vaultvillager"); cmd("give @s iron_ingot 64"); cmd("give @s gold_ingot 64"); cmd("give @s diamond 64"); }
+        if (t == 1420) cmd("jr vaultbox 0");
+        if (t == 1450) server.execute(() -> {
             var p = p(server);
-            var smiths = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, p.getBoundingBox().inflate(16),
-                    v -> v.getVillagerData().getProfession() == Blacksmith.SMITH.get());
-            System.out.println("SHOT smiths=" + smiths.size() + " tick=" + p.tickCount);
-            if (!smiths.isEmpty()) Blacksmith.open(p);
+            Data.of(p).putInt("vwant", 0);
+            Vault.open(p);
         });
-        if (t == 1540) send("smith:punch:0");
-        if (t == 1550) send("smith:punch:0");
-        if (t == 1590 && mc.screen != null) mc.screen.mouseClicked(mc.screen.width / 2 - 100 + 19 + 8, Math.max(2, mc.screen.height / 2 - 118) + 210 + 8, 0);
-        if (t == 1610) { shot("a_smith"); mc.setScreen(null); }
-        if (t == 1620) server.execute(() -> {
+        if (t == 1480) send("vault:give:" + find("vault_box"));
+        if (t == 1500) { int i = find("vault_box"); mc.screen.mouseClicked(mc.screen.width / 2 - 100 + 19 + i * 18 + 8, Math.max(2, mc.screen.height / 2 - 118) + 210 + 8, 0); }
+        if (t == 1520) { shot("f_keeper"); System.out.println("SHOT luck " + Vault.luck(mc.player.getInventory().getItem(find("vault_box")))); mc.setScreen(null); }
+        if (t == 1530) server.execute(() -> {
             var p = p(server);
-            var sword = p.getInventory().getItem(0);
-            var menu = new net.minecraft.world.inventory.AnvilMenu(99, p.getInventory(), net.minecraft.world.inventory.ContainerLevelAccess.create(p.serverLevel(), p.blockPosition()));
-            menu.getSlot(0).set(sword.copy());
-            menu.getSlot(1).set(Gems.of(Gems.KINDS.get(6), 4, 1));
-            menu.createResult();
-            var out = menu.getSlot(2).getItem();
-            System.out.println("SHOT anvil sockets=" + Gems.sockets(sword) + " gems=" + Gems.gems(out) + " str " + Gear.item(sword, Stat.STRENGTH) + " -> " + Gear.item(out, Stat.STRENGTH));
-            if (!out.isEmpty()) p.getInventory().setItem(0, out.copy());
+            p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+            var box = p.getInventory().getItem(findServer(p, "vault_box"));
+            p.getInventory().selected = findServer(p, "vault_box");
+            box.use(p.level(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
         });
-        if (t == 1650) mc.setScreen(new InventoryScreen(mc.player));
-        if (t == 1670) { var i = mc.player.getInventory().getItem(0); for (var l : i.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.NORMAL)) System.out.println("SHOT tip " + l.getString()); shot("b_inventory"); }
-        if (t == 1690) mc.stop();
+        if (t == 1650) server.execute(() -> {
+            var p = p(server);
+            for (int i = 0; i < 36; i++) {
+                var it = p.getInventory().getItem(i);
+                if (Vault.rarity(it) >= 0) System.out.println("SHOT rolled " + it.getHoverName().getString() + " rarity=" + Vault.rarity(it) + " " + it.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA));
+            }
+            p.getInventory().clearContent();
+            var r = p.getRandom();
+            p.getInventory().setItem(0, Vault.make(0, 0, 4, r));
+            p.getInventory().setItem(1, Vault.make(0, 1, 3, r));
+            p.getInventory().setItem(2, Vault.make(0, 2, 2, r));
+            p.getInventory().setItem(3, Vault.make(0, 3, 4, r));
+            p.getInventory().setItem(4, Vault.make(1, 2, 3, r));
+            p.getInventory().setItem(5, Vault.make(2, 1, 4, r));
+            p.getInventory().setItem(6, Vault.make(2, 2, 2, r));
+            p.getInventory().setItem(7, Vault.box(50));
+            for (int i = 0; i < 4; i++)
+                p.getInventory().armor.set(3 - i, Vault.make(3 + i, 0, 4, r));
+            p.getInventory().selected = 0;
+            System.out.println("SHOT omega str=" + Gear.total(p, Stat.STRENGTH) + " def=" + Gear.total(p, Stat.DEFENSE));
+        });
+        if (t == 1660) mc.player.getInventory().selected = 0;
+        if (t == 1700) mc.setScreen(new InventoryScreen(mc.player));
+        if (t == 1720) { shot("g_inventory"); mc.setScreen(null); }
+        if (t == 1730) { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(40); yaw = -90; pitch = 8; }
+        if (t == 1790) shot("h_armor");
+        if (t == 1800) mc.stop();
     }
 
     private static final java.util.List<net.minecraft.core.BlockPos> mines = new java.util.ArrayList<>();
     private static net.minecraft.core.BlockPos chest, cave;
+    private static final java.util.Map<String, net.minecraft.core.BlockPos> themes = new java.util.LinkedHashMap<>();
 
     private static net.minecraft.server.level.ServerPlayer p(net.minecraft.client.server.IntegratedServer s) {
         return s.getPlayerList().getPlayers().get(0);
