@@ -5,53 +5,182 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = JamesRealm.ID, value = Dist.CLIENT)
 public class InvSmoke {
     private static boolean started;
-    private static int t, wait;
-    private static float yaw = 0, pitch = 5;
+    private static int wait, index, t;
+    private static float yaw, pitch;
+    private static volatile boolean ready = true;
+    private record Step(int delay, Runnable run) {}
+    private static final List<Step> steps = new ArrayList<>();
 
-    private static void cmd(String c) { Minecraft.getInstance().player.connection.sendCommand(c); }
-    private static void send(String s) { PacketDistributor.sendToServer(new Net.Text(s)); }
+    private static void then(int delay, Runnable r) { steps.add(new Step(delay, r)); }
 
-    private static void shot(String name) {
-        Minecraft mc = Minecraft.getInstance();
-        Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), m -> {});
-        System.out.println("SHOT " + name + " screen=" + (mc.screen == null ? "none" : mc.screen.getTitle().getString()));
-    }
-
-    private static int find(String id) {
-        var inv = Minecraft.getInstance().player.getInventory();
-        for (int i = 0; i < 36; i++)
-            if (!inv.getItem(i).isEmpty() && inv.getItem(i).getItem().toString().endsWith(id)) return i;
-        return -1;
-    }
-
-    private static void report(String tag) {
-        var server = Minecraft.getInstance().getSingleplayerServer();
-        server.execute(() -> {
-            var p = server.getPlayerList().getPlayers().get(0);
-            ItemStack w = p.getMainHandItem();
-            System.out.println("SHOT report " + tag + " gold=" + Economy.gold(p) + " slots=" + Trinkets.slots(p)
-                    + " bag=" + Trinkets.bag(p).size() + " levels=" + p.experienceLevel + " str=" + Gear.total(p, Stat.STRENGTH)
-                    + " speed=" + Gear.total(p, Stat.SPEED) + " weapon=" + w.getEnchantments() + " own=" + Enchants.lines(w).size());
+    private static void server(int delay, Consumer<ServerPlayer> work) {
+        then(delay, () -> {
+            ready = false;
+            var s = Minecraft.getInstance().getSingleplayerServer();
+            s.execute(() -> {
+                try { work.accept(s.getPlayerList().getPlayers().get(0)); }
+                catch (Throwable x) { System.out.println("SHOT FAIL " + x); x.printStackTrace(); }
+                ready = true;
+            });
         });
+    }
+
+    private static void cmd(ServerPlayer p, String c) {
+        p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4).withSuppressedOutput(), c);
+    }
+
+    private static void shot(int delay, String name) {
+        then(delay, () -> {
+            Minecraft mc = Minecraft.getInstance();
+            Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), m -> {});
+            System.out.println("SHOT " + name);
+        });
+    }
+
+    /** a lit stone room high in the air, with a row of creatures facing the camera */
+    private static void lineup(int delay, String name, int from, int count) {
+        server(delay, p -> {
+            ServerLevel level = p.serverLevel();
+            level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(60)).forEach(Mob::discard);
+            var ids = new ArrayList<>(Creatures.DEFS.keySet());
+            for (int i = from; i < Math.min(ids.size(), from + count); i++) {
+                int n = i - from;
+                var type = Creatures.TYPES.get(ids.get(i)).get();
+                Mob m = type.create(level);
+                double x = (n % 6 - 2.5) * 2.4, z = 5 + (n / 6) * 3.0, y = 200 + (n / 6) * 1.2;
+                m.moveTo(x + .5, y, z, 180, 0);
+                m.setYHeadRot(180);
+                m.yBodyRot = 180;
+                m.setNoAi(true);
+                m.setNoGravity(true);
+                level.addFreshEntity(m);
+            }
+            System.out.println("SHOT spawned " + name + " " + ids.size());
+        });
+        then(5, () -> { yaw = 0; pitch = 10; });
+        shot(30, name);
+    }
+
+    private static void build() {
+        server(20, p -> {
+            cmd(p, "gamerule doMobSpawning false");
+            cmd(p, "gamerule doDaylightCycle false");
+            cmd(p, "time set 6000");
+            cmd(p, "effect give @s night_vision infinite 0 true");
+            cmd(p, "fill -10 198 -4 10 198 18 smooth_stone");
+            cmd(p, "tp @s 0.5 201 -2.5");
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
+        });
+        then(5, () -> { Minecraft.getInstance().options.hideGui = true; Minecraft.getInstance().options.fov().set(80); });
+        for (int i = 0, n = 1; i < Creatures.DEFS.size(); i += 12, n++) lineup(10, "a_creatures" + n, i, 12);
+
+        // gear and gems in the inventory
+        server(10, p -> {
+            p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(60)).forEach(Mob::discard);
+            p.getInventory().clearContent();
+            int slot = 0;
+            for (int i = 0; i < 6; i++) p.getInventory().setItem(slot++, Vault.make(0, i, 3, p.getRandom()));
+            for (int i = 0; i < 3; i++) p.getInventory().setItem(slot++, Vault.make(1, i, 3, p.getRandom()));
+            p.getInventory().setItem(slot++, Vault.make(1, 3, 4, p.getRandom()));
+            for (int i = 0; i < 4; i++) p.getInventory().setItem(slot++, Vault.make(2, i, 2, p.getRandom()));
+            for (int type = 3; type < 7; type++) p.getInventory().setItem(slot++, Vault.make(type, type - 3, 4, p.getRandom()));
+            for (int i = 0; i < Gems.KINDS.size(); i++) p.getInventory().setItem(slot++, Gems.of(Gems.KINDS.get(i), i % 5, 1));
+            p.getInventory().setItem(slot++, new ItemStack(Enrich.RECOMBOBULATOR.get()));
+            p.getInventory().setItem(slot++, new ItemStack(Enrich.ITEMS.get("strength").get()));
+            p.getInventory().setItem(slot, new ItemStack(Enrich.SWAPPER.get()));
+            p.setGameMode(GameType.SURVIVAL);
+        });
+        then(10, () -> { var mc = Minecraft.getInstance(); mc.options.hideGui = false; mc.setScreen(new InventoryScreen(mc.player)); });
+        shot(20, "b_inventory");
+        then(2, () -> Minecraft.getInstance().setScreen(null));
+        then(2, () -> Minecraft.getInstance().player.getInventory().selected = 0);
+        shot(30, "c_held");
+
+        // every armor set worn
+        for (int set = 0; set < 5; set++) {
+            int k = set;
+            server(5, p -> {
+                p.setGameMode(GameType.CREATIVE);
+                p.getAbilities().flying = true;
+                p.onUpdateAbilities();
+                var slots = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD,
+                        net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+                for (int i = 0; i < 4; i++) p.setItemSlot(slots[i], Vault.make(3 + i, k, 3, p.getRandom()));
+            });
+            then(5, () -> { var o = Minecraft.getInstance().options; o.hideGui = true; o.setCameraType(CameraType.THIRD_PERSON_FRONT); o.fov().set(45); yaw = 0; pitch = 0; });
+            shot(30, "d_armor" + k + "_front");
+            then(1, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+            shot(10, "d_armor" + k + "_back");
+        }
+        then(2, () -> { var o = Minecraft.getInstance().options; o.setCameraType(CameraType.FIRST_PERSON); o.fov().set(100); });
+
+        // the mines
+        String[] kinds = {"lapis", "diamond", "goblin", "redstone", "gold", "obsidian", "gunpowder"};
+        for (int i = 0; i < kinds.length; i++) {
+            int n = i, layout = i % 4;
+            int cx = 200 + i * 100;
+            server(10, p -> { p.teleportTo(cx + .5, 80, .5); });
+            server(60, p -> {
+                ServerLevel level = p.serverLevel();
+                cmd(p, "fill " + (cx - 2) + " 79 -2 " + (cx + 2) + " 79 2 glass");
+                MineGen.build(level, p.getRandom(), new BlockPos(cx, -20, 0), kinds[n], layout);
+                double y = layout == 2 ? -17 : -14;
+                p.teleportTo(cx + (layout == 2 ? .5 : -13.5), y, layout == 2 ? -15.5 : .5);
+            });
+            then(5, () -> { yaw = layout == 2 ? 0 : -90; pitch = 12; });
+            shot(120, "e_mine_" + kinds[i] + "_" + MineGen.LAYOUTS[i % 4]);
+        }
+
+        // the abyss
+        server(10, p -> p.teleportTo(1500.5, 80, .5));
+        server(40, p -> {
+            ServerLevel level = p.serverLevel();
+            for (int x = -12; x <= 12; x++)
+                for (int y = -1; y <= 12; y++)
+                    for (int z = -12; z <= 12; z++) {
+                        BlockPos q = new BlockPos(1500 + x, -45 + y, z);
+                        boolean air = y >= 0 && y < 11 && Math.abs(x) < 11 && Math.abs(z) < 11;
+                        var wall = Caves.wall(Caves.Theme.ABYSS, q, p.getRandom());
+                        level.setBlock(q, air ? Blocks.CAVE_AIR.defaultBlockState() : y < 0 ? Blocks.SCULK.defaultBlockState()
+                                : wall != null ? wall : Blocks.DEEPSLATE.defaultBlockState(), 2);
+                    }
+            for (int x = -10; x <= 10; x++)
+                for (int z = -10; z <= 10; z++) {
+                    Caves.onFloor(level, new BlockPos(1500 + x, -45, z), Caves.Theme.ABYSS, p.getRandom());
+                    Caves.onCeiling(level, new BlockPos(1500 + x, -35, z), Caves.Theme.ABYSS, p.getRandom());
+                }
+            for (int i = -6; i <= 6; i += 6) Caves.landmark(level, new BlockPos(1500 + i, -45, 5), Caves.Theme.ABYSS, p.getRandom());
+            p.teleportTo(1500.5, -41, -10);
+        });
+        then(5, () -> { yaw = 0; pitch = 0; });
+        shot(100, "f_abyss");
     }
 
     @SubscribeEvent
@@ -60,70 +189,20 @@ public class InvSmoke {
         if (!started) {
             if (mc.screen instanceof TitleScreen && ++wait > 40) {
                 started = true;
+                build();
                 mc.createWorldOpenFlows().createFreshLevel("smoke",
                         new LevelSettings("smoke", GameType.CREATIVE, false, Difficulty.EASY, true, new GameRules(), WorldDataConfiguration.DEFAULT),
                         new WorldOptions(1234L, true, false), WorldPresets::createNormalWorldDimensions, mc.screen);
             }
             return;
         }
-        if (mc.player == null) return;
-        t++;
+        if (mc.player == null || mc.level == null || !ready) return;
         mc.player.setYRot(yaw);
         mc.player.setXRot(pitch);
         mc.player.yBodyRot = yaw;
         mc.player.yHeadRot = yaw;
-        var server = mc.getSingleplayerServer();
-        if (t == 20) { cmd("gamerule doMobSpawning false"); cmd("time set 6000"); cmd("effect give @s night_vision 900 0 true"); mc.options.fov().set(85); }
-        if (t > 30 && t < 1400) mc.player.getAbilities().flying = true;
-        // the two show-piece mines, built into solid ground
-        if (t == 40) { mc.options.hideGui = true; }
-        // ordinary caves, one per theme we can find
-        if (t == 620) server.execute(() -> {
-            var level = p(server).serverLevel();
-            int[][] places = {{0, 0}, {1500, 1500}, {-2000, 700}, {3000, -2500}, {-3500, -3500}, {5000, 2000}};
-            var at = new net.minecraft.core.BlockPos.MutableBlockPos();
-            for (int[] c : places) {
-                if (themes.size() >= 6) break;
-                for (int cx = (c[0] >> 4) - 3; cx <= (c[0] >> 4) + 3; cx++)
-                    for (int cz = (c[1] >> 4) - 3; cz <= (c[1] >> 4) + 3; cz++) {
-                        level.getChunk(cx, cz);
-                        for (int tries = 0; tries < 400; tries++) {
-                            at.set(cx * 16 + tries % 16, -55 + (tries * 7) % 100, cz * 16 + (tries / 16) % 16);
-                            if (!level.getBlockState(at).isAir() || !level.getBlockState(at.below()).isSolid()) continue;
-                            if (at.getY() > level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, at.getX(), at.getZ()) - 12) continue;
-                            int open = 0;
-                            while (open < 9 && level.getBlockState(at.offset(open + 1, 1, 0)).isAir()) open++;
-                            if (open < 8 || !level.getBlockState(at.above()).isAir() || !level.getBlockState(at.above(2)).isAir()) continue;
-                            var th = Caves.theme(level, at.getX(), at.getY(), at.getZ());
-                            themes.putIfAbsent(th.title, at.immutable());
-                        }
-                    }
-            }
-            System.out.println("SHOT themes " + themes.keySet()); ready = true;
-        });
-        // move on only once the search has finished and the chunks have had time to draw
-        if (ready && ++clock % 160 == 1) {
-            var list = new java.util.ArrayList<>(themes.entrySet());
-            int i = clock / 160;
-            if (i >= list.size()) mc.stop();
-            else { var v = list.get(i).getValue(); cmd("tp @s " + (v.getX() + 0.5) + " " + v.getY() + " " + (v.getZ() + 0.5)); yaw = -90; pitch = 8; }
-        }
-        if (ready && clock % 160 == 150 && clock / 160 < themes.size())
-            shot("e_" + new java.util.ArrayList<>(themes.keySet()).get(clock / 160).replace(' ', '_').toLowerCase(java.util.Locale.ROOT));
-    }
-
-    private static final java.util.List<net.minecraft.core.BlockPos> mines = new java.util.ArrayList<>();
-    private static volatile boolean ready;
-    private static int clock;
-    private static net.minecraft.core.BlockPos chest, cave;
-    private static final java.util.Map<String, net.minecraft.core.BlockPos> themes = new java.util.LinkedHashMap<>();
-
-    private static net.minecraft.server.level.ServerPlayer p(net.minecraft.client.server.IntegratedServer s) {
-        return s.getPlayerList().getPlayers().get(0);
-    }
-
-    private static int findServer(net.minecraft.server.level.ServerPlayer p, String id) {
-        for (int i = 0; i < 36; i++) if (p.getInventory().getItem(i).getItem().toString().endsWith(id)) return i;
-        return 0;
+        if (mc.player.getAbilities().mayfly) mc.player.getAbilities().flying = true;
+        if (index >= steps.size()) { mc.stop(); return; }
+        if (++t >= steps.get(index).delay()) { t = 0; steps.get(index++).run().run(); }
     }
 }
