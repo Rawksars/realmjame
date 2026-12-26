@@ -142,18 +142,25 @@ public class InvSmoke {
         if (t == 350) mc.player.getInventory().selected = 0;
         if (t == 370) mc.setScreen(new InventoryScreen(mc.player));
         if (t == 380) { var sc = mc.screen; shot("b_inventory"); mc.setScreen(null); }
-        if (t == 430 || t == 500) {
+        if (t == 430) server.execute(() -> {
+            var p = p(server);
+            Data.of(p).putDouble("CRIT_CHANCE", 0);
+            var sword = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
+            Forge.bonus(sword);
+            p.getInventory().setItem(0, sword.copy());
+        });
+        if (t == 480 || t == 500) {
             final boolean off = t == 500;
             server.execute(() -> {
                 var p = p(server);
-                if (off) p.getInventory().offhand.set(0, p.getInventory().getItem(0).copy());
+                var sword = p.getInventory().getItem(0).copy();
+                if (off) p.getInventory().offhand.set(0, sword);
                 var mob = EntityType.IRON_GOLEM.spawn(p.serverLevel(), p.blockPosition().offset(0, 0, 2), MobSpawnType.EVENT);
                 mob.setNoAi(true);
                 float before = mob.getHealth();
-                double str = Gear.total(p, Stat.STRENGTH);
                 if (off) Dual.strike(p, mob.getId()); else p.attack(mob);
-                System.out.println("SHOT hit " + (off ? "offhand " : "mainhand ") + (before - mob.getHealth()) + " str=" + str
-                        + " mainAfter=" + p.getMainHandItem() + " offAfter=" + p.getOffhandItem() + " atk=" + p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
+                System.out.println("SHOT hit " + (off ? "offhand " : "mainhand ") + (before - mob.getHealth()) + " sword=" + sword.getComponents().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
+                        + " str=" + Gear.total(p, Stat.STRENGTH) + " mainAfter=" + p.getMainHandItem() + " offAfter=" + p.getOffhandItem());
                 mob.discard();
             });
         }
@@ -182,11 +189,56 @@ public class InvSmoke {
             yaw = 90; pitch = 8;
         }
         if (t == 920) shot("f_mine_other");
-        if (t == 930) mc.stop();
+        if (t == 930) { mc.options.hideGui = false; mc.options.fov().set(70); server.execute(() -> {
+            var p = p(server);
+            var level = p.serverLevel();
+            var at = new net.minecraft.core.BlockPos.MutableBlockPos();
+            for (int x = -520; x < -300 && cave == null; x++) for (int z = -160; z < 40 && cave == null; z++) for (int y = 0; y < 40; y++) {
+                if (!level.getBlockState(at.set(x, y, z)).is(net.minecraft.world.level.block.Blocks.LANTERN)) continue;
+                if (mines.stream().anyMatch(m -> m.distSqr(at) < 625)) continue;
+                int open = 0;
+                for (int i = 1; i <= 8; i++) if (level.getBlockState(at.offset(i, 1, 0)).isAir()) open++; else break;
+                if (open >= 7) { cave = at.immutable(); break; }
+            }
+            System.out.println("SHOT cave " + cave);
+        }); }
+        if (t == 990 && cave != null) { cmd("tp @s " + cave.getX() + " " + (cave.getY() + 1) + " " + cave.getZ() + " -90 15"); yaw = -90; pitch = 15; }
+        if (t == 1090) { mc.options.hideGui = true; }
+        if (t == 1100) shot("g_cave");
+        if (t == 1110) { mc.options.hideGui = false; yaw = 0; pitch = 5; cmd("tp @s 0 120 0"); cmd("fill -3 118 -3 6 118 6 stone"); cmd("tp @s 0 119 0"); }
+        if (t == 1160) server.execute(() -> {
+            var p = p(server);
+            for (int i = 0; i < 2; i++) { var v = EntityType.VILLAGER.spawn(p.serverLevel(), p.blockPosition().offset(3, 0, i), MobSpawnType.EVENT); v.setNoAi(true); }
+        });
+        if (t == 1500) server.execute(() -> {
+            var p = p(server);
+            var smiths = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, p.getBoundingBox().inflate(16),
+                    v -> v.getVillagerData().getProfession() == Blacksmith.SMITH.get());
+            System.out.println("SHOT smiths=" + smiths.size() + " tick=" + p.tickCount);
+            if (!smiths.isEmpty()) Blacksmith.open(p);
+        });
+        if (t == 1540) send("smith:punch:0");
+        if (t == 1550) send("smith:punch:0");
+        if (t == 1590 && mc.screen != null) mc.screen.mouseClicked(mc.screen.width / 2 - 100 + 19 + 8, Math.max(2, mc.screen.height / 2 - 118) + 210 + 8, 0);
+        if (t == 1610) { shot("a_smith"); mc.setScreen(null); }
+        if (t == 1620) server.execute(() -> {
+            var p = p(server);
+            var sword = p.getInventory().getItem(0);
+            var menu = new net.minecraft.world.inventory.AnvilMenu(99, p.getInventory(), net.minecraft.world.inventory.ContainerLevelAccess.create(p.serverLevel(), p.blockPosition()));
+            menu.getSlot(0).set(sword.copy());
+            menu.getSlot(1).set(Gems.of(Gems.KINDS.get(6), 4, 1));
+            menu.createResult();
+            var out = menu.getSlot(2).getItem();
+            System.out.println("SHOT anvil sockets=" + Gems.sockets(sword) + " gems=" + Gems.gems(out) + " str " + Gear.item(sword, Stat.STRENGTH) + " -> " + Gear.item(out, Stat.STRENGTH));
+            if (!out.isEmpty()) p.getInventory().setItem(0, out.copy());
+        });
+        if (t == 1650) mc.setScreen(new InventoryScreen(mc.player));
+        if (t == 1670) { var i = mc.player.getInventory().getItem(0); for (var l : i.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.NORMAL)) System.out.println("SHOT tip " + l.getString()); shot("b_inventory"); }
+        if (t == 1690) mc.stop();
     }
 
     private static final java.util.List<net.minecraft.core.BlockPos> mines = new java.util.ArrayList<>();
-    private static net.minecraft.core.BlockPos chest;
+    private static net.minecraft.core.BlockPos chest, cave;
 
     private static net.minecraft.server.level.ServerPlayer p(net.minecraft.client.server.IntegratedServer s) {
         return s.getPlayerList().getPlayers().get(0);
