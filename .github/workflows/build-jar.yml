@@ -2,18 +2,21 @@ name: Smoke test
 on:
   push:
     branches: [claude-test]
+permissions:
+  contents: write
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick
       - run: |
           unzip -o lasthorizon.zip -d work
-          cp smoke/SmokeTest.java work/src/main/java/com/james/horizon/
+          cp smoke/ClientSmoke.java work/src/main/java/com/james/horizon/
           mkdir -p work/run
-          echo eula=true > work/run/eula.txt
-          printf 'max-tick-time=-1\n' > work/run/server.properties
-          printf '\nneoForge { runs { server { server() } } }\n' >> work/build.gradle
+          printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:8\nsimulationDistance:5\nmaxFps:30\ntutorialStep:none\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n' > work/run/options.txt
+          printf '\nneoForge { runs { client { client()\n programArguments.addAll("--width", "1280", "--height", "720") } } }\n' >> work/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,6 +25,13 @@ jobs:
         with:
           gradle-version: '8.14'
       - run: |
-          timeout 900 gradle runServer --no-daemon 2>&1 | tee log.txt || true
-          grep -q SMOKE_OK log.txt
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > log.txt 2>&1 || true
+          grep -E "SHOT|Exception|ERROR|at com.james" log.txt | head -150
         working-directory: work
+      - if: always()
+        run: |
+          rm -rf shots; mkdir -p shots
+          for f in work/run/screenshots/*.png; do convert "$f" -quality 85 "shots/$(basename "${f%.png}").jpg"; done
+          grep -E "SHOT|Exception|ERROR|at com.james|Caused" work/log.txt | head -200 > shots/log.txt
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add shots && git commit -qm "Screenshots" && git push -q origin HEAD:claude-test
