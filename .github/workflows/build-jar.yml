@@ -12,8 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick
       - run: |
-          unzip -o jamesrealm-0.11.zip -d work
-          cp smoke/InvSmoke.java work/src/main/java/com/james/realm/
+          unzip -o lasthorizon-3.1.zip -d work
+          cp smoke/HorizonSmoke.java work/src/main/java/com/james/horizon/
           mkdir -p work/run
           printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:8\nsimulationDistance:5\nmaxFps:30\ntutorialStep:none\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n' > work/run/options.txt
           printf '\nneoForge { runs { client { client()\n programArguments.addAll("--width", "1280", "--height", "720") } } }\n' >> work/build.gradle
@@ -26,7 +26,7 @@ jobs:
           gradle-version: '8.14'
       - run: |
           LIBGL_ALWAYS_SOFTWARE=1 timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > log.txt 2>&1 || true
-          grep -E "SHOT|at com.james|error:" log.txt | head -150
+          grep -E "SHOT|at com.james|error:|symbol" log.txt | head -150
         working-directory: work
       - if: always()
         run: |
