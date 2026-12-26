@@ -90,36 +90,13 @@ public class InvSmoke {
     private static void build() {
         server(20, p -> {
             cmd(p, "gamerule doMobSpawning false");
-            cmd(p, "effect give @s night_vision infinite 0 true");
+            cmd(p, "time set 6000");
+            cmd(p, "fill -10 198 -4 10 198 18 smooth_stone");
+            cmd(p, "tp @s 0.5 201 -2.5");
         });
-        String[] kinds = {"redstone", "gunpowder", "goblin", "diamond"};
-        int[] layouts = {3, 2, 3, 2};
-        for (int i = 0; i < kinds.length; i++) {
-            int n = i, layout = layouts[i];
-            int cx = 200 + i * 100;
-            server(10, p -> { p.setGameMode(GameType.SPECTATOR); p.teleportTo(cx + .5, 80, .5); });
-            server(60, p -> {
-                ServerLevel level = p.serverLevel();
-                MineGen.build(level, p.getRandom(), new BlockPos(cx, -20, 0), kinds[n], layout);
-                // stand in the biggest pocket of air near the middle
-                BlockPos best = null;
-                int most = -1;
-                for (BlockPos q : BlockPos.betweenClosed(cx - 14, -22, -14, cx + 14, -8, 14)) {
-                    if (!level.isEmptyBlock(q) || !level.isEmptyBlock(q.above())) continue;
-                    int open = 0;
-                    for (int d = -12; d <= 12; d++) if (level.isEmptyBlock(q.offset(d, 0, 0))) open++;
-                    if (open > most) { most = open; best = q.immutable(); }
-                }
-                int air = 0;
-                for (BlockPos q : BlockPos.betweenClosed(cx - 23, -35, -23, cx + 23, -1, 23)) if (level.isEmptyBlock(q)) air++;
-                System.out.println("SHOT " + kinds[n] + " layout " + layout + " air=" + air + " stand=" + best);
-                p.teleportTo(best.getX() + .5, best.getY(), best.getZ() + .5);
-            });
-            then(5, () -> { Minecraft.getInstance().options.hideGui = true; Minecraft.getInstance().options.fov().set(100); yaw = -90; pitch = 10; });
-            shot(120, "g_" + kinds[i] + "_" + MineGen.LAYOUTS[layout] + "_a");
-            then(1, () -> yaw = 90);
-            shot(20, "g_" + kinds[i] + "_" + MineGen.LAYOUTS[layout] + "_b");
-        }
+        then(5, () -> { Minecraft.getInstance().options.hideGui = true; Minecraft.getInstance().options.fov().set(80); });
+        lineup(60, "h_first_a", 0, 12);
+        shot(100, "h_first_b");
     }
 
     @SubscribeEvent
