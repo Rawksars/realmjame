@@ -90,97 +90,36 @@ public class InvSmoke {
     private static void build() {
         server(20, p -> {
             cmd(p, "gamerule doMobSpawning false");
-            cmd(p, "gamerule doDaylightCycle false");
-            cmd(p, "time set 6000");
             cmd(p, "effect give @s night_vision infinite 0 true");
-            cmd(p, "fill -10 198 -4 10 198 18 smooth_stone");
-            cmd(p, "tp @s 0.5 201 -2.5");
-            p.getAbilities().flying = true;
-            p.onUpdateAbilities();
         });
-        then(5, () -> { Minecraft.getInstance().options.hideGui = true; Minecraft.getInstance().options.fov().set(80); });
-        for (int i = 0, n = 1; i < Creatures.DEFS.size(); i += 12, n++) lineup(10, "a_creatures" + n, i, 12);
-
-        // gear and gems in the inventory
-        server(10, p -> {
-            p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(60)).forEach(Mob::discard);
-            p.getInventory().clearContent();
-            int slot = 0;
-            for (int i = 0; i < 6; i++) p.getInventory().setItem(slot++, Vault.make(0, i, 3, p.getRandom()));
-            for (int i = 0; i < 3; i++) p.getInventory().setItem(slot++, Vault.make(1, i, 3, p.getRandom()));
-            p.getInventory().setItem(slot++, Vault.make(1, 3, 4, p.getRandom()));
-            for (int i = 0; i < 4; i++) p.getInventory().setItem(slot++, Vault.make(2, i, 2, p.getRandom()));
-            for (int type = 3; type < 7; type++) p.getInventory().setItem(slot++, Vault.make(type, type - 3, 4, p.getRandom()));
-            for (int i = 0; i < Gems.KINDS.size(); i++) p.getInventory().setItem(slot++, Gems.of(Gems.KINDS.get(i), i % 5, 1));
-            p.getInventory().setItem(slot++, new ItemStack(Enrich.RECOMBOBULATOR.get()));
-            p.getInventory().setItem(slot++, new ItemStack(Enrich.ITEMS.get("strength").get()));
-            p.getInventory().setItem(slot, new ItemStack(Enrich.SWAPPER.get()));
-            p.setGameMode(GameType.SURVIVAL);
-        });
-        then(10, () -> { var mc = Minecraft.getInstance(); mc.options.hideGui = false; mc.setScreen(new InventoryScreen(mc.player)); });
-        shot(20, "b_inventory");
-        then(2, () -> Minecraft.getInstance().setScreen(null));
-        then(2, () -> Minecraft.getInstance().player.getInventory().selected = 0);
-        shot(30, "c_held");
-
-        // every armor set worn
-        for (int set = 0; set < 5; set++) {
-            int k = set;
-            server(5, p -> {
-                p.setGameMode(GameType.CREATIVE);
-                p.getAbilities().flying = true;
-                p.onUpdateAbilities();
-                var slots = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD,
-                        net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
-                for (int i = 0; i < 4; i++) p.setItemSlot(slots[i], Vault.make(3 + i, k, 3, p.getRandom()));
-            });
-            then(5, () -> { var o = Minecraft.getInstance().options; o.hideGui = true; o.setCameraType(CameraType.THIRD_PERSON_FRONT); o.fov().set(45); yaw = 0; pitch = 0; });
-            shot(30, "d_armor" + k + "_front");
-            then(1, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
-            shot(10, "d_armor" + k + "_back");
-        }
-        then(2, () -> { var o = Minecraft.getInstance().options; o.setCameraType(CameraType.FIRST_PERSON); o.fov().set(100); });
-
-        // the mines
-        String[] kinds = {"lapis", "diamond", "goblin", "redstone", "gold", "obsidian", "gunpowder"};
+        String[] kinds = {"redstone", "gunpowder", "goblin", "diamond"};
+        int[] layouts = {3, 2, 3, 2};
         for (int i = 0; i < kinds.length; i++) {
-            int n = i, layout = i % 4;
+            int n = i, layout = layouts[i];
             int cx = 200 + i * 100;
-            server(10, p -> { p.teleportTo(cx + .5, 80, .5); });
+            server(10, p -> { p.setGameMode(GameType.SPECTATOR); p.teleportTo(cx + .5, 80, .5); });
             server(60, p -> {
                 ServerLevel level = p.serverLevel();
-                cmd(p, "fill " + (cx - 2) + " 79 -2 " + (cx + 2) + " 79 2 glass");
                 MineGen.build(level, p.getRandom(), new BlockPos(cx, -20, 0), kinds[n], layout);
-                double y = layout == 2 ? -17 : -14;
-                p.teleportTo(cx + (layout == 2 ? .5 : -13.5), y, layout == 2 ? -15.5 : .5);
-            });
-            then(5, () -> { yaw = layout == 2 ? 0 : -90; pitch = 12; });
-            shot(120, "e_mine_" + kinds[i] + "_" + MineGen.LAYOUTS[i % 4]);
-        }
-
-        // the abyss
-        server(10, p -> p.teleportTo(1500.5, 80, .5));
-        server(40, p -> {
-            ServerLevel level = p.serverLevel();
-            for (int x = -12; x <= 12; x++)
-                for (int y = -1; y <= 12; y++)
-                    for (int z = -12; z <= 12; z++) {
-                        BlockPos q = new BlockPos(1500 + x, -45 + y, z);
-                        boolean air = y >= 0 && y < 11 && Math.abs(x) < 11 && Math.abs(z) < 11;
-                        var wall = Caves.wall(Caves.Theme.ABYSS, q, p.getRandom());
-                        level.setBlock(q, air ? Blocks.CAVE_AIR.defaultBlockState() : y < 0 ? Blocks.SCULK.defaultBlockState()
-                                : wall != null ? wall : Blocks.DEEPSLATE.defaultBlockState(), 2);
-                    }
-            for (int x = -10; x <= 10; x++)
-                for (int z = -10; z <= 10; z++) {
-                    Caves.onFloor(level, new BlockPos(1500 + x, -45, z), Caves.Theme.ABYSS, p.getRandom());
-                    Caves.onCeiling(level, new BlockPos(1500 + x, -35, z), Caves.Theme.ABYSS, p.getRandom());
+                // stand in the biggest pocket of air near the middle
+                BlockPos best = null;
+                int most = -1;
+                for (BlockPos q : BlockPos.betweenClosed(cx - 14, -22, -14, cx + 14, -8, 14)) {
+                    if (!level.isEmptyBlock(q) || !level.isEmptyBlock(q.above())) continue;
+                    int open = 0;
+                    for (int d = -12; d <= 12; d++) if (level.isEmptyBlock(q.offset(d, 0, 0))) open++;
+                    if (open > most) { most = open; best = q.immutable(); }
                 }
-            for (int i = -6; i <= 6; i += 6) Caves.landmark(level, new BlockPos(1500 + i, -45, 5), Caves.Theme.ABYSS, p.getRandom());
-            p.teleportTo(1500.5, -41, -10);
-        });
-        then(5, () -> { yaw = 0; pitch = 0; });
-        shot(100, "f_abyss");
+                int air = 0;
+                for (BlockPos q : BlockPos.betweenClosed(cx - 23, -35, -23, cx + 23, -1, 23)) if (level.isEmptyBlock(q)) air++;
+                System.out.println("SHOT " + kinds[n] + " layout " + layout + " air=" + air + " stand=" + best);
+                p.teleportTo(best.getX() + .5, best.getY(), best.getZ() + .5);
+            });
+            then(5, () -> { Minecraft.getInstance().options.hideGui = true; Minecraft.getInstance().options.fov().set(100); yaw = -90; pitch = 10; });
+            shot(120, "g_" + kinds[i] + "_" + MineGen.LAYOUTS[layout] + "_a");
+            then(1, () -> yaw = 90);
+            shot(20, "g_" + kinds[i] + "_" + MineGen.LAYOUTS[layout] + "_b");
+        }
     }
 
     @SubscribeEvent
