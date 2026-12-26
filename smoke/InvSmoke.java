@@ -97,50 +97,22 @@ public class InvSmoke {
         if (t == 340) send("bag");
         if (t == 380) { shot("d_bag_full"); report("all"); mc.setScreen(null); }
         if (t >= 390 && t < 420) send("ench:0:" + (t < 402 ? "sharpness" : t < 414 ? "critical" : "first_strike"));
-        if (t == 430) {
-            report("enchanted");
+        if (t == 430 || t == 500) {
+            final String tag = t == 430 ? "enchanted" : "plain";
             var server = mc.getSingleplayerServer();
             server.execute(() -> {
                 var p = server.getPlayerList().getPlayers().get(0);
-                var mob = EntityType.ZOMBIE.spawn(p.serverLevel(), p.blockPosition().offset(0, 0, 2), MobSpawnType.EVENT);
+                if (tag.equals("plain")) p.getInventory().setItem(0, new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                var mob = EntityType.IRON_GOLEM.spawn(p.serverLevel(), p.blockPosition().offset(0, 0, 2), MobSpawnType.EVENT);
                 mob.setNoAi(true);
                 float before = mob.getHealth();
-                p.resetAttackStrengthTicker();
                 p.attack(mob);
-                System.out.println("SHOT hit zombie " + before + " -> " + mob.getHealth());
+                System.out.println("SHOT hit " + tag + " " + (before - mob.getHealth()) + " of " + before);
                 mob.discard();
             });
-            PacketDistributor.sendToServer(new Net.Text("ench"));
         }
-        if (t == 431) {
-            var tag = new net.minecraft.nbt.CompoundTag();
-            tag.putString("screen", "ench");
-            ClientData.open = tag;
-        }
-        if (t == 450 && mc.screen != null) mc.screen.mouseClicked(mc.screen.width / 2 - 100 + 28, Math.max(2, mc.screen.height / 2 - 118) + 219, 0);
-        if (t == 490) { shot("e_enchant"); mc.setScreen(new InventoryScreen(mc.player)); }
-        if (t == 500) { mc.setScreen(null); send("shop"); }
-        if (t == 540) { mc.setScreen(null); send("book"); }
-        if (t == 580) mc.screen.mouseClicked(mc.screen.width / 2 - 160 + 4 + 5 * 53 + 20, mc.screen.height / 2 - 105 + 12, 0);
-        if (t == 590) mc.screen.mouseScrolled(0, 0, 0, -1);
-        if (t == 591) mc.screen.mouseScrolled(0, 0, 0, -1);
-        if (t == 620) { shot("f_recipes"); mc.setScreen(null); }
-        if (t == 630) {
-            mc.options.hideGui = true;
-            mc.options.fov().set(30);
-            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
-            var server = mc.getSingleplayerServer();
-            server.execute(() -> {
-                var p = server.getPlayerList().getPlayers().get(0);
-                p.getInventory().clearContent();
-            });
-        }
-        if (t == 700) shot("g_front");
-        if (t == 705) yaw = 35;
-        if (t == 710) pitch = 5;
-        if (t == 740) shot("h_front_angle");
-        if (t == 745) { yaw = 0; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); }
-        if (t == 790) shot("i_back");
-        if (t == 800) mc.stop();
+        if (t == 540) mc.setScreen(new InventoryScreen(mc.player));
+        if (t == 640) shot("a_inventory");
+        if (t == 660) mc.stop();
     }
 }
