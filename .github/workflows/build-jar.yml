@@ -1,16 +1,19 @@
-name: Build jar for Claude
+name: Smoke test
 on:
   push:
-    branches: [claude-build]
-    paths-ignore: ['dist/**']
-permissions:
-  contents: write
+    branches: [claude-test]
 jobs:
-  build:
+  smoke:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o lasthorizon.zip -d work
+      - run: |
+          unzip -o lasthorizon.zip -d work
+          cp smoke/SmokeTest.java work/src/main/java/com/james/horizon/
+          mkdir -p work/run
+          echo eula=true > work/run/eula.txt
+          printf 'max-tick-time=-1\n' > work/run/server.properties
+          printf '\nneoForge { runs { server { server() } } }\n' >> work/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,14 +21,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14'
-      - run: gradle build --no-daemon
+      - run: |
+          timeout 900 gradle runServer --no-daemon 2>&1 | tee log.txt || true
+          grep -q SMOKE_OK log.txt
         working-directory: work
-      - name: Save the jar to the branch
-        run: |
-          mkdir -p dist
-          cp work/build/libs/*.jar dist/
-          git config user.name github-actions
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add dist
-          git commit -m "Add built jar"
-          git push
