@@ -77,110 +77,90 @@ public class HorizonSmoke4 {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
         command(2, "time set 6000");
-        server(2, p -> { p.getAbilities().flying = true; p.onUpdateAbilities(); });
-        command(2, "tp @s ~ 110 ~");
+        command(2, "weather clear 1000000");
 
-        // raiders up close
-        server(5, p -> {
-            cmd(p, "fill -12 180 -12 12 180 14 smooth_stone");
-            cmd(p, "tp @s 0.5 182 -4.5");
-        });
+        // raiders up close, on a stage built once the chunks are there
+        command(2, "tp @s 0.5 182 -4.5");
+        command(300, "fill -12 180 -12 12 180 14 smooth_stone");
         for (int i = 0; i < 6; i++)
-            command(2, "summon lasthorizon:raider " + (i * 1.6 - 3.5) + " 181 2 {NoAI:1b,Tags:[\"show\"]}");
+            command(3, "summon lasthorizon:raider " + (i * 1.5 - 3.3) + " 181 1 {NoAI:1b}");
         server(5, p -> {
+            int n = 0;
             for (var e : p.serverLevel().getEntities().getAll()) if (e instanceof Raider r) {
                 r.finalizeSpawn(p.serverLevel(), p.serverLevel().getCurrentDifficultyAt(r.blockPosition()),
                         net.minecraft.world.entity.MobSpawnType.EVENT, null);
                 r.setYRot(180); r.yBodyRot = 180; r.yHeadRot = 180;
+                n++;
             }
+            System.out.println("SHOT raiders placed " + n);
         });
         look(2, 0, 8);
-        shot(40, "a_raiders");
-        command(2, "summon lasthorizon:horror 0.5 183 4 {NoAI:1b,Rotation:[180f,0f]}");
-        command(2, "summon lasthorizon:shadow_man 5 181 6 {NoAI:1b,Rotation:[180f,0f]}");
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(100, "a_raiders");
         command(2, "kill @e[type=lasthorizon:raider]");
-        shot(40, "a_boss_models");
+        command(2, "summon lasthorizon:horror -3 182.5 3 {NoAI:1b,Rotation:[180f,0f]}");
+        command(2, "summon lasthorizon:shadow_man 2.5 181 4 {NoAI:1b,Rotation:[180f,0f]}");
+        shot(60, "a_boss_models");
         command(2, "kill @e[type=lasthorizon:horror]");
         server(2, p -> p.serverLevel().getEntities().getAll().forEach(e -> { if (e instanceof ShadowMan) e.discard(); }));
-        command(2, "tp @s 0.5 110 0.5");
 
-        // three worlds
-        command(10, "horizon start 100 3");
-        command(2, "horizon goto 62");
-        command(2, "horizon pause");
-        report(100, "three");
-        look(100, 0, -40);
-        shot(200, "b_planets_front");
-        look(2, 125, -35);
-        shot(30, "b_planets_left");
-        look(2, -115, -48);
-        shot(30, "b_planets_right");
-
-        // their invasion
-        command(2, "horizon resume");
-        command(2, "horizon raid");
-        report(120, "raid");
-        server(2, p -> {
-            State s = State.of(p.server);
-            var b = s.raidBomb;
-            p.teleportTo(p.serverLevel(), b.getX() + .5, b.getY() + 5, b.getZ() - 12.5, 0, 18);
-        });
-        look(2, 0, 18);
-        shot(200, "c_their_bomb");
-        look(2, 0, -5);
-        shot(30, "c_their_bomb_up");
-        server(2, p -> { State s = State.of(p.server); s.raidTicks = 40; });
-        then(2, () -> Minecraft.getInstance().options.hideGui = false);
-        shot(100, "d_lose_start");
-        shot(150, "d_lose_space");
-        shot(90, "d_lose_break");
-        report(150, "lost");
-        command(2, "horizon stop");
+        // raiders actually fighting
+        command(2, "effect give @s resistance 1000 3 true");
+        command(2, "gamemode survival");
+        for (int i = 0; i < 3; i++) command(2, "summon lasthorizon:raider " + (i * 3 - 3) + " 181 10");
+        report(2, "duel0");
+        look(2, 0, 10);
+        shot(40, "a_duel_1");
+        shot(60, "a_duel_2");
+        report(100, "duel1");
+        command(2, "kill @e[type=lasthorizon:raider]");
         command(2, "gamemode creative");
-        server(2, p -> { p.getAbilities().flying = true; p.onUpdateAbilities(); });
-        command(2, "tp @s 0.5 140 0.5");
 
-        // a distant collision
-        report(100, "stopped");
-        command(2, "horizon distant nexus");
-        server(2, p -> {});
-        // the azimuth is random: face it
-        then(2, () -> { aim = true; pitch = -22; yaw = -Beyond.azimuthNow(); });
-        shot(600, "e_distant_approach");
-        shot(330, "e_distant_hit");
-        shot(200, "e_distant_ring");
-        shot(500, "e_distant_nexus");
+        // their bomb
+        command(2, "horizon start 100");
+        command(2, "horizon goto 40");
+        command(2, "horizon raid");
+        report(200, "raid");
+        server(2, p -> {
+            var b = State.of(p.server).raidBomb;
+            p.teleportTo(p.serverLevel(), b.getX() + .5, b.getY() + 7, b.getZ() - 14.5, 0, 22);
+        });
+        then(2, () -> Minecraft.getInstance().options.hideGui = false);
+        look(2, 0, 22);
+        shot(300, "c_their_bomb");
+        server(2, p -> p.serverLevel().removeBlock(State.of(p.server).raidBomb, false));
+        report(60, "defused");
+        shot(2, "c_defused");
+        command(2, "horizon stop");
+
+        // one world down, the next moves in
+        command(20, "horizon start 100 3");
+        command(2, "horizon goto 62");
+        report(200, "three");
+        server(2, p -> { State s = State.of(p.server); s.armed = 30; s.setDirty(); });
+        report(600, "next_planet");
+        look(2, 0, -40);
+        shot(100, "c_next_planet");
+        command(2, "horizon stop");
 
         // the Shadow Man
-        command(2, "tp @s 0.5 110 0.5");
-        command(2, "shadow summon");
+        command(2, "tp @s 0.5 182 0.5");
+        command(200, "shadow summon");
         then(1, () -> aim = false);
-        shot(60, "f_intro_1");
-        shot(90, "f_intro_2");
+        shot(45, "f_intro_1");
+        shot(105, "f_intro_2");
         shot(100, "f_intro_3");
-        shot(40, "f_intro_4");
-        shot(80, "f_intro_5");
-        shot(50, "f_intro_6");
-        report(90, "arena");
-        command(2, "effect give @s resistance infinite 4 true");
-        command(2, "effect give @s night_vision infinite 0 true");
+        shot(100, "f_intro_4");
+        shot(60, "f_intro_5");
+        report(120, "arena");
+        look(2, 180, -15);
+        shot(100, "g_arena");
         command(2, "gamemode survival");
-        look(2, 180, -18);
-        for (int i = 0; i < 12; i++) shot(55, "g_fight_" + (char) ('a' + i));
-        look(2, 180, 25);
-        for (int i = 0; i < 6; i++) shot(55, "g_floor_" + (char) ('a' + i));
-        then(2, () -> { var o = Minecraft.getInstance().options; o.setCameraType(CameraType.THIRD_PERSON_BACK); });
-        look(2, 180, -5);
-        shot(40, "g_third");
-        then(2, () -> { var o = Minecraft.getInstance().options; o.setCameraType(CameraType.FIRST_PERSON); });
-        report(2, "fighting");
-        command(2, "shadow defeat");
-        then(1, () -> aim = false);
-        shot(60, "h_end_1");
-        shot(100, "h_end_2");
-        shot(100, "h_end_3");
-        shot(70, "h_end_4");
-        report(120, "after");
+        command(2, "effect clear @s");
+        report(120, "before_cast_out");
+        command(2, "damage @s 1000 minecraft:generic");
+        report(100, "cast_out");
+        shot(2, "g_cast_out");
     }
 
     @SubscribeEvent
@@ -201,6 +181,7 @@ public class HorizonSmoke4 {
             for (var c : mc.screen.children()) if (c instanceof net.minecraft.client.gui.components.Button b) { b.onPress(); break; }
         if (mc.player == null || mc.level == null || !ready) return;
         if (mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen)) return;
+        if (mc.player.getAbilities().mayfly) { mc.player.getAbilities().flying = true; }
         if (aim) {
             mc.player.setYRot(yaw);
             mc.player.setXRot(pitch);
