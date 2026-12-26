@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o lasthorizon.zip -d work
+      - run: unzip -o jamesrealm-0.6.zip -d work
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
