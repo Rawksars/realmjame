@@ -283,16 +283,17 @@ public class HorizonSmoke5 {
         } });
     }
 
-    private static void standOff(int delay, double back, double side, double up, float pitch, boolean front) {
+    private static void standOff(int delay, double back, double side, double up, float tilt, boolean front) {
         server(delay, p -> {
             State s = State.of(p.server);
             Gait g = Gait.at(p.serverLevel().getGameTime(), s.chapter, s.wakeAt, s.wakeX, s.wakeZ);
             Vec3 at = g.world(new Vec3(side, up, front ? back : -back));
-            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, g.yaw() + (front ? 180 : 0), pitch);
-            yaw = g.yaw() + (front ? 180 : 0);
+            float face = g.yaw() + (front ? 180 : 0);
+            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, face, tilt);
+            aim = true;
+            yaw = face;
+            pitch = tilt;
         });
-        then(1, () -> { aim = true; pitch = 0; });
-        then(1, () -> pitch = 0);
     }
 
     private static void build() {
