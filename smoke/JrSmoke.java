@@ -88,10 +88,10 @@ public class JrSmoke {
             cmd(p, "gamerule doDaylightCycle false");
             cmd(p, "weather clear 100000");
             cmd(p, "time set 6000");
-            cmd(p, "tp @s 0.5 199 -3.3");
+            cmd(p, "tp @s 0.5 199 -2.9");
         });
         server(200, p -> cmd(p, "fill -12 198 -8 12 198 8 smooth_stone"));
-        then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 24; });
+        then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 28; });
         pose("gob_front", 0, false, false, 60);
         pose("gob_quarter", 38, false, false, 40);
         pose("gob_side", 90, false, false, 40);

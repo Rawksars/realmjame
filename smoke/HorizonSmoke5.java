@@ -107,6 +107,10 @@ public class HorizonSmoke5 {
                 var shown = v.getClass().getDeclaredField("shown");
                 shown.setAccessible(true);
                 var g = (Land.Grid) shown.get(v);
+                var nf = v.getClass().getDeclaredField("next");
+                nf.setAccessible(true);
+                var nx = (Land.Grid) nf.get(v);
+                System.out.println("SHOT NEXT " + label + " " + (nx == null ? "none" : nx.centerX + "," + nx.centerZ + " sketched=" + nx.sketched + " ready=" + nx.ready));
                 System.out.println("SHOT VIEW " + label + " player=" + p.blockPosition().toShortString() + " window="
                         + (g == null ? "none" : g.centerX + "," + g.centerZ) + " built=" + State.of(p.server).built);
             } catch (Exception x) { System.out.println("SHOT FAIL " + x); }
@@ -123,12 +127,15 @@ public class HorizonSmoke5 {
         command(2, "horizon goto 78");
         command(2, "horizon pause");
         look(2, 0, -55);
-        views(900, "home0");
-        views(400, "home1");
+        views(100, "home_100");
+        views(100, "home_200");
+        views(300, "home0");
+        views(200, "home1");
         shot(20, "sky_home");
         tp(5, 600.5, 160, 0.5);
         shot(60, "sky_600_early");
-        views(400, "far1");
+        views(5, "early");
+        views(300, "far1");
         shot(10, "sky_600");
         look(2, 90, -18);
         shot(20, "sky_600_side");
