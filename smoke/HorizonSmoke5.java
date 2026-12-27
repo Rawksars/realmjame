@@ -247,41 +247,52 @@ public class HorizonSmoke5 {
         server(5, p -> say(tag + " chapter=" + State.of(p.server).chapter + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString() + " hp=" + p.getHealth()));
     }
 
+    private static volatile boolean auto;
+    private static int autoTicks, drops;
+    private static double best;
+    private static boolean was;
+
+    /** play the climb: forward all the way, sneak through each shudder */
+    private static void drive() {
+        var mc = Minecraft.getInstance();
+        if (!auto || mc.player == null || mc.level == null) return;
+        long t = mc.level.getGameTime() % TitanShape.SHUDDER;
+        boolean hold = t >= TitanShape.SHAKE - 12 && t < TitanShape.SHAKE + 40;
+        double y = mc.player.getY();
+        boolean tired = Climb.holding && Climb.grip < 30 && TitanShape.rest((int) Math.floor(y));
+        mc.options.keyShift.setDown(hold || tired);
+        mc.options.keyUp.setDown(!hold && !tired);
+        if (was && !Climb.holding && y < TitanShape.CROWN - 1) System.out.println("SHOT NOTE DROP " + (++drops) + " y=" + y + " z=" + mc.player.getZ() + " grip=" + (int) Climb.grip);
+        was = Climb.holding;
+        best = Math.max(best, y);
+        if (++autoTicks % 200 == 0) System.out.println("SHOT NOTE auto y=" + (int) y + " best=" + (int) best + " grip=" + (int) Climb.grip + " holding=" + Climb.holding);
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule keepInventory true");
         command(2, "horizon auto off");
-        command(2, "difficulty hard");
+        command(2, "difficulty peaceful");
         command(2, "gamemode survival");
-        command(2, "effect give @s minecraft:resistance 999 4 true");
         command(2, "effect give @s minecraft:night_vision 999 0 true");
-        server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); });
-        walkIn("first");
-        chapterNote("first");
-        shot(100, "x_first");
-        look(1, 0, -10);
-        key(5, "up", true);
-        for (int i = 0; i < 4; i++) pos(60, "climb" + i);
-        key(1, "up", false);
-        walkIn("again");
-        chapterNote("again");
-        // the top: beat the five waves and be taken inside the natural way
-        command(10, "horizon titan crown");
-        command(5, "gamemode survival");
-        for (int i = 0; i < 90; i++) {
-            int n = i;
-            server(20, p -> {
-                var mobs = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(90));
-                mobs.forEach(m -> m.kill());
-                p.setHealth(p.getMaxHealth());
-                if (n % 10 == 9) say("waves " + n + " chapter=" + State.of(p.server).chapter + " at=" + p.blockPosition().toShortString());
-            });
+        command(40, "horizon titan climb");
+        look(20, 0, -15);
+        then(40, () -> auto = true);
+        for (int y : new int[]{46, 224, 424, 682}) {
+            int[] left = {0};
+            then(1, new Runnable() { public void run() {
+                if (Minecraft.getInstance().player.getY() < y && ++left[0] < 4000) steps.add(index, new Step(1, this));
+            } });
+            shot(1, "c_" + y);
         }
-        chapterNote("inside");
-        shot(100, "x_inside");
-        for (int i = 0; i < 20; i++) server(30, p -> p.setHealth(p.getMaxHealth()));
-        chapterNote("end");
-        shot(20, "x_end");
+        then(1, new Runnable() { int n; public void run() {
+            var p = Minecraft.getInstance().player;
+            if (p.getY() < TitanShape.CROWN + .9 && ++n < 4000) steps.add(index, new Step(1, this));
+        } });
+        then(60, () -> { auto = false; var o = Minecraft.getInstance().options; o.keyUp.setDown(false); o.keyShift.setDown(false); });
+        pos(5, "TOP");
+        look(1, 0, 10);
+        shot(40, "c_top");
     }
 
     private static void wear0(ServerPlayer p, String m) {
@@ -355,6 +366,7 @@ public class HorizonSmoke5 {
             mc.player.yBodyRot = yaw;
             mc.player.yHeadRot = yaw;
         }
+        drive();
         if (index >= steps.size()) { mc.stop(); return; }
         if (++t >= steps.get(index).delay()) { t = 0; steps.get(index++).run().run(); }
     }
