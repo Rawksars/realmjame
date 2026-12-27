@@ -204,7 +204,7 @@ public class HorizonSmoke5 {
         then(delay, () -> {
             var p = Minecraft.getInstance().player;
             say(tag + " at=" + String.format("%.1f %.1f %.1f", p.getX(), p.getY(), p.getZ()) + " holding=" + Climb.holding
-                    + " grip=" + (int) Climb.grip + " hp=" + p.getHealth() + " dim=" + p.level().dimension().location());
+                    + " hp=" + p.getHealth() + " dim=" + p.level().dimension().location());
         });
     }
 
@@ -259,13 +259,13 @@ public class HorizonSmoke5 {
         long t = mc.level.getGameTime() % TitanShape.SHUDDER;
         boolean hold = t >= TitanShape.SHAKE - 12 && t < TitanShape.SHAKE + 40;
         double y = mc.player.getY();
-        boolean tired = Climb.holding && Climb.grip < 30 && TitanShape.rest((int) Math.floor(y));
+        boolean tired = false;
         mc.options.keyShift.setDown(hold || tired);
         mc.options.keyUp.setDown(!hold && !tired);
-        if (was && !Climb.holding && y < TitanShape.CROWN - 1) System.out.println("SHOT NOTE DROP " + (++drops) + " y=" + y + " z=" + mc.player.getZ() + " grip=" + (int) Climb.grip);
+        if (was && !Climb.holding && y < TitanShape.CROWN - 1) System.out.println("SHOT NOTE DROP " + (++drops) + " y=" + y + " z=" + mc.player.getZ());
         was = Climb.holding;
         best = Math.max(best, y);
-        if (++autoTicks % 200 == 0) System.out.println("SHOT NOTE auto y=" + (int) y + " best=" + (int) best + " grip=" + (int) Climb.grip + " holding=" + Climb.holding);
+        if (++autoTicks % 200 == 0) System.out.println("SHOT NOTE auto y=" + (int) y + " best=" + (int) best + " holding=" + Climb.holding);
     }
 
     private static void build() {
