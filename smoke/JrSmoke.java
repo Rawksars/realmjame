@@ -125,14 +125,16 @@ public class JrSmoke {
         shot(5, "r4_after");
         server(5, p -> {
             say(p, "everyone follow me");
-            friends.get(0).command(p, Companion.Order.TANK);
-            friends.get(1).command(p, Companion.Order.HEAL);
             cmd(p, "gamemode survival");
             cmd(p, "effect give @s resistance 600 3 true");
             cmd(p, "effect give @s regeneration 600 4 true");
             cmd(p, "tp @s 0.5 199 -10");
             boss = TorrentTorment.summon(p.serverLevel(), new net.minecraft.core.BlockPos(0, 199, 18));
             boss.setNoAi(true);
+        });
+        server(5, p -> {
+            friends.get(0).command(p, Companion.Order.TANK);
+            friends.get(1).command(p, Companion.Order.HEAL);
         });
         then(5, () -> { yaw = 0; pitch = -14; });
         shot(90, "t1_arrive");
