@@ -64,22 +64,31 @@ public class JrSmoke {
     }
 
     private static Creatures.Creature gob;
+    private static final String[] BATCH = {"goblin_raider", "goblin_shaman", "goblin_thief", "goblin_brute", "goblin_chief", "goblin_sapper"};
 
-    private static void pose(String name, float turn, boolean windup, boolean swing, int wait) {
+    private static Creatures.Creature put(ServerLevel level, String id, double x, double z, float turn) {
+        var m = Creatures.TYPES.get(id).get().create(level);
+        m.moveTo(x, 199, z, 180 + turn, 0);
+        m.setYHeadRot(180 + turn);
+        m.yBodyRot = 180 + turn;
+        m.setNoAi(true);
+        m.setPersistenceRequired();
+        level.addFreshEntity(m);
+        return m;
+    }
+
+    private static void clear(ServerLevel level, ServerPlayer p) {
+        level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(60)).forEach(Mob::discard);
+    }
+
+    /** two of each, turned different ways, close to the camera */
+    private static void pair(String id, String name, float a, float b, boolean windup) {
         server(5, p -> {
-            ServerLevel level = p.serverLevel();
-            level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(60)).forEach(Mob::discard);
-            gob = Creatures.TYPES.get("goblin_bomber").get().create(level);
-            gob.moveTo(.5, 199, -1.2, 180 + turn, 0);
-            gob.setYHeadRot(180 + turn);
-            gob.yBodyRot = 180 + turn;
-            gob.setNoAi(true);
-            gob.setPersistenceRequired();
-            level.addFreshEntity(gob);
-            gob.winding(windup);
+            clear(p.serverLevel(), p);
+            put(p.serverLevel(), id, 1.55, -.6, a);
+            put(p.serverLevel(), id, -.55, -.6, b).winding(windup);
         });
-        if (swing) server(30, p -> gob.swing(net.minecraft.world.InteractionHand.MAIN_HAND));
-        shot(wait, name);
+        shot(35, name);
     }
 
     private static void build() {
@@ -88,17 +97,20 @@ public class JrSmoke {
             cmd(p, "gamerule doDaylightCycle false");
             cmd(p, "weather clear 100000");
             cmd(p, "time set 6000");
-            cmd(p, "tp @s 0.5 199 -2.9");
+            cmd(p, "tp @s 0.5 199 -3.4");
         });
         server(200, p -> cmd(p, "fill -12 198 -8 12 198 8 smooth_stone"));
-        then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 28; });
-        pose("gob_front", 0, false, false, 60);
-        pose("gob_quarter", 38, false, false, 40);
-        pose("gob_side", 90, false, false, 40);
-        pose("gob_back", 180, false, false, 40);
-        pose("gob_back_quarter", 140, false, false, 40);
-        pose("gob_windup", 25, true, false, 40);
-        pose("gob_throw", 40, false, true, 3);
+        then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 18; });
+        for (String id : BATCH) {
+            pair(id, "a_" + id, 20, -35, false);
+            pair(id, "b_" + id, 145, 15, true);
+        }
+        server(5, p -> {
+            clear(p.serverLevel(), p);
+            for (int i = 0; i < BATCH.length; i++) put(p.serverLevel(), BATCH[i], 4.6 - i * 1.6, 1.5, 0);
+            put(p.serverLevel(), "goblin_bomber", -4.8, 1.5, 0);
+        });
+        shot(40, "c_family");
     }
 
     @SubscribeEvent
