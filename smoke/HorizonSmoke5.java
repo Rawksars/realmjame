@@ -200,7 +200,7 @@ public class HorizonSmoke5 {
         });
     }
 
-    private static void where(int delay, String tag) {
+    private static void pos(int delay, String tag) {
         then(delay, () -> {
             var p = Minecraft.getInstance().player;
             say(tag + " at=" + String.format("%.1f %.1f %.1f", p.getX(), p.getY(), p.getZ()) + " holding=" + Climb.holding
@@ -311,24 +311,24 @@ public class HorizonSmoke5 {
         command(5, "horizon titan climb");
         look(30, 0, -15);
         hud(1, true);
-        where(20, "start");
+        pos(20, "start");
         shot(20, "k_start");
         key(5, "up", true);
-        where(100, "climb1");
+        pos(100, "climb1");
         shot(1, "k_climb1");
         see(1, CameraType.THIRD_PERSON_BACK);
         look(1, 25, 10);
         shot(10, "k_third");
-        for (int i = 2; i < 9; i++) where(60, "climb" + i);
+        for (int i = 2; i < 9; i++) pos(60, "climb" + i);
         key(1, "up", false);
         see(1, CameraType.FIRST_PERSON);
         look(1, 0, -10);
-        for (int i = 0; i < 6; i++) { key(20, "sneak", true); where(80, "grip" + i); key(1, "sneak", false); }
+        for (int i = 0; i < 6; i++) { key(20, "sneak", true); pos(80, "grip" + i); key(1, "sneak", false); }
         for (int y : new int[]{300, 420, 600}) {
             server(5, p -> p.teleportTo(p.serverLevel(), TitanShape.routeX(y), y, TitanShape.hang(y), 0, 0));
-            where(20, "placed" + y);
+            pos(20, "placed" + y);
             key(1, "up", true);
-            where(100, "after" + y);
+            pos(100, "after" + y);
             shot(1, "k_" + y);
             see(1, CameraType.THIRD_PERSON_BACK);
             look(1, 40, 15);
@@ -339,7 +339,7 @@ public class HorizonSmoke5 {
         }
         server(5, p -> p.teleportTo(p.serverLevel(), TitanShape.routeX(744), 744, TitanShape.hang(744), 0, 0));
         key(2, "up", true);
-        for (int i = 0; i < 6; i++) where(25, "top" + i);
+        for (int i = 0; i < 6; i++) pos(25, "top" + i);
         shot(1, "k_top");
         key(1, "up", false);
         look(1, 0, 10);
