@@ -299,8 +299,8 @@ public class HorizonSmoke5 {
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "horizon auto off");
-        command(2, "difficulty hard");
-        command(2, "gamemode survival");
+        command(2, "difficulty peaceful");
+        command(2, "gamemode creative");
         server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); cmd(p, "horizon corrupted"); });
         then(60, () -> {});
         // a cow kept under its left foot until it is stepped on
@@ -309,7 +309,7 @@ public class HorizonSmoke5 {
             server(5, p -> {
                 State s = State.of(p.server);
                 Gait g = Gait.at(p.serverLevel().getGameTime(), s.chapter, s.wakeAt, s.wakeX, s.wakeZ);
-                Vec3 foot = g.world(new Vec3(-68, 14, 26));
+                Vec3 foot = g.world(g.posed(TitanShape.LEG_L, -68, 0, 26)).add(0, 14, 0);
                 if (n == 0) {
                     p.teleportTo(p.serverLevel(), foot.x + 60, 120, foot.z, 0, 0);
                     p.getAbilities().flying = true;
@@ -324,6 +324,7 @@ public class HorizonSmoke5 {
                 }
             });
         }
+        command(5, "gamemode survival");
         command(5, "horizon titan climb");
         waitFor(() -> Climb.holding);
         then(2, () -> auto = true);
