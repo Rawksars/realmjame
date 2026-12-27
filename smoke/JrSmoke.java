@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = JamesRealm.ID, value = Dist.CLIENT)
-public class InvSmoke {
+public class JrSmoke {
     private static boolean started;
     private static int wait, index, t;
     private static float yaw, pitch;
