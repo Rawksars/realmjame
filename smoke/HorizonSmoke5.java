@@ -195,13 +195,6 @@ public class HorizonSmoke5 {
         then(2, () -> Minecraft.getInstance().options.renderDistance().set(12));
         command(20, "gamemode spectator");
         gui(false);
-        server(100, HorizonSmoke5::cave);
-        look(5, 0, 0);
-        shot(300, "d_cave_a");
-        look(2, 110, 10);
-        shot(60, "d_cave_b");
-        at(-120.5, 104, 100.5, 180, 50);
-        shot(250, "d_end");
         story();
     }
 
@@ -230,116 +223,14 @@ public class HorizonSmoke5 {
         look(5, -90, -8);
         gui(false);
         shot(180, "s_island_hang");
-        shot(100, "s_island_shake");
-        look(1, -90, 5);
-        shot(70, "s_island_fall");
-        look(1, -90, 20);
-        shot(140, "s_island_crater");
-        // the Walker, sleeping
-        command(5, "gamemode spectator");
-        server(10, p -> {
-            var w = Titan.walker(p.serverLevel().getGameTime() + 150, 0, 0);
-            var dir = new net.minecraft.world.phys.Vec3(w.x, 0, w.z).normalize();
-            double x = w.x - dir.x * 420, z = w.z - dir.z * 420;
-            float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
-            p.teleportTo(p.serverLevel(), x, 150, z, yaw, -10);
-            HorizonSmoke5.yaw = yaw;
-            HorizonSmoke5.pitch = -10;
-        });
-        shot(200, "s_walker");
-        // wake it
-        command(5, "gamemode survival");
-        command(5, "difficulty peaceful");
-        server(10, p -> {
-            var level = p.serverLevel();
-            p.teleportTo(level, 1.5, 81, 36.5, 180, 40);
-            for (int x = 0; x < 3; x++)
-                for (int z = 0; z < 3; z++) {
-                    var where = new net.minecraft.core.BlockPos(x, 80, 29 + z);
-                    level.setBlockAndUpdate(where.below(), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
-                    var f = new net.minecraft.world.entity.decoration.ItemFrame(level, where, net.minecraft.core.Direction.UP);
-                    f.setItem(new net.minecraft.world.item.ItemStack(Story.PAGES.get(z * 3 + x).get()), false);
-                    level.addFreshEntity(f);
-                }
-        });
-        gui(true);
-        server(60, p -> {
-            State s = State.of(p.server);
-            System.out.println("SHOT CHAPTER " + s.chapter);
-            var w = Titan.walker(s.wakeAt, 0, 0);
-            var dir = new net.minecraft.world.phys.Vec3(w.x, 0, w.z).normalize();
-            HorizonSmoke5.yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
-            HorizonSmoke5.pitch = -16;
-        });
-        shot(30, "s_wake");
-        shot(70, "s_blast");
-        shot(200, "s_leaving");
-        // climbing
-        command(5, "horizon titan climb");
-        look(5, 90, -20);
-        shot(160, "s_climb_start");
-        command(5, "gamemode spectator");
-        gui(false);
-        at(55, 235, 150, 160, -5);
-        shot(300, "s_titan_front");
-        at(-105, 290, 110, -137, 0);
-        shot(100, "s_titan_side");
-        at(0, 375, -75, 0, 28);
-        shot(100, "s_titan_crown");
-        command(5, "gamemode creative");
-        command(5, "horizon titan crown");
-        command(2, "difficulty normal");
-        gui(true);
-        server(5, p -> { p.getAbilities().flying = false; p.onUpdateAbilities(); });
-        command(2, "gamemode survival");
-        server(2, p -> p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100000, 4)));
-        look(5, 180, 8);
-        shot(160, "s_waves");
-        for (int i = 0; i < 11; i++)
-            server(130, p -> {
-                var mobs = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80));
-                System.out.println("SHOT WAVE mobs=" + mobs.size() + " chapter=" + State.of(p.server).chapter + " y=" + p.getBlockY());
-                if (State.of(p.server).chapter == 2) mobs.forEach(m -> m.kill());
-            });
-        shot(5, "s_grab");
-        server(200, p -> System.out.println("SHOT INSIDE " + p.blockPosition().toShortString() + " chapter=" + State.of(p.server).chapter));
-        command(2, "difficulty peaceful");
-        command(2, "horizon titan inside");
-        look(5, 180, -6);
-        shot(150, "s_inside");
-        look(2, 130, -15);
-        shot(40, "s_inside_b");
-        command(2, "horizon pages");
-        server(10, p -> {
-            var where = new net.minecraft.core.BlockPos(Realms.TitanBody.INSIDE, Realms.TitanBody.FLOOR + 4, 0);
-            var state = p.serverLevel().getBlockState(where);
-            System.out.println("SHOT HEART " + state);
-            state.useWithoutItem(p.serverLevel(), p, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(where), net.minecraft.core.Direction.UP, where, false));
-        });
-        shot(100, "s_end_a");
-        shot(120, "s_end_b");
-        server(260, p -> System.out.println("SHOT HUSK " + p.level().dimension().location() + " " + p.blockPosition().toShortString()));
-        command(2, "gamemode spectator");
-        gui(false);
-        at(-95, 165, 60, -40, 20);
-        shot(300, "s_husk_wide");
-        at(13.5, 126, 306, 28, 10);
-        shot(150, "s_statue");
-        command(2, "gamemode survival");
-        gui(true);
-        at(.5, 108, 331.5, 0, -10);
-        shot(150, "s_rise_a");
-        shot(100, "s_rise_b");
-        server(450, p -> System.out.println("SHOT SKY " + p.level().dimension().location() + " " + p.blockPosition().toShortString() + " alive=" + p.isAlive()));
-        look(5, 40, 12);
-        shot(100, "s_sky_ground");
-        command(2, "gamemode spectator");
-        gui(false);
-        at(-62, 245, -62, -45, 27);
-        shot(150, "s_sky_wide");
-        command(2, "gamemode creative");
-        server(10, p -> cmd(p, "execute in minecraft:overworld run tp @s 0 100 0"));
-        server(120, p -> System.out.println("SHOT RETURN " + p.level().dimension().location()));
+        for (int i = 0; i < 8; i++) {
+            int n = i;
+            shot(28, "s_island_" + n);
+            server(1, p -> p.serverLevel().getEntities(Content.ISLAND.get(), e -> true)
+                    .forEach(e -> System.out.println("SHOT ISLANDAT " + n + " y=" + e.getY() + " age=" + e.age())));
+        }
+        look(1, -90, 22);
+        shot(100, "s_island_crater");
     }
 
     private static void look0(State s) {
