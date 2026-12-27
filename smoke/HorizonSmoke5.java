@@ -122,23 +122,110 @@ public class HorizonSmoke5 {
                 + " flying=" + p.getAbilities().flying + " gravity=" + p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY)));
     }
 
+    private static void toCity(ServerPlayer p) {
+        for (int r = 0; r < 120; r++)
+            for (int lx = -r; lx <= r; lx++)
+                for (int lz = -r; lz <= r; lz++) {
+                    if (Math.max(Math.abs(lx), Math.abs(lz)) != r || City.lot(lx, lz) == null) continue;
+                    if (City.lot(lx + 2, lz) == null || City.lot(lx - 2, lz) == null || City.lot(lx, lz + 2) == null) continue;
+                    var terra = p.server.getLevel(Director.TERRA);
+                    terra.getChunk((lx * City.LOT) >> 4, (lz * City.LOT) >> 4);
+                    int y = terra.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, lx * City.LOT, lz * City.LOT);
+                    if (terra.getBlockState(new net.minecraft.core.BlockPos(lx * City.LOT, y - 1, lz * City.LOT)).getFluidState().isEmpty()) {
+                        cityX = lx * City.LOT; cityY = y; cityZ = lz * City.LOT;
+                        System.out.println("SHOT CITY " + cityX + " " + cityY + " " + cityZ);
+                        p.teleportTo(terra, cityX, cityY + 45, cityZ, 0, 20);
+                        return;
+                    }
+                }
+    }
+
+    private static volatile int cityX, cityY, cityZ;
+
+    private static void mob(ServerPlayer p, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type, double x, double y, double z) {
+        var m = type.spawn(p.serverLevel(), net.minecraft.core.BlockPos.containing(x, y, z), net.minecraft.world.entity.MobSpawnType.EVENT);
+        if (m != null) { m.setNoAi(true); m.setYRot(0); m.yBodyRot = 0; m.yHeadRot = 0; }
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
-        command(2, "time set 18000");
+        command(2, "time set 6000");
         command(2, "weather clear 1000000");
-        tp(2, 0.5, 150, 0.5);
-        for (String kind : new String[]{"horizon distant", "horizon distant nexus"}) {
-            command(100, kind);
-            then(5, () -> { aim = true; yaw = -Beyond.azimuthNow(); pitch = -25; });
-            String n = kind.endsWith("nexus") ? "nx" : "di";
-            shot(300, n + "_drift");
-            shot(640, n + "_burst");
-            shot(220, n + "_after");
-            then(2, () -> yaw = -(Beyond.azimuthNow() + 55));
-            shot(420, n + "_bomb");
-            server(900, p -> System.out.println("SHOT STATE " + kind + " alive=" + p.isAlive()));
-        }
+        command(2, "horizon auto off");
+        tp(2, 0.5, 110, 0.5);
+        command(60, "horizon goto 62");
+        command(2, "horizon pause");
+        server(5, p -> { State s = State.of(p.server); System.out.println("SHOT DIR " + s.azimuth + " " + s.elevation); });
+        look(2, 0, -55);
+        shot(500, "a_up_62");
+        look(2, 90, -30);
+        shot(60, "a_side_62");
+        look(2, 180, -8);
+        shot(60, "a_horizon_62");
+        look(2, 0, 25);
+        shot(60, "a_ground_62");
+        command(10, "horizon goto 82");
+        look(2, 0, -60);
+        shot(300, "a_up_82");
+        look(2, 60, -18);
+        shot(90, "a_lamps_82");
+        shot(120, "a_lamps_82b");
+        command(10, "horizon goto 40");
+        look(2, 0, -35);
+        shot(200, "a_early_40");
+        // their streets from the ground
+        command(10, "horizon goto 20");
+        server(20, HorizonSmoke5::toCity);
+        look(20, 30, 28);
+        shot(900, "c_city_high");
+        server(5, p -> p.teleportTo(p.serverLevel(), cityX + .5, cityY + 4, cityZ + .5, 0, -12));
+        look(2, 0, -14);
+        shot(120, "c_street");
+        look(2, 140, -5);
+        shot(40, "c_street_b");
+        command(10, "horizon stop");
+        command(5, "execute in minecraft:overworld run tp @s 0.5 110 0.5");
+        // the end of the world
+        command(40, "horizon fuse");
+        shot(40, "g_040");
+        shot(70, "g_110");
+        shot(60, "g_170");
+        shot(52, "g_222");
+        shot(22, "g_244");
+        shot(56, "g_300");
+        shot(40, "g_340");
+        gui(false);
+        look(200, 180, -18);
+        shot(300, "w_shrine");
+        look(2, 180, -55);
+        shot(60, "w_shrine_up");
+        look(2, 20, -30);
+        shot(33, "w_sky_a");
+        shot(27, "w_sky_b");
+        shot(41, "w_sky_c");
+        look(2, 130, -40);
+        shot(30, "w_sky_d");
+        command(5, "gamemode spectator");
+        tp(2, 0.5, 130, 90.5);
+        look(2, 0, 14);
+        shot(300, "w_land_a");
+        look(2, 90, 10);
+        shot(60, "w_land_b");
+        tp(2, 200.5, 105, 200.5);
+        look(2, 45, 8);
+        shot(300, "w_land_c");
+        command(5, "gamemode creative");
+        tp(2, 0.5, 80.2, 28.5);
+        server(20, p -> {
+            mob(p, Content.EVOLVED.get(), -2.5, 80, 23.5);
+            mob(p, Content.COLOSSUS.get(), 2.5, 80, 22);
+            mob(p, Content.ARC_DRONE.get(), -.5, 82, 24);
+        });
+        look(2, 180, 0);
+        shot(80, "w_mobs");
+        server(5, p -> Gaia.restore(p.server, State.of(p.server)));
+        server(100, p -> System.out.println("SHOT STATE restored dim=" + p.level().dimension().location() + " fused=" + State.of(p.server).fused + " alive=" + p.isAlive()));
     }
 
     private static void look0(State s) {
