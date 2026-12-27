@@ -214,22 +214,22 @@ public class HorizonSmoke5 {
                     if (is == null || is.r() > 24 || Math.hypot(is.x(), is.z()) < 120 || GreatCity.near((int) is.x(), (int) is.z()) < 220) continue;
                     p.getAbilities().flying = true;
                     p.onUpdateAbilities();
-                    p.teleportTo(level, is.x() - 78, 125, is.z(), -90, 0);
+                    p.teleportTo(level, is.x() - 46, 122, is.z(), -90, -25);
                     System.out.println("SHOT ISLAND at " + is);
                     Director.later(200, () -> System.out.println("SHOT ISLAND drop=" + FallingIsland.drop(level, p)));
                     return;
                 }
         });
-        look(5, -90, -8);
+        look(5, -90, -28);
         gui(false);
         shot(180, "s_island_hang");
         for (int i = 0; i < 8; i++) {
             int n = i;
             shot(28, "s_island_" + n);
             server(1, p -> p.serverLevel().getEntities(Content.ISLAND.get(), e -> true)
-                    .forEach(e -> System.out.println("SHOT ISLANDAT " + n + " y=" + e.getY() + " age=" + e.age())));
+                    .forEach(e -> System.out.println("SHOT ISLANDAT " + n + " at=" + e.blockPosition().toShortString() + " y=" + e.getY() + " age=" + e.age())));
         }
-        look(1, -90, 22);
+        look(1, -90, 30);
         shot(100, "s_island_crater");
     }
 
