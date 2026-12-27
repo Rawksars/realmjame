@@ -280,7 +280,7 @@ public class HorizonSmoke5 {
         shot(160, "s_climb_start");
         command(5, "gamemode spectator");
         gui(false);
-        at(0, 215, 185, 180, -10);
+        at(55, 235, 150, 160, -5);
         shot(300, "s_titan_front");
         at(-105, 290, 110, -137, 0);
         shot(100, "s_titan_side");
@@ -295,12 +295,13 @@ public class HorizonSmoke5 {
         server(2, p -> p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100000, 4)));
         look(5, 180, 8);
         shot(160, "s_waves");
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; i < 11; i++)
             server(130, p -> {
                 var mobs = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80));
                 System.out.println("SHOT WAVE mobs=" + mobs.size() + " chapter=" + State.of(p.server).chapter + " y=" + p.getBlockY());
                 if (State.of(p.server).chapter == 2) mobs.forEach(m -> m.kill());
             });
+        shot(5, "s_grab");
         server(200, p -> System.out.println("SHOT INSIDE " + p.blockPosition().toShortString() + " chapter=" + State.of(p.server).chapter));
         command(2, "difficulty peaceful");
         command(2, "horizon titan inside");
@@ -326,7 +327,7 @@ public class HorizonSmoke5 {
         shot(150, "s_statue");
         command(2, "gamemode survival");
         gui(true);
-        at(.5, 108, 318.5, 0, -10);
+        at(.5, 108, 331.5, 0, -10);
         shot(150, "s_rise_a");
         shot(100, "s_rise_b");
         server(450, p -> System.out.println("SHOT SKY " + p.level().dimension().location() + " " + p.blockPosition().toShortString() + " alive=" + p.isAlive()));
