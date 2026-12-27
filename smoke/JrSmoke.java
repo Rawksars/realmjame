@@ -64,7 +64,7 @@ public class JrSmoke {
     }
 
     private static Creatures.Creature gob;
-    private static final String[] BATCH = {"yeti", "rock_ogre", "stone_shambler", "ash_brute", "powder_brute", "lapis_golem", "redstone_construct", "obsidian_golem"};
+    private static final String[] BATCH = {"goblin_raider", "goblin_chief", "myconid", "scarecrow", "bog_lurker", "yeti", "null_knight", "siren"};
 
     private static Creatures.Creature put(ServerLevel level, String id, double x, double z, float turn) {
         var m = Creatures.TYPES.get(id).get().create(level);
