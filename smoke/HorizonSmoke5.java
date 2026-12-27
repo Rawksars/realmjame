@@ -161,7 +161,7 @@ public class HorizonSmoke5 {
         shot(500, "a_up_62");
         command(10, "horizon goto 82");
         look(2, 0, -60);
-        shot(300, "a_up_82");
+        shot(700, "a_up_82");
         look(2, 60, -18);
         shot(90, "a_lamps_82");
         tp(2, 0.5, 80, 0.5);
