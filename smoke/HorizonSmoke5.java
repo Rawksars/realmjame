@@ -162,10 +162,14 @@ public class HorizonSmoke5 {
         command(5, "horizon travel");
         server(100, p -> {
             City.Lot best = null;
-            for (int i = 110; i < 170; i++) for (int j = 110; j < 170; j++) {
+            var gen = p.serverLevel().getChunkSource().getGenerator();
+            var rs = p.serverLevel().getChunkSource().randomState();
+            for (int i = 90; i < 190; i += 2) for (int j = 90; j < 190; j += 2) {
                 City.Lot l = City.lot(i, j);
-                if (l != null && (best == null || l.height() > best.height()) && Math.hypot(l.x0() - 3000, l.z0() - 3000) > 160
-                        && Math.hypot(l.x0() - 3000, l.z0() - 3000) < 600) best = l;
+                if (l == null || l.height() < 60 || Math.hypot(l.x0() - 3000, l.z0() - 3000) < 160) continue;
+                if (gen.getBaseHeight(l.x0(), l.z0(), net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, p.serverLevel(), rs) < 66
+                        || gen.getBaseHeight(l.x0(), l.z0() + 80, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, p.serverLevel(), rs) < 66) continue;
+                if (best == null || Math.hypot(l.x0() - 3000, l.z0() - 3000) < Math.hypot(best.x0() - 3000, best.z0() - 3000)) best = l;
             }
             System.out.println("SHOT STATE city " + best);
             cmd(p, "tp @s " + best.x0() + " 150 " + (best.z0() + 85));
