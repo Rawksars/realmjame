@@ -6,6 +6,8 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
@@ -185,46 +187,199 @@ public class HorizonSmoke5 {
         System.out.println("SHOT MISSING cave");
     }
 
-    private static void report(ServerPlayer p, String tag) {
-        var mobs = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80));
-        var names = new java.util.TreeMap<String, Integer>();
-        mobs.forEach(m -> names.merge(m.getType().toShortString(), 1, Integer::sum));
-        System.out.println("SHOT REPRO " + tag + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString()
-                + " hp=" + p.getHealth() + " mobs=" + names);
+    private static void say(String w) { System.out.println("SHOT NOTE " + w); }
+
+    private static void see(int delay, CameraType type) { then(delay, () -> Minecraft.getInstance().options.setCameraType(type)); }
+
+    private static void hud(int delay, boolean on) { then(delay, () -> Minecraft.getInstance().options.hideGui = !on); }
+
+    private static void key(int delay, String which, boolean down) {
+        then(delay, () -> {
+            var o = Minecraft.getInstance().options;
+            (which.equals("up") ? o.keyUp : which.equals("sneak") ? o.keyShift : which.equals("jump") ? o.keyJump : o.keyLeft).setDown(down);
+        });
+    }
+
+    private static void where(int delay, String tag) {
+        then(delay, () -> {
+            var p = Minecraft.getInstance().player;
+            say(tag + " at=" + String.format("%.1f %.1f %.1f", p.getX(), p.getY(), p.getZ()) + " holding=" + Climb.holding
+                    + " grip=" + (int) Climb.grip + " hp=" + p.getHealth() + " dim=" + p.level().dimension().location());
+        });
+    }
+
+    private static ItemStack item(String n) {
+        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(LastHorizon.ID, n)));
+    }
+
+    private static void wear(int delay, String m) {
+        server(delay, p -> {
+            p.setItemSlot(EquipmentSlot.HEAD, item(m + "_helmet"));
+            p.setItemSlot(EquipmentSlot.CHEST, item(m + "_chestplate"));
+            p.setItemSlot(EquipmentSlot.LEGS, item(m + "_leggings"));
+            p.setItemSlot(EquipmentSlot.FEET, item(m + "_boots"));
+            p.getInventory().selected = 0;
+            p.getInventory().setItem(0, item(m.equals("bloodstone") ? m + "_katana" : m + "_sword"));
+            p.setItemSlot(EquipmentSlot.OFFHAND, item(m.equals("bloodstone") ? m + "_war_axe" : m + "_pickaxe"));
+        });
+    }
+
+    private static void toWalker(double dist, double height) {
+        server(10, p -> {
+            var it = Titan.walker(p.serverLevel().getGameTime(), 0, 0);
+            p.teleportTo(p.serverLevel(), it.x - dist, height, it.z, -90, 0);
+            say("walker at " + it);
+        });
+        look(1, -90, height > 150 ? -8 : -24);
     }
 
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule keepInventory true");
+        command(2, "gamerule doDaylightCycle false");
+        command(2, "time set 6000");
         command(2, "horizon auto off");
-        server(40, p -> { State s = State.of(p.server); s.fused = true; s.setDirty(); cmd(p, "horizon corrupted"); });
-        command(20, "difficulty hard");
-        command(10, "horizon titan crown");
-        command(2, "gamemode survival");
-        server(2, p -> p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100000, 4)));
-        for (int i = 0; i < 14; i++)
-            server(100, p -> {
-                report(p, "crown");
-                if (State.of(p.server).chapter == 2)
-                    p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80)).forEach(m -> m.kill());
-            });
-        for (int i = 0; i < 12; i++) {
-            int n = i;
-            server(100, p -> {
-                report(p, "inside" + n);
-                var at = Realms.TitanBody.page(n % 9);
-                if (n > 2) p.teleportTo(p.serverLevel(), at.getX() + .5, at.getY() + 1, at.getZ() + 1.5, 180, 30);
-                p.setHealth(20);
-            });
-            shot(10, "r_inside" + i);
-            server(5, p -> {
-                var at = Realms.TitanBody.page(n % 9);
-                var state = p.serverLevel().getBlockState(at);
-                if (n > 2) state.useWithoutItem(p.serverLevel(), p, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false));
-                System.out.println("SHOT REPRO chest " + state.getBlock().getDescriptionId());
-            });
-            server(20, p -> p.closeContainer());
+        command(2, "gamemode creative");
+        at(0.5, 180, 0.5, 180, 8);
+        hud(1, false);
+        for (String m : Deep.METALS) {
+            wear(10, m);
+            see(2, CameraType.THIRD_PERSON_FRONT);
+            look(1, 165, 6);
+            shot(40, "a_" + m + "_front");
+            see(2, CameraType.THIRD_PERSON_BACK);
+            look(1, 215, 6);
+            shot(20, "a_" + m + "_back");
         }
+        see(1, CameraType.FIRST_PERSON);
+        hud(1, true);
+        for (String m : Deep.METALS) {
+            wear(2, m);
+            shot(20, "h_" + m);
+        }
+        hud(2, false);
+
+        // the Walker on the horizon, from the ground and from high up
+        server(20, p -> { State s = State.of(p.server); s.fused = true; s.setDirty(); cmd(p, "horizon corrupted"); });
+        command(40, "effect give @s minecraft:night_vision 999 0 true");
+        toWalker(330, 100);
+        shot(160, "w_ground");
+        toWalker(330, 175);
+        shot(100, "w_mid");
+        toWalker(330, 260);
+        shot(100, "w_high");
+
+        // a cave
+        server(10, p -> {
+            var level = p.serverLevel();
+            for (int i = 0; i < 4000; i++) {
+                int x = 200 + (i % 60) * 3, z = 100 + (i / 60) * 3;
+                level.getChunk(x >> 4, z >> 4);
+                int run = 0;
+                for (int y = 20; y < 55; y++) {
+                    run = level.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).isAir() ? run + 1 : 0;
+                    if (run == 9) {
+                        p.teleportTo(level, x + .5, y - 5, z + .5, 0, 0);
+                        say("cave " + x + " " + y + " " + z);
+                        return;
+                    }
+                }
+            }
+        });
+        look(1, 0, 0);
+        shot(100, "c_cave_a");
+        look(1, 130, 10);
+        shot(30, "c_cave_b");
+
+        // the Walker itself, from outside
+        command(10, "horizon titan climb");
+        command(20, "gamemode creative");
+        at(0.5, 330, -330, 0, -12);
+        shot(200, "t_back");
+        at(-250, 520, -250, -45, 8);
+        shot(120, "t_quarter");
+        at(0.5, 700, 210, 180, 8);
+        shot(120, "t_face");
+        at(0.5, 120, 260, 180, -22);
+        shot(120, "t_feet");
+
+        // the climb, by hand
+        command(5, "effect clear @s");
+        command(5, "gamemode survival");
+        command(5, "effect give @s minecraft:resistance 999 4 true");
+        command(5, "horizon titan climb");
+        look(30, 0, -15);
+        hud(1, true);
+        where(20, "start");
+        shot(20, "k_start");
+        key(5, "up", true);
+        where(100, "climb1");
+        shot(1, "k_climb1");
+        see(1, CameraType.THIRD_PERSON_BACK);
+        look(1, 25, 10);
+        shot(10, "k_third");
+        for (int i = 2; i < 9; i++) where(60, "climb" + i);
+        key(1, "up", false);
+        see(1, CameraType.FIRST_PERSON);
+        look(1, 0, -10);
+        for (int i = 0; i < 6; i++) { key(20, "sneak", true); where(80, "grip" + i); key(1, "sneak", false); }
+        for (int y : new int[]{300, 420, 600}) {
+            server(5, p -> p.teleportTo(p.serverLevel(), TitanShape.routeX(y), y, TitanShape.hang(y), 0, 0));
+            where(20, "placed" + y);
+            key(1, "up", true);
+            where(100, "after" + y);
+            shot(1, "k_" + y);
+            see(1, CameraType.THIRD_PERSON_BACK);
+            look(1, 40, 15);
+            shot(8, "k_third_" + y);
+            see(1, CameraType.FIRST_PERSON);
+            look(1, 0, -10);
+            key(1, "up", false);
+        }
+        server(5, p -> p.teleportTo(p.serverLevel(), TitanShape.routeX(744), 744, TitanShape.hang(744), 0, 0));
+        key(2, "up", true);
+        for (int i = 0; i < 6; i++) where(25, "top" + i);
+        shot(1, "k_top");
+        key(1, "up", false);
+        look(1, 0, 10);
+        shot(40, "k_crown");
+
+        // inside, and fight whatever is in there
+        command(10, "difficulty hard");
+        command(10, "horizon titan inside");
+        command(5, "gamemode survival");
+        wear(5, "astralith");
+        look(5, 180, 0);
+        shot(100, "i_in");
+        for (int i = 0; i < 60; i++) {
+            int n = i;
+            server(12, p -> {
+                if (n % 20 == 19) wear0(p, n < 30 ? "bloodstone" : "nexium");
+                var mobs = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(70));
+                if (!mobs.isEmpty()) {
+                    var m = mobs.get(0);
+                    var to = p.position().add(p.getLookAngle().x * 2.5, 0, p.getLookAngle().z * 2.5);
+                    m.teleportTo(to.x, to.y, to.z);
+                    if (n % 6 < 4) { p.attack(m); }
+                    if (n % 6 == 4) p.getMainHandItem().use(p.serverLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                }
+                if (n % 10 == 9) say("fight " + n + " mobs=" + mobs.size() + " hp=" + p.getHealth());
+                p.setHealth(p.getMaxHealth());
+                p.getFoodData().setFoodLevel(20);
+            });
+            if (n % 12 == 6) shot(1, "i_fight" + n / 12);
+        }
+        command(5, "gamemode creative");
+        command(5, "effect give @s minecraft:night_vision 999 0 true");
+        for (int[] v : new int[][]{{0, 130, 55, 180, 8}, {45, 140, 0, 90, 15}}) {
+            at(Realms.TitanBody.INSIDE + v[0] + .5, v[1], v[2] + .5, v[3], v[4]);
+            shot(80, "i_view" + v[0]);
+        }
+    }
+
+    private static void wear0(ServerPlayer p, String m) {
+        p.getInventory().setItem(p.getInventory().selected, item(m.equals("bloodstone") ? m + "_katana" : m + "_sword"));
     }
 
     private static void at(double x, double y, double z, float yaw, float pitch) {

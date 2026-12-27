@@ -20,7 +20,7 @@ jobs:
           cp smoke/${{ matrix.harness }}.java work/src/main/java/com/james/${{ matrix.pkg }}/
           mkdir -p work/run
           if [ -f smoke/extra.jar ]; then mkdir -p work/run/mods; cp smoke/extra.jar work/run/mods/; fi
-          printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:8\nsimulationDistance:5\nmaxFps:30\ntutorialStep:none\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n' > work/run/options.txt
+          printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:12\nsimulationDistance:5\nmaxFps:30\ntutorialStep:none\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n' > work/run/options.txt
           printf '\nneoForge { runs { client { client()\n programArguments.addAll("--width", "1280", "--height", "720") } } }\n' >> work/build.gradle
       - uses: actions/setup-java@v4
         with:
