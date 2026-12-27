@@ -321,13 +321,16 @@ public class HorizonSmoke5 {
         shot(100, "g_cam");
         waitFor(() -> Climb.h > 130 || !Climb.holding);
         shot(1, "g_cam2");
+        for (int i = 3; i <= 5; i++) shot(37, "g_cam" + i);
         stop(1);
         // die on the way up, and come back to the foothold
         command(5, "kill @s");
         then(40, () -> Minecraft.getInstance().player.respawn());
         then(40, () -> aim = false);
         pos(60, "after_death");
-        shot(20, "g_respawn");
+        shot(100, "g_respawn");
+        pos(100, "still_alive");
+        server(1, p -> say("cows left near " + p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.Cow.class, p.getBoundingBox().inflate(300)).stream().map(c -> (int) c.getHealth()).toList()));
         // let go from high up and live
         waitFor(() -> Climb.holding);
         then(2, () -> auto = true);
