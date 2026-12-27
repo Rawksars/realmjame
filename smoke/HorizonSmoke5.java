@@ -117,42 +117,62 @@ public class HorizonSmoke5 {
         });
     }
 
+    private static void where(int delay, String label) {
+        server(delay, p -> System.out.println("SHOT STATE " + label + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString()
+                + " flying=" + p.getAbilities().flying + " gravity=" + p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY)));
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
         command(2, "time set 6000");
         command(2, "weather clear 1000000");
         tp(2, 0.5, 150, 0.5);
-        command(300, "horizon start 100");
-        command(2, "horizon goto 78");
-        command(2, "horizon pause");
-        look(2, 0, -55);
-        views(100, "home_100");
-        views(100, "home_200");
-        views(300, "home0");
-        views(200, "home1");
-        shot(20, "sky_home");
-        tp(5, 600.5, 160, 0.5);
-        shot(60, "sky_600_early");
-        shot(100, "sky_600_mid");
-        views(5, "early");
-        views(300, "far1");
-        shot(10, "sky_600");
-        look(2, 90, -18);
-        shot(20, "sky_600_side");
-        look(2, 0, -55);
-        tp(5, -2400.5, 160, 1900.5);
-        shot(100, "sky_3000_early");
-        views(600, "far2");
-        shot(10, "sky_3000");
-        look(2, 180, -30);
-        shot(20, "sky_3000_back");
-        // and drifting along a little, where only a strip is new
-        tp(5, -2320.5, 160, 1900.5);
-        shot(12, "sky_hop_a");
-        shot(30, "sky_hop_b");
-        views(200, "hop");
-        command(2, "horizon stop");
+        gui(false);
+        tp(100, 0.5, 470, 0.5);
+        look(2, 0, -35);
+        shot(80, "a_climb_up");
+        look(2, 0, 15);
+        shot(10, "a_climb_down");
+        tp(2, 0.5, 650, 0.5);
+        where(100, "after-edge");
+        gui(true);
+        look(2, 180, 0);
+        shot(80, "b_space_north");
+        gui(false);
+        look(2, 180, -20);
+        shot(10, "b_space_moon");
+        look(2, 0, 0);
+        shot(10, "b_space_south");
+        look(2, 90, -10);
+        shot(10, "b_space_west");
+        look(2, 270, -10);
+        shot(10, "b_space_east");
+        look(2, 180, 75);
+        shot(10, "b_space_down");
+        look(2, 0, -80);
+        shot(10, "b_space_up");
+        tp(2, 0.5, 170, -320);
+        look(2, 180, 0);
+        shot(30, "c_near_moon");
+        tp(2, 0.5, 170, -350);
+        where(200, "after-moon");
+        look(2, 180, 12);
+        shot(200, "d_moon_arrive");
+        look(2, 45, 8);
+        shot(40, "d_moon_ne");
+        look(2, 300, -25);
+        shot(10, "d_moon_sky");
+        tp(2, 0.5, 190, 0.5);
+        look(2, 180, 38);
+        shot(200, "d_moon_high");
+        look(2, 0, 30);
+        shot(20, "d_moon_high2");
+        command(2, "horizon space");
+        where(60, "cmd-space");
+        tp(2, 0.5, 10, 0.5);
+        where(100, "after-dive");
+        gui(true);
     }
 
     private static void look0(State s) {
