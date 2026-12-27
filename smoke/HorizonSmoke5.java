@@ -157,14 +157,24 @@ public class HorizonSmoke5 {
         tp(2, 0.5, 205, 0.5);
         look(2, 40, -18);
         shot(60, "r_sky_close");
-        // up into their streets
+        // up into their streets, once the sky is quiet again
+        command(2, "horizon stop");
         command(5, "horizon travel");
-        look(100, 0, 15);
-        tp(2, 3005.5, 175, 3018.5);
-        shot(900, "s_city_n");
-        look(2, 90, 15);
+        server(100, p -> {
+            City.Lot best = null;
+            for (int i = 110; i < 170; i++) for (int j = 110; j < 170; j++) {
+                City.Lot l = City.lot(i, j);
+                if (l != null && (best == null || l.height() > best.height()) && Math.hypot(l.x0() - 3000, l.z0() - 3000) > 160
+                        && Math.hypot(l.x0() - 3000, l.z0() - 3000) < 600) best = l;
+            }
+            System.out.println("SHOT STATE city " + best);
+            cmd(p, "tp @s " + best.x0() + " 150 " + (best.z0() + 85));
+        });
+        look(2, 180, 18);
+        shot(1400, "s_city_n");
+        look(2, 130, 25);
         shot(20, "s_city_w");
-        look(2, 200, 20);
+        look(2, 210, 5);
         shot(20, "s_city_s");
         command(2, "horizon stop");
         command(2, "horizon moon");
