@@ -78,83 +78,111 @@ public class JrSmoke {
         }
     }
 
+    private static double ix, iy, iz;
+    private static final List<net.minecraft.world.entity.Mob> pets = new ArrayList<>();
+
+    private static void look(int delay, float y, float x) { then(delay, () -> { yaw = y; pitch = x; }); }
+
+    /** stand at a place measured from the dungeon's middle floor */
+    private static void view(String name, double x, double y, double z, float yw, float pt) {
+        server(5, p -> cmd(p, "tp @s " + (ix + x) + " " + (iy + y) + " " + (iz - 46 + z)));
+        then(2, () -> { yaw = yw; pitch = pt; });
+        shot(50, name);
+    }
+
+    private static void where(String label) {
+        server(1, p -> {
+            for (var m : pets) System.out.println("SHOT MOB " + label + " " + m.getType().toShortString() + " y=" + String.format("%.2f", m.getY())
+                    + " x=" + String.format("%.1f", m.getX()) + " z=" + String.format("%.1f", m.getZ()) + " wet=" + m.isInWater()
+                    + " hp=" + m.getHealth() + " alive=" + m.isAlive());
+        });
+    }
+
+    private static net.minecraft.world.entity.Mob summon(ServerPlayer p, String id, double x, double y, double z) {
+        var m = (net.minecraft.world.entity.Mob) Creatures.TYPES.get(id).get().spawn(p.serverLevel(),
+                net.minecraft.core.BlockPos.containing(x, y, z), net.minecraft.world.entity.MobSpawnType.COMMAND);
+        m.setPersistenceRequired();
+        pets.add(m);
+        return m;
+    }
+
     private static void build() {
         server(20, p -> {
-            cmd(p, "gamerule doMobSpawning false");
             cmd(p, "gamerule doDaylightCycle false");
-            cmd(p, "weather clear 100000");
-            cmd(p, "time set 6000");
-            cmd(p, "tp @s 0.5 199 -6");
+            cmd(p, "gamerule doMobSpawning false");
+            cmd(p, "time set noon");
+            cmd(p, "weather clear");
+            cmd(p, "gamemode spectator");
+            cmd(p, "effect give @s night_vision 6000 0 true");
         });
-        server(200, p -> {
+        look(5, 0, 0);
+        server(20, p -> {
+            long t0 = System.currentTimeMillis();
+            cmd(p, "execute in minecraft:overworld run jr dungeon redstone");
+            System.out.println("SHOT BUILT ms=" + (System.currentTimeMillis() - t0));
+        });
+        server(100, p -> { ix = p.getX(); iy = p.getY(); iz = p.getZ(); System.out.println("SHOT IN " + ix + " " + iy + " " + iz); });
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        view("d1_entrance", 0, 3, 56, 180, 0);
+        view("d2_chamber", 0, 14, 24, 180, 8);
+        view("d3_gallery", -24, 16, 20, -135, 15);
+        view("d4_throne", 0, 8, -36, 180, 5);
+        view("d5_works", 34, 9, 0, -90, 15);
+        view("d6_quarters", -34, 10, 0, 90, 10);
+        view("d7_vault", 36, 6, 36, -45, 25);
+        view("d8_above", 0, 110, 66, 180, 55);
+        server(10, p -> cmd(p, "tp @s " + (ix + 3000) + " 100 " + iz));
+        server(20, p -> cmd(p, "jr dungeon lapis"));
+        server(100, p -> { ix = p.getX(); iy = p.getY(); iz = p.getZ(); });
+        view("e1_entrance", 0, 3, 56, 180, 0);
+        view("e2_chamber", 0, 14, 24, 180, 8);
+        view("e3_works", 34, 9, 0, -90, 15);
+        // one that the world generator made by itself
+        server(10, p -> {
+            var c = Dungeon.centre(p.serverLevel().getSeed(), -200, -200);
+            ix = c.getX(); iy = c.getY(); iz = c.getZ() + 46;
+            System.out.println("SHOT NATURAL " + c.toShortString());
+            cmd(p, "tp @s " + c.getX() + " " + (c.getY() + 14) + " " + (c.getZ() + 24));
+        });
+        look(2, 180, 8);
+        shot(400, "n1_natural");
+        view("n2_throne", 0, 8, -36, 180, 5);
+        server(1, p -> System.out.println("SHOT NATURAL block=" + p.serverLevel().getBlockState(
+                new net.minecraft.core.BlockPos((int) ix, (int) iy + 40, (int) iz - 46 + 64))));
+
+        // wings and fins
+        server(10, p -> {
+            cmd(p, "tp @s 0.5 201 0");
+        });
+        server(100, p -> {
             cmd(p, "fill -30 198 -20 30 198 45 grass_block");
-            cmd(p, "fill 12 199 6 12 204 6 oak_log");
+            cmd(p, "fill -12 199 14 12 209 34 glass hollow");
+            cmd(p, "fill -11 200 15 11 208 33 water");
+            cmd(p, "fill -11 209 15 11 209 33 air");
         });
         server(20, p -> {
-            for (int i = 0; i < 5; i++) {
-                Companion c = Companions.spawn(p.serverLevel(), new net.minecraft.core.BlockPos(4 - i * 2, 199, 1));
-                c.setYRot(180); c.yBodyRot = 180; c.setYHeadRot(180);
-                c.setNoAi(true);
-                friends.add(c);
-            }
+            summon(p, "harpy", -6, 199, 8);
+            summon(p, "ender_moth", 0, 199, 8);
+            summon(p, "cinder_imp", 6, 199, 8);
+            summon(p, "star_jelly", 3, 199, 6);
+            summon(p, "reef_shark", -5, 202, 20);
+            summon(p, "merrow", 0, 202, 22);
+            summon(p, "tide_serpent", 5, 203, 26);
+            summon(p, "zap_jelly", 3, 204, 18);
         });
-        then(10, () -> { yaw = 0; pitch = 12; });
-        shot(40, "r1_strangers");
-        server(5, p -> {
-            for (Companion c : friends) {
-                c.setNoAi(false);
-                var t = new net.minecraft.nbt.CompoundTag();
-                c.addAdditionalSaveData(t);
-                t.putUUID("Owner", p.getUUID());
-                c.readAdditionalSaveData(t);
-            }
-            var a = friends.get(0);
-            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
-            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
-            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
-            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
-            friends.get(1).pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE));
-            say(p, "guys follow me");
-            say(p, friends.get(1).who() + " go chop some wood");
-        });
-        shot(60, "r2_chat");
-        server(5, p -> friends.get(0).sendMenu(p));
-        shot(30, "r3_menu");
-        then(5, () -> Minecraft.getInstance().setScreen(null));
-        server(200, p -> report("after-chop"));
-        shot(5, "r4_after");
-        server(5, p -> {
-            say(p, "everyone follow me");
-            cmd(p, "gamemode survival");
-            cmd(p, "effect give @s resistance 600 3 true");
-            cmd(p, "effect give @s regeneration 600 4 true");
-            cmd(p, "tp @s 0.5 199 -10");
-            boss = TorrentTorment.summon(p.serverLevel(), new net.minecraft.core.BlockPos(0, 199, 18));
-            boss.setNoAi(true);
-        });
-        server(5, p -> {
-            friends.get(0).command(p, Companion.Order.TANK);
-            friends.get(1).command(p, Companion.Order.HEAL);
-        });
-        then(5, () -> { yaw = 0; pitch = -14; });
-        shot(90, "t1_arrive");
-        shot(17, "t2_arrive");
-        server(5, p -> cmd(p, "tp @s 0.5 199 0"));
-        then(5, () -> { yaw = 0; pitch = -24; });
-        shot(60, "t2_close");
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(20, "t2_close_clean");
-        server(2, p -> cmd(p, "tp @s 0.5 199 -10"));
-        then(2, () -> { Minecraft.getInstance().options.hideGui = false; pitch = -16; });
-        server(5, p -> boss.setNoAi(false));
-        for (int i = 0; i < 6; i++) {
-            server(1, p -> { boss.hurt(p.damageSources().playerAttack(p), 30); });
-            shot(45, "t3_fight" + i);
-        }
-        server(1, p -> { report("mid-fight"); System.out.println("SHOT BOSS hp=" + boss.getHealth() + " at=" + boss.blockPosition()); boss.setHealth(boss.getMaxHealth() * .12f); });
-        for (int i = 0; i < 4; i++) shot(50, "t4_low" + i);
-        server(1, p -> { report("low"); System.out.println("SHOT PLAYER hp=" + p.getHealth()); boss.hurt(p.damageSources().genericKill(), 100000); });
-        shot(40, "t5_dead");
+        where("start");
+        server(5, p -> cmd(p, "tp @s 0.5 203 -4"));
+        look(2, 0, 5);
+        shot(60, "f1_idle"); where("3s");
+        shot(60, "f2_idle"); where("6s");
+        shot(60, "f3_idle"); where("9s");
+        server(5, p -> { cmd(p, "gamemode survival"); cmd(p, "effect give @s resistance 600 4 true"); cmd(p, "tp @s 0.5 199 2");
+            for (var m : pets) if (!m.isInWater()) m.setTarget(p); });
+        look(2, 0, -15);
+        shot(25, "f4_chase"); where("chase1");
+        shot(25, "f5_chase"); where("chase2");
+        shot(25, "f6_chase"); where("chase3");
+        server(1, p -> { System.out.println("SHOT PLAYER hp=" + p.getHealth()); });
     }
 
     @SubscribeEvent

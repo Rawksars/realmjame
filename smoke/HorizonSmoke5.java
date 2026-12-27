@@ -125,66 +125,20 @@ public class HorizonSmoke5 {
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
-        command(2, "time set 6000");
+        command(2, "time set 18000");
         command(2, "weather clear 1000000");
         tp(2, 0.5, 150, 0.5);
-        // the premonition
-        server(200, p -> Fate.premonition(p));
-        shot(16, "p_dream_a");
-        shot(16, "p_dream_b");
-        shot(19, "p_dream_c");
-        shot(12, "p_dream_d");
-        // arrival through the gate
-        server(60, p -> cmd(p, "horizon start 100"));
-        shot(40, "q_portal_040");
-        shot(50, "q_portal_090");
-        shot(60, "q_portal_150");
-        shot(55, "q_portal_205");
-        shot(40, "q_portal_245");
-        shot(80, "q_portal_after");
-        command(10, "horizon goto 80");
-        command(2, "horizon pause");
-        gui(false);
-        look(2, 0, -55);
-        views(600, "home");
-        shot(300, "r_sky_up");
-        look(2, 0, -28);
-        shot(20, "r_sky_north");
-        look(2, 130, -28);
-        shot(20, "r_sky_se");
-        look(2, 250, -35);
-        shot(20, "r_sky_w");
-        tp(2, 0.5, 205, 0.5);
-        look(2, 40, -18);
-        shot(60, "r_sky_close");
-        // up into their streets, once the sky is quiet again
-        command(2, "horizon stop");
-        command(5, "horizon travel");
-        server(100, p -> {
-            City.Lot best = null;
-            var gen = p.serverLevel().getChunkSource().getGenerator();
-            var rs = p.serverLevel().getChunkSource().randomState();
-            for (int i = 90; i < 190; i += 2) for (int j = 90; j < 190; j += 2) {
-                City.Lot l = City.lot(i, j);
-                if (l == null || l.height() < 60 || Math.hypot(l.x0() - 3000, l.z0() - 3000) < 160) continue;
-                if (gen.getBaseHeight(l.x0(), l.z0(), net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, p.serverLevel(), rs) < 66
-                        || gen.getBaseHeight(l.x0(), l.z0() + 80, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, p.serverLevel(), rs) < 66) continue;
-                if (best == null || Math.hypot(l.x0() - 3000, l.z0() - 3000) < Math.hypot(best.x0() - 3000, best.z0() - 3000)) best = l;
-            }
-            System.out.println("SHOT STATE city " + best);
-            cmd(p, "tp @s " + best.x0() + " 150 " + (best.z0() + 85));
-        });
-        look(2, 180, 18);
-        shot(1400, "s_city_n");
-        look(2, 130, 25);
-        shot(20, "s_city_w");
-        look(2, 210, 5);
-        shot(20, "s_city_s");
-        command(2, "horizon stop");
-        command(2, "horizon moon");
-        look(2, 180, 5);
-        shot(200, "t_moon");
-        gui(true);
+        for (String kind : new String[]{"horizon distant", "horizon distant nexus"}) {
+            command(100, kind);
+            then(5, () -> { aim = true; yaw = -Beyond.azimuthNow(); pitch = -25; });
+            String n = kind.endsWith("nexus") ? "nx" : "di";
+            shot(300, n + "_drift");
+            shot(640, n + "_burst");
+            shot(220, n + "_after");
+            then(2, () -> yaw = -(Beyond.azimuthNow() + 55));
+            shot(420, n + "_bomb");
+            server(900, p -> System.out.println("SHOT STATE " + kind + " alive=" + p.isAlive()));
+        }
     }
 
     private static void look0(State s) {
