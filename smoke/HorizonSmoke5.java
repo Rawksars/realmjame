@@ -153,7 +153,7 @@ public class HorizonSmoke5 {
     private static void seek(ServerPlayer p, net.minecraft.world.level.block.Block want, int low, int high, boolean air) {
         var level = p.serverLevel();
         var at = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (int r = 0; r < 420; r += 3)
+        for (int r = 0; r < 240; r += 3)
             for (int dx = -r; dx <= r; dx += 3)
                 for (int dz = -r; dz <= r; dz += 3) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
@@ -245,6 +245,154 @@ public class HorizonSmoke5 {
         look(5, 180, 0);
         shot(40, "d_worn");
         then(5, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
+        story();
+    }
+
+    private static void at(double x, double y, double z, float yaw, float pitch) {
+        server(5, p -> p.teleportTo(p.serverLevel(), x, y, z, yaw, pitch));
+    }
+
+    private static void story() {
+        command(5, "gamemode spectator");
+        gui(false);
+        // the city
+        command(5, "horizon city");
+        at(480, 150, -190, 180, 22);
+        shot(500, "s_city_far");
+        at(520, 112, -300, 140, 8);
+        shot(200, "s_city_near");
+        at(480.5, 83, -321, 180, -18);
+        shot(100, "s_city_street");
+        server(5, p -> System.out.println("SHOT CHEST " + p.serverLevel().getBlockEntity(new net.minecraft.core.BlockPos(487, 123, -452))));
+        // weather
+        at(.5, 100, 60.5, 180, -10);
+        command(5, "horizon storm acid");
+        gui(true);
+        shot(100, "s_acid");
+        command(5, "horizon storm lightning");
+        shot(100, "s_lightning");
+        command(5, "horizon storm shards");
+        shot(100, "s_shards");
+        command(5, "horizon storm mind");
+        look(5, 180, -65);
+        shot(120, "s_mind");
+        command(5, "horizon storm calm");
+        // an island comes down
+        command(5, "gamemode creative");
+        server(20, p -> {
+            var level = p.serverLevel();
+            for (int i = 1; i < 6; i++)
+                for (int j = -3; j < 6; j++) {
+                    var is = CorruptGen.island(i, j);
+                    if (is == null || is.r() > 24 || Math.hypot(is.x(), is.z()) < 120) continue;
+                    p.getAbilities().flying = true;
+                    p.onUpdateAbilities();
+                    p.teleportTo(level, is.x() - 75, 130, is.z(), -90, 5);
+                    Director.later(160, () -> System.out.println("SHOT ISLAND drop=" + FallingIsland.drop(level, p)));
+                    return;
+                }
+        });
+        gui(false);
+        shot(200, "s_island_hang");
+        shot(80, "s_island_shake");
+        shot(75, "s_island_fall");
+        shot(120, "s_island_crater");
+        // the Walker, sleeping
+        command(5, "gamemode spectator");
+        server(10, p -> {
+            var w = Titan.walker(p.serverLevel().getGameTime() + 100, 0, 0);
+            var dir = new net.minecraft.world.phys.Vec3(w.x, 0, w.z).normalize();
+            double x = w.x - dir.x * 500, z = w.z - dir.z * 500;
+            p.teleportTo(p.serverLevel(), x, 140, z, (float) Math.toDegrees(Math.atan2(-dir.x, dir.z)), -8);
+        });
+        shot(200, "s_walker");
+        // wake it with nine frames
+        command(5, "gamemode survival");
+        command(5, "difficulty peaceful");
+        server(10, p -> {
+            var level = p.serverLevel();
+            p.teleportTo(level, 1.5, 81, 36.5, 180, 40);
+            for (int x = 0; x < 3; x++)
+                for (int z = 0; z < 3; z++) {
+                    var at = new net.minecraft.core.BlockPos(x, 80, 29 + z);
+                    level.setBlockAndUpdate(at.below(), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
+                    var f = new net.minecraft.world.entity.decoration.ItemFrame(level, at, net.minecraft.core.Direction.UP);
+                    f.setItem(new net.minecraft.world.item.ItemStack(Story.PAGES.get(z * 3 + x).get()), false);
+                    level.addFreshEntity(f);
+                }
+        });
+        gui(true);
+        server(60, p -> System.out.println("SHOT CHAPTER " + State.of(p.server).chapter));
+        server(5, p -> {
+            var w = Titan.walker(State.of(p.server).wakeAt, 0, 0);
+            p.teleportTo(p.serverLevel(), 1.5, 82, 34.5, (float) Math.toDegrees(Math.atan2(-w.x, w.z)), -14);
+        });
+        shot(70, "s_wake");
+        shot(70, "s_blast");
+        shot(200, "s_leaving");
+        // climbing
+        command(5, "horizon titan climb");
+        shot(120, "s_climb_start");
+        command(5, "gamemode spectator");
+        gui(false);
+        at(150, 250, 190, 142, 0);
+        shot(300, "s_titan_front");
+        at(-120, 300, -150, -38, 8);
+        shot(100, "s_titan_back");
+        command(5, "gamemode creative");
+        command(5, "horizon titan crown");
+        command(2, "difficulty normal");
+        gui(true);
+        server(5, p -> { p.getAbilities().flying = false; p.onUpdateAbilities(); });
+        command(2, "gamemode survival");
+        server(2, p -> p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100000, 4)));
+        look(5, 180, 8);
+        shot(160, "s_waves");
+        for (int i = 0; i < 5; i++)
+            server(60, p -> {
+                var mobs = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80));
+                System.out.println("SHOT WAVE mobs=" + mobs.size() + " chapter=" + State.of(p.server).chapter);
+                mobs.forEach(m -> m.kill());
+                if (p.getY() < 340) p.teleportTo(p.serverLevel(), .5, 344, 16.5, 180, 8);
+            });
+        shot(100, "s_grab");
+        server(200, p -> System.out.println("SHOT INSIDE " + p.blockPosition().toShortString() + " chapter=" + State.of(p.server).chapter));
+        command(2, "difficulty peaceful");
+        look(5, 180, -6);
+        shot(100, "s_inside");
+        look(2, 130, -20);
+        shot(40, "s_inside_b");
+        command(2, "horizon pages");
+        server(10, p -> {
+            var at = new net.minecraft.core.BlockPos(Realms.TitanBody.INSIDE, Realms.TitanBody.FLOOR + 4, 0);
+            var state = p.serverLevel().getBlockState(at);
+            System.out.println("SHOT HEART " + state);
+            state.useWithoutItem(p.serverLevel(), p, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false));
+        });
+        shot(100, "s_end_a");
+        shot(120, "s_end_b");
+        server(260, p -> System.out.println("SHOT HUSK " + p.level().dimension().location() + " " + p.blockPosition().toShortString()));
+        command(2, "gamemode spectator");
+        gui(false);
+        at(-90, 170, 40, -32, 22);
+        shot(200, "s_husk_wide");
+        at(14.5, 122, 308, 24, 8);
+        shot(100, "s_statue");
+        command(2, "gamemode survival");
+        gui(true);
+        at(.5, 108, 318.5, 0, -10);
+        shot(150, "s_rise_a");
+        shot(100, "s_rise_b");
+        server(450, p -> System.out.println("SHOT SKY " + p.level().dimension().location() + " " + p.blockPosition().toShortString() + " alive=" + p.isAlive()));
+        look(5, 40, 15);
+        shot(100, "s_sky_ground");
+        command(2, "gamemode spectator");
+        gui(false);
+        at(-60, 240, -60, -45, 25);
+        shot(100, "s_sky_wide");
+        command(2, "gamemode creative");
+        server(10, p -> cmd(p, "execute in minecraft:overworld run tp @s 0 100 0"));
+        server(120, p -> System.out.println("SHOT RETURN " + p.level().dimension().location()));
     }
 
     private static void look0(State s) {
