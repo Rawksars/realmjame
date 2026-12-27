@@ -63,25 +63,23 @@ public class JrSmoke {
         });
     }
 
-    private static void group(int from) {
-        server(10, p -> {
+    private static Creatures.Creature gob;
+
+    private static void pose(String name, float turn, boolean windup, boolean swing, int wait) {
+        server(5, p -> {
             ServerLevel level = p.serverLevel();
             level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(60)).forEach(Mob::discard);
-            var ids = new ArrayList<>(Creatures.DEFS.keySet());
-            for (int i = from; i < Math.min(ids.size(), from + 11); i++) {
-                int n = i - from;
-                Mob m = Creatures.TYPES.get(ids.get(i)).get().create(level);
-                double x = n < 6 ? (2.5 - n) * 2.3 : (8 - n) * 2.7, z = n < 6 ? 4 : 7.5, y = n < 6 ? 199 : 201.6;
-                m.moveTo(x + .5, y, z, 180, 0);
-                m.setYHeadRot(180);
-                m.yBodyRot = 180;
-                m.setNoAi(true);
-                m.setNoGravity(true);
-                level.addFreshEntity(m);
-            }
-            System.out.println("SHOT spawned from " + from + " " + ids.subList(from, Math.min(ids.size(), from + 11)));
+            gob = Creatures.TYPES.get("goblin_bomber").get().create(level);
+            gob.moveTo(.5, 199, -1.2, 180 + turn, 0);
+            gob.setYHeadRot(180 + turn);
+            gob.yBodyRot = 180 + turn;
+            gob.setNoAi(true);
+            gob.setPersistenceRequired();
+            level.addFreshEntity(gob);
+            gob.winding(windup);
         });
-        shot(50, "jr_group" + (from / 11));
+        if (swing) server(30, p -> gob.swing(net.minecraft.world.InteractionHand.MAIN_HAND));
+        shot(wait, name);
     }
 
     private static void build() {
@@ -90,11 +88,17 @@ public class JrSmoke {
             cmd(p, "gamerule doDaylightCycle false");
             cmd(p, "weather clear 100000");
             cmd(p, "time set 6000");
-            cmd(p, "tp @s 0.5 199 -3.5");
+            cmd(p, "tp @s 0.5 199 -3.3");
         });
-        server(200, p -> cmd(p, "fill -12 198 -6 12 198 14 smooth_stone"));
-        then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 8; });
-        for (int i = 0; i < 6; i++) group(i * 11);
+        server(200, p -> cmd(p, "fill -12 198 -8 12 198 8 smooth_stone"));
+        then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 24; });
+        pose("gob_front", 0, false, false, 60);
+        pose("gob_quarter", 38, false, false, 40);
+        pose("gob_side", 90, false, false, 40);
+        pose("gob_back", 180, false, false, 40);
+        pose("gob_back_quarter", 140, false, false, 40);
+        pose("gob_windup", 25, true, false, 40);
+        pose("gob_throw", 40, false, true, 3);
     }
 
     @SubscribeEvent

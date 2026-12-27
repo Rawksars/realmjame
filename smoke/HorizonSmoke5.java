@@ -98,70 +98,53 @@ public class HorizonSmoke5 {
         });
     }
 
+    private static void views(int delay, String label) {
+        server(delay, p -> {
+            try {
+                var f = Director.class.getDeclaredField("views");
+                f.setAccessible(true);
+                var v = ((java.util.Map<?, ?>) f.get(null)).get(p.getUUID());
+                var shown = v.getClass().getDeclaredField("shown");
+                shown.setAccessible(true);
+                var g = (Land.Grid) shown.get(v);
+                System.out.println("SHOT VIEW " + label + " player=" + p.blockPosition().toShortString() + " window="
+                        + (g == null ? "none" : g.centerX + "," + g.centerZ) + " built=" + State.of(p.server).built);
+            } catch (Exception x) { System.out.println("SHOT FAIL " + x); }
+        });
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
         command(2, "time set 6000");
         command(2, "weather clear 1000000");
-        tp(2, 0.5, 182, -4.5);
-        command(300, "fill -14 180 -14 14 180 16 smooth_stone");
-
-        // do the flyers actually hurt
-        command(2, "gamemode survival");
-        server(2, p -> {
-            for (int i = 0; i < 4; i++) {
-                Raider r = Content.RAIDER.get().spawn(p.serverLevel(), new net.minecraft.core.BlockPos(i * 4 - 6, 181, 12),
-                        net.minecraft.world.entity.MobSpawnType.EVENT);
-                r.giveWings();
-            }
-        });
-        for (int i = 0; i < 8; i++) report(50, "fly" + i);
-        command(2, "kill @e[type=lasthorizon:raider]");
-        then(40, () -> Minecraft.getInstance().player.respawn());
-        command(100, "gamemode creative");
-        tp(20, 0.5, 182, 0.5);
-
-        // does the stage get ground away
-        slabs(200, "before");
-        command(2, "horizon start 100");
-        command(2, "horizon goto 95");
-        then(1, () -> aim = false);
-        then(900, () -> {});
-        then(1, () -> aim = true);
-        slabs(300, "after");
-        command(2, "horizon stop");
-
-        // the Shadow Man's entrance again, then each new attack on cue
-        tp(20, 0.5, 182, 0.5);
-        command(200, "shadow summon");
-        then(1, () -> aim = false);
-        int[] at = {42, 110, 135, 150, 175};
-        int last = 0;
-        for (int i = 0; i < at.length; i++) {
-            shot(at[i] - last, "f_intro" + i);
-            last = at[i];
-        }
-        then(540, () -> {});
-        report(20, "arena");
-        then(1, () -> aim = true);
-        gui(true);
-        command(2, "gamemode survival");
-        command(2, "effect give @s resistance 1000 4 true");
-        look(2, 180, 14);
-        server(100, p -> call("blades", p));
-        shot(20, "h_blades1");
-        shot(14, "h_blades2");
-        server(60, p -> call("blink", p));
-        shot(10, "h_slash1");
-        shot(14, "h_slash2");
-        server(80, p -> call("shockwave", p));
-        shot(36, "h_wave");
+        tp(2, 0.5, 150, 0.5);
+        command(300, "horizon start 100");
+        command(2, "horizon goto 78");
+        command(2, "horizon pause");
+        look(2, 0, -55);
+        views(900, "home0");
+        views(400, "home1");
+        shot(20, "sky_home");
+        tp(5, 600.5, 160, 0.5);
+        shot(60, "sky_600_early");
+        views(400, "far1");
+        shot(10, "sky_600");
+        look(2, 90, -18);
+        shot(20, "sky_600_side");
+        look(2, 0, -55);
+        tp(5, -2400.5, 160, 1900.5);
+        shot(100, "sky_3000_early");
+        views(600, "far2");
+        shot(10, "sky_3000");
         look(2, 180, -30);
-        server(90, p -> call("moon", p, p));
-        shot(40, "h_moon1");
-        shot(32, "h_moon2");
-        shot(12, "h_moon3");
-        command(2, "shadow stop");
+        shot(20, "sky_3000_back");
+        // and drifting along a little, where only a strip is new
+        tp(5, -2320.5, 160, 1900.5);
+        shot(12, "sky_hop_a");
+        shot(30, "sky_hop_b");
+        views(200, "hop");
+        command(2, "horizon stop");
     }
 
     private static void look0(State s) {
