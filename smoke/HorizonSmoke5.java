@@ -19,6 +19,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
+import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -203,7 +204,7 @@ public class HorizonSmoke5 {
     private static void pos(int delay, String tag) {
         then(delay, () -> {
             var p = Minecraft.getInstance().player;
-            say(tag + " at=" + String.format("%.1f %.1f %.1f", p.getX(), p.getY(), p.getZ()) + " holding=" + Climb.holding
+            say(tag + " at=" + String.format("%.1f %.1f %.1f", p.getX(), p.getY(), p.getZ()) + " holding=" + Climb.holding + " h=" + (int) Climb.h + " u=" + (int) Climb.u
                     + " hp=" + p.getHealth() + " dim=" + p.level().dimension().location());
         });
     }
@@ -249,50 +250,97 @@ public class HorizonSmoke5 {
 
     private static volatile boolean auto;
     private static int autoTicks, drops;
-    private static double best;
     private static boolean was;
 
-    /** play the climb: forward all the way, sneak through each shudder */
+    /** play the climb: forward, weaving side to side and dashing now and then, sneaking through each shudder */
     private static void drive() {
         var mc = Minecraft.getInstance();
         if (!auto || mc.player == null || mc.level == null) return;
         long t = mc.level.getGameTime() % TitanShape.SHUDDER;
         boolean hold = t >= TitanShape.SHAKE - 12 && t < TitanShape.SHAKE + 40;
-        double y = mc.player.getY();
-        boolean tired = false;
-        mc.options.keyShift.setDown(hold || tired);
-        mc.options.keyUp.setDown(!hold && !tired);
-        if (was && !Climb.holding && y < TitanShape.CROWN - 1) System.out.println("SHOT NOTE DROP " + (++drops) + " y=" + y + " z=" + mc.player.getZ());
+        mc.options.keyShift.setDown(hold);
+        mc.options.keyUp.setDown(!hold);
+        mc.options.keyLeft.setDown(!hold && autoTicks / 70 % 2 == 0);
+        mc.options.keyRight.setDown(!hold && autoTicks / 70 % 2 == 1);
+        mc.options.keyJump.setDown(!hold && autoTicks % 50 < 2);
+        if (was && !Climb.holding && mc.level.dimension() == Gaia.CORRUPTED) System.out.println("SHOT NOTE DROP " + (++drops) + " h=" + (int) Climb.h);
         was = Climb.holding;
-        best = Math.max(best, y);
-        if (++autoTicks % 200 == 0) System.out.println("SHOT NOTE auto y=" + (int) y + " best=" + (int) best + " holding=" + Climb.holding);
+        if (++autoTicks % 150 == 0) System.out.println("SHOT NOTE auto h=" + (int) Climb.h + " u=" + (int) Climb.u + " holding=" + Climb.holding
+                + " coming=" + Climb.falling.size() + " hp=" + mc.player.getHealth() + " dim=" + mc.level.dimension().location() + " fps=" + mc.getFps());
+    }
+
+    private static void stop(int delay) {
+        then(delay, () -> {
+            auto = false;
+            var o = Minecraft.getInstance().options;
+            for (var k : new net.minecraft.client.KeyMapping[]{o.keyUp, o.keyShift, o.keyLeft, o.keyRight, o.keyJump}) k.setDown(false);
+        });
+    }
+
+    private static void waitFor(java.util.function.BooleanSupplier done) {
+        then(1, new Runnable() { int n; public void run() {
+            if (!done.getAsBoolean() && ++n < 4000) steps.add(index, new Step(1, this));
+        } });
+    }
+
+    private static void standOff(int delay, double back, double side, double up, float pitch, boolean front) {
+        server(delay, p -> {
+            State s = State.of(p.server);
+            Gait g = Gait.at(p.serverLevel().getGameTime(), s.chapter, s.wakeAt, s.wakeX, s.wakeZ);
+            Vec3 at = g.world(new Vec3(side, up, front ? back : -back));
+            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, g.yaw() + (front ? 180 : 0), pitch);
+            yaw = g.yaw() + (front ? 180 : 0);
+        });
+        then(1, () -> { aim = true; pitch = 0; });
+        then(1, () -> pitch = 0);
     }
 
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule keepInventory true");
+        command(2, "gamerule doDaylightCycle false");
+        command(2, "time set 6000");
         command(2, "horizon auto off");
-        command(2, "difficulty peaceful");
-        command(2, "gamemode survival");
+        command(2, "difficulty hard");
+        command(2, "gamemode creative");
         command(2, "effect give @s minecraft:night_vision 999 0 true");
-        command(40, "horizon titan climb");
-        look(20, 0, -15);
-        then(40, () -> auto = true);
-        for (int y : new int[]{46, 224, 424, 682}) {
-            int[] left = {0};
-            then(1, new Runnable() { public void run() {
-                if (Minecraft.getInstance().player.getY() < y && ++left[0] < 4000) steps.add(index, new Step(1, this));
-            } });
-            shot(1, "c_" + y);
+        server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); cmd(p, "horizon corrupted"); });
+        then(100, () -> {});
+        hud(1, false);
+        // look at it
+        standOff(10, 520, 180, 130, -28, true);
+        shot(200, "v_front");
+        shot(40, "v_front_b");
+        standOff(10, 330, -160, 70, -40, false);
+        shot(100, "v_back");
+        standOff(10, 170, -130, 50, -30, true);
+        shot(100, "v_feet");
+        // walk up to its heel and take hold, the way a player would
+        command(5, "gamemode survival");
+        command(5, "effect give @s minecraft:resistance 999 2 true");
+        hud(1, true);
+        standOff(5, 34, -62, 14, -10, false);
+        pos(10, "near");
+        waitFor(() -> Climb.holding);
+        pos(1, "grabbed");
+        shot(40, "g_hang");
+        then(2, () -> auto = true);
+        for (int i = 1; i <= 3; i++) { int n = i; then(90, () -> {}); shot(1, "g_low" + n); }
+        for (int at : new int[]{220, 420, 600}) {
+            waitFor(() -> Climb.h > at || !Climb.holding);
+            shot(1, "g_" + at);
+            shot(23, "g_" + at + "b");
         }
-        then(1, new Runnable() { int n; public void run() {
-            var p = Minecraft.getInstance().player;
-            if (p.getY() < TitanShape.CROWN + .9 && ++n < 4000) steps.add(index, new Step(1, this));
-        } });
-        then(60, () -> { auto = false; var o = Minecraft.getInstance().options; o.keyUp.setDown(false); o.keyShift.setDown(false); });
-        pos(5, "TOP");
-        look(1, 0, 10);
-        shot(40, "c_top");
+        waitFor(() -> Minecraft.getInstance().level != null && Minecraft.getInstance().level.dimension() == Titan.BODY);
+        stop(1);
+        pos(40, "TOP");
+        shot(40, "g_top");
+        // drop off it and come down safely
+        command(5, "horizon titan climb");
+        waitFor(() -> Climb.holding);
+        then(60, () -> { var o = Minecraft.getInstance().options; o.keyShift.setDown(true); o.keyJump.setDown(true); });
+        then(5, () -> { var o = Minecraft.getInstance().options; o.keyShift.setDown(false); o.keyJump.setDown(false); });
+        pos(100, "letgo");
     }
 
     private static void wear0(ServerPlayer p, String m) {
