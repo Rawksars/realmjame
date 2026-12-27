@@ -63,32 +63,19 @@ public class JrSmoke {
         });
     }
 
-    private static Creatures.Creature gob;
-    private static final String[] BATCH = {"thornling", "sand_skitter", "leech_queen", "crystal_crab", "snapjaw", "lava_crawler", "rift_crawler", "spark_mite", "diamond_crawler"};
+    private static final List<Companion> friends = new ArrayList<>();
+    private static TorrentTorment boss;
 
-    private static Creatures.Creature put(ServerLevel level, String id, double x, double z, float turn) {
-        var m = Creatures.TYPES.get(id).get().create(level);
-        m.moveTo(x, 199, z, 180 + turn, 0);
-        m.setYHeadRot(180 + turn);
-        m.yBodyRot = 180 + turn;
-        m.setNoAi(true);
-        m.setPersistenceRequired();
-        level.addFreshEntity(m);
-        return m;
+    private static void say(ServerPlayer p, String text) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.ServerChatEvent(p, text, net.minecraft.network.chat.Component.literal(text)));
     }
 
-    private static void clear(ServerLevel level, ServerPlayer p) {
-        level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(60)).forEach(Mob::discard);
-    }
-
-    /** two of each, turned different ways, close to the camera */
-    private static void pair(String id, String name, float a, float b, boolean windup) {
-        server(5, p -> {
-            clear(p.serverLevel(), p);
-            put(p.serverLevel(), id, 1.9, -.6, a);
-            put(p.serverLevel(), id, -.9, -.6, b).winding(windup);
-        });
-        shot(35, name);
+    private static void report(String when) {
+        for (Companion c : friends) {
+            StringBuilder s = new StringBuilder();
+            for (int i = 0; i < c.pack.getContainerSize(); i++) if (!c.pack.getItem(i).isEmpty()) s.append(c.pack.getItem(i)).append(", ");
+            System.out.println("SHOT STATE " + when + " " + c.who() + " " + c.order() + " alive=" + c.isAlive() + " hp=" + c.getHealth() + " at=" + c.blockPosition() + " pack=" + s);
+        }
     }
 
     private static void build() {
@@ -97,22 +84,68 @@ public class JrSmoke {
             cmd(p, "gamerule doDaylightCycle false");
             cmd(p, "weather clear 100000");
             cmd(p, "time set 6000");
-            cmd(p, "tp @s 0.5 199 -4.6");
+            cmd(p, "tp @s 0.5 199 -6");
         });
-        server(200, p -> cmd(p, "fill -12 198 -8 12 198 8 smooth_stone"));
-        then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 18; });
-        for (String id : BATCH) {
-            pair(id, "a_" + id, 20, -35, false);
-            pair(id, "b_" + id, 145, 15, true);
+        server(200, p -> {
+            cmd(p, "fill -30 198 -20 30 198 45 grass_block");
+            cmd(p, "fill 12 199 6 12 204 6 oak_log");
+        });
+        server(20, p -> {
+            for (int i = 0; i < 5; i++) {
+                Companion c = Companions.spawn(p.serverLevel(), new net.minecraft.core.BlockPos(4 - i * 2, 199, 1));
+                c.setYRot(180); c.yBodyRot = 180; c.setYHeadRot(180);
+                c.setNoAi(true);
+                friends.add(c);
+            }
+        });
+        then(10, () -> { yaw = 0; pitch = 12; });
+        shot(40, "r1_strangers");
+        server(5, p -> {
+            for (Companion c : friends) {
+                c.setNoAi(false);
+                var t = new net.minecraft.nbt.CompoundTag();
+                c.addAdditionalSaveData(t);
+                t.putUUID("Owner", p.getUUID());
+                c.readAdditionalSaveData(t);
+            }
+            var a = friends.get(0);
+            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
+            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+            a.pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
+            friends.get(1).pack.addItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE));
+            say(p, "guys follow me");
+            say(p, friends.get(1).who() + " go chop some wood");
+        });
+        shot(60, "r2_chat");
+        server(5, p -> friends.get(0).sendMenu(p));
+        shot(30, "r3_menu");
+        then(5, () -> Minecraft.getInstance().setScreen(null));
+        server(200, p -> report("after-chop"));
+        shot(5, "r4_after");
+        server(5, p -> {
+            say(p, "everyone follow me");
+            friends.get(0).command(p, Companion.Order.TANK);
+            friends.get(1).command(p, Companion.Order.HEAL);
+            cmd(p, "gamemode survival");
+            cmd(p, "effect give @s resistance 600 3 true");
+            cmd(p, "effect give @s regeneration 600 4 true");
+            cmd(p, "tp @s 0.5 199 -10");
+            boss = TorrentTorment.summon(p.serverLevel(), new net.minecraft.core.BlockPos(0, 199, 18));
+            boss.setNoAi(true);
+        });
+        then(5, () -> { yaw = 0; pitch = -14; });
+        shot(90, "t1_arrive");
+        shot(17, "t2_arrive");
+        server(5, p -> boss.setNoAi(false));
+        for (int i = 0; i < 6; i++) {
+            server(1, p -> { boss.hurt(p.damageSources().playerAttack(p), 30); });
+            shot(45, "t3_fight" + i);
         }
-        for (int from = 0, row = 0; from < BATCH.length; from += 7, row++) {
-            final int start = from, n = Math.min(7, BATCH.length - from);
-            server(5, p -> {
-                clear(p.serverLevel(), p);
-                for (int i = 0; i < n; i++) put(p.serverLevel(), BATCH[start + i], 6.6 - i * 2.2, 3.2, 25);
-            });
-            shot(40, "c_family" + row);
-        }
+        server(1, p -> { report("mid-fight"); System.out.println("SHOT BOSS hp=" + boss.getHealth() + " at=" + boss.blockPosition()); boss.setHealth(boss.getMaxHealth() * .12f); });
+        for (int i = 0; i < 4; i++) shot(50, "t4_low" + i);
+        server(1, p -> { report("low"); System.out.println("SHOT PLAYER hp=" + p.getHealth()); boss.hurt(p.damageSources().genericKill(), 100000); });
+        shot(40, "t5_dead");
     }
 
     @SubscribeEvent
@@ -123,7 +156,7 @@ public class JrSmoke {
                 started = true;
                 build();
                 mc.createWorldOpenFlows().createFreshLevel("smoke",
-                        new LevelSettings("smoke", GameType.CREATIVE, false, Difficulty.EASY, true, new GameRules(), WorldDataConfiguration.DEFAULT),
+                        new LevelSettings("smoke", GameType.CREATIVE, false, Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT),
                         new WorldOptions(1234L, true, false), WorldPresets::createNormalWorldDimensions, mc.screen);
             }
             return;
