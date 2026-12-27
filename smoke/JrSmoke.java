@@ -139,6 +139,13 @@ public class JrSmoke {
         then(5, () -> { yaw = 0; pitch = -14; });
         shot(90, "t1_arrive");
         shot(17, "t2_arrive");
+        server(5, p -> cmd(p, "tp @s 0.5 199 0"));
+        then(5, () -> { yaw = 0; pitch = -24; });
+        shot(60, "t2_close");
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(20, "t2_close_clean");
+        server(2, p -> cmd(p, "tp @s 0.5 199 -10"));
+        then(2, () -> { Minecraft.getInstance().options.hideGui = false; pitch = -16; });
         server(5, p -> boss.setNoAi(false));
         for (int i = 0; i < 6; i++) {
             server(1, p -> { boss.hurt(p.damageSources().playerAttack(p), 30); });
