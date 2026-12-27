@@ -64,7 +64,7 @@ public class JrSmoke {
     }
 
     private static Creatures.Creature gob;
-    private static final String[] BATCH = {"goblin_raider", "goblin_shaman", "goblin_thief", "goblin_brute", "goblin_chief", "goblin_sapper"};
+    private static final String[] BATCH = {"mossling", "myconid", "briar_witch", "tomb_ratkin", "bog_lurker", "scarecrow", "bandit_fox", "deep_gremlin", "cinder_kobold"};
 
     private static Creatures.Creature put(ServerLevel level, String id, double x, double z, float turn) {
         var m = Creatures.TYPES.get(id).get().create(level);
@@ -107,8 +107,7 @@ public class JrSmoke {
         }
         server(5, p -> {
             clear(p.serverLevel(), p);
-            for (int i = 0; i < BATCH.length; i++) put(p.serverLevel(), BATCH[i], 4.6 - i * 1.6, 1.5, 0);
-            put(p.serverLevel(), "goblin_bomber", -4.8, 1.5, 0);
+            for (int i = 0; i < BATCH.length; i++) put(p.serverLevel(), BATCH[i], 5.2 - i * 10.4 / (BATCH.length - 1), 1.8, 0);
         });
         shot(40, "c_family");
     }
