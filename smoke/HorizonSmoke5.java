@@ -117,10 +117,12 @@ public class HorizonSmoke5 {
         });
         for (int i = 0; i < 8; i++) report(50, "fly" + i);
         command(2, "kill @e[type=lasthorizon:raider]");
-        command(2, "gamemode creative");
+        then(40, () -> Minecraft.getInstance().player.respawn());
+        command(100, "gamemode creative");
+        tp(20, 0.5, 182, 0.5);
 
         // does the stage get ground away
-        slabs(2, "before");
+        slabs(200, "before");
         command(2, "horizon start 100");
         command(2, "horizon goto 95");
         then(1, () -> aim = false);
