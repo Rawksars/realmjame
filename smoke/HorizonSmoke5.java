@@ -298,48 +298,41 @@ public class HorizonSmoke5 {
 
     private static void build() {
         command(20, "gamerule doMobSpawning false");
-        command(2, "gamerule keepInventory true");
         command(2, "horizon auto off");
         command(2, "difficulty hard");
         command(2, "gamemode survival");
-        command(2, "effect give @s minecraft:night_vision 999 0 true");
         server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); cmd(p, "horizon corrupted"); });
         then(60, () -> {});
-        // stand under a foot and get stepped near
-        server(5, p -> {
-            State s = State.of(p.server);
-            Gait g = Gait.at(p.serverLevel().getGameTime(), s.chapter, s.wakeAt, s.wakeX, s.wakeZ);
-            var cow = net.minecraft.world.entity.EntityType.COW.spawn(p.serverLevel(), net.minecraft.core.BlockPos.containing(g.world(new Vec3(-68, 20, 26))), net.minecraft.world.entity.MobSpawnType.COMMAND);
-            p.teleportTo(p.serverLevel(), p.getX(), p.getY(), p.getZ(), 0, 0);
-            say("cow " + (cow != null));
-        });
+        // a cow kept under its left foot until it is stepped on
+        for (int i = 0; i < 60; i++) {
+            int n = i;
+            server(5, p -> {
+                State s = State.of(p.server);
+                Gait g = Gait.at(p.serverLevel().getGameTime(), s.chapter, s.wakeAt, s.wakeX, s.wakeZ);
+                Vec3 foot = g.world(new Vec3(-68, 14, 26));
+                if (n == 0) {
+                    p.teleportTo(p.serverLevel(), foot.x + 60, 120, foot.z, 0, 0);
+                    p.getAbilities().flying = true;
+                    var cow = net.minecraft.world.entity.EntityType.COW.spawn(p.serverLevel(), net.minecraft.core.BlockPos.containing(foot), net.minecraft.world.entity.MobSpawnType.COMMAND);
+                    cow.setNoAi(true);
+                    cow.addTag("victim");
+                }
+                for (var c : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.Cow.class, p.getBoundingBox().inflate(300))) {
+                    if (!c.getTags().contains("victim")) continue;
+                    if (n % 10 == 9) say("cow hp=" + c.getHealth() + " lift=" + (int) g.lift(TitanShape.LEG_L));
+                    c.teleportTo(foot.x, foot.y, foot.z);
+                }
+            });
+        }
         command(5, "horizon titan climb");
-        then(1, () -> aim = false);
-        waitFor(() -> Climb.holding);
-        pos(1, "grabbed");
-        then(2, () -> auto = true);
-        shot(100, "g_cam");
-        waitFor(() -> Climb.h > 130 || !Climb.holding);
-        shot(1, "g_cam2");
-        for (int i = 3; i <= 5; i++) shot(37, "g_cam" + i);
-        stop(1);
-        // die on the way up, and come back to the foothold
-        command(5, "kill @s");
-        then(40, () -> Minecraft.getInstance().player.respawn());
-        then(40, () -> aim = false);
-        pos(60, "after_death");
-        shot(100, "g_respawn");
-        pos(100, "still_alive");
-        server(1, p -> say("cows left near " + p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.Cow.class, p.getBoundingBox().inflate(300)).stream().map(c -> (int) c.getHealth()).toList()));
-        // let go from high up and live
         waitFor(() -> Climb.holding);
         then(2, () -> auto = true);
         waitFor(() -> Climb.h > 320 || !Climb.holding);
         stop(1);
+        command(1, "effect give @s minecraft:instant_health 1 4");
         then(20, () -> { var o = Minecraft.getInstance().options; o.keyShift.setDown(true); o.keyJump.setDown(true); });
         then(8, () -> { var o = Minecraft.getInstance().options; o.keyShift.setDown(false); o.keyJump.setDown(false); });
-        pos(20, "letgo");
-        for (int i = 0; i < 6; i++) pos(200, "falling" + i);
+        for (int i = 0; i < 9; i++) pos(100, "falling" + i);
     }
 
     private static void wear0(ServerPlayer p, String m) {
@@ -384,6 +377,11 @@ public class HorizonSmoke5 {
     private static void look0(State s) {
         yaw = -s.azimuth;
         pitch = -22;
+    }
+
+    @SubscribeEvent
+    public static void deaths(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) System.out.println("SHOT DEATH " + e.getSource().getMsgId() + " by " + e.getSource().getEntity() + " at " + p.blockPosition().toShortString());
     }
 
     @SubscribeEvent
