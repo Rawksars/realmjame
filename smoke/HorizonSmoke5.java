@@ -147,77 +147,104 @@ public class HorizonSmoke5 {
         if (m != null) { m.setNoAi(true); m.setYRot(0); m.yBodyRot = 0; m.yHeadRot = 0; }
     }
 
+    private static volatile net.minecraft.core.BlockPos broke;
+
+    /** find a block of this kind near a point and stand a few steps off, looking at it */
+    private static void seek(ServerPlayer p, net.minecraft.world.level.block.Block want, int low, int high, boolean air) {
+        var level = p.serverLevel();
+        var at = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int r = 0; r < 420; r += 3)
+            for (int dx = -r; dx <= r; dx += 3)
+                for (int dz = -r; dz <= r; dz += 3) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    var chunk = level.getChunk(dx >> 4, dz >> 4);
+                    for (int y = low; y <= high; y += 2)
+                        if (chunk.getBlockState(at.set(dx, y, dz)).is(want)) {
+                            System.out.println("SHOT FOUND " + want + " " + at.toShortString());
+                            p.teleportTo(level, dx - 17.5, y + 11, dz - 17.5, -45, 24);
+                            return;
+                        }
+                }
+        System.out.println("SHOT MISSING " + want);
+    }
+
+    private static void cave(ServerPlayer p) {
+        var level = p.serverLevel();
+        for (int x = 80; x < 400; x += 3)
+            for (int z = 80; z < 200; z += 3) {
+                var chunk = level.getChunk(x >> 4, z >> 4);
+                for (int y = 20; y < 50; y += 2) {
+                    boolean room = true;
+                    for (int k = 0; k < 9 && room; k++) room = chunk.getBlockState(new net.minecraft.core.BlockPos(x, y + k % 3, z)).isAir();
+                    if (!room || !chunk.getBlockState(new net.minecraft.core.BlockPos(x, y + 4, z)).isAir()) continue;
+                    System.out.println("SHOT CAVE " + x + " " + y + " " + z);
+                    p.teleportTo(level, x + .5, y, z + .5, 0, 0);
+                    return;
+                }
+            }
+        System.out.println("SHOT MISSING cave");
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
         command(2, "time set 6000");
         command(2, "weather clear 1000000");
         command(2, "horizon auto off");
-        tp(2, 0.5, 110, 0.5);
-        command(60, "horizon goto 62");
-        command(2, "horizon pause");
-        server(5, p -> { State s = State.of(p.server); System.out.println("SHOT DIR " + s.azimuth + " " + s.elevation); });
-        look(2, 0, -55);
-        shot(500, "a_up_62");
-        command(10, "horizon goto 82");
-        look(2, 0, -60);
-        shot(700, "a_up_82");
-        look(2, 60, -18);
-        shot(90, "a_lamps_82");
-        tp(2, 0.5, 80, 0.5);
-        look(2, 0, -22);
-        shot(100, "a_ground_lamps_a");
-        look(2, 120, -30);
-        shot(77, "a_ground_lamps_b");
-        look(2, 240, -15);
-        shot(77, "a_ground_lamps_c");
-        // their streets from the ground
-        command(10, "horizon goto 20");
-        server(20, HorizonSmoke5::toCity);
-        look(20, 30, 28);
-        shot(1500, "c_city_high");
-        server(5, p -> p.teleportTo(p.serverLevel(), cityX + .5, cityY + 4, cityZ + .5, 0, -12));
-        look(2, 0, -14);
-        shot(500, "c_street");
-        look(2, 140, -5);
-        shot(100, "c_street_b");
-        server(5, p -> p.teleportTo(p.serverLevel(), cityX - 40.5, cityY + 70, cityZ - 60.5, -35, 35));
-        look(2, -35, 35);
-        shot(400, "c_city_over");
-        command(10, "horizon stop");
-        command(5, "execute in minecraft:overworld run tp @s 0.5 110 0.5");
-        // the end of the world
-        command(40, "horizon fuse");
-        shot(40, "g_040");
-        shot(70, "g_110");
-        shot(60, "g_170");
-        shot(52, "g_222");
-        shot(22, "g_244");
-        shot(56, "g_300");
-        shot(40, "g_340");
+        server(40, p -> { State s = State.of(p.server); s.fused = true; s.setDirty(); cmd(p, "horizon corrupted"); });
+        command(20, "gamemode spectator");
         gui(false);
-        look(200, 180, -18);
-        shot(300, "w_shrine");
-        command(5, "gamemode spectator");
-        tp(2, 0.5, 130, 90.5);
-        look(2, 0, 14);
-        shot(300, "w_land_a");
-        look(2, 90, 10);
-        shot(60, "w_land_b");
-        tp(2, 200.5, 105, 200.5);
-        look(2, 45, 8);
-        shot(300, "w_land_c");
-        command(5, "gamemode creative");
-        tp(2, 0.5, 80.2, 28.5);
-        server(20, p -> {
-            mob(p, Content.EVOLVED.get(), -2.5, 80, 23.5);
-            mob(p, Content.COLOSSUS.get(), 2.5, 80, 22);
-            mob(p, Content.ARC_DRONE.get(), -.5, 82, 24);
+        server(100, p -> seek(p, Deep.HEART_CRYSTAL.get(), 60, 100, true));
+        shot(400, "d_heart");
+        server(5, p -> seek(p, Deep.TECH.get(), 60, 95, true));
+        shot(400, "d_machine");
+        server(5, p -> seek(p, net.minecraft.world.level.block.Blocks.END_PORTAL_FRAME, 92, 92, true));
+        shot(300, "d_end");
+        server(5, HorizonSmoke5::cave);
+        look(5, 0, 0);
+        shot(300, "d_cave_a");
+        look(2, 110, 10);
+        shot(60, "d_cave_b");
+        look(2, 225, -15);
+        shot(60, "d_cave_c");
+        // break something and watch the world close it
+        command(5, "gamemode survival");
+        server(10, p -> {
+            var level = p.serverLevel();
+            p.teleportTo(level, 3.5, 80, 34.5, 0, 45);
+            for (int i = 0; i < 5; i++) {
+                var at = new net.minecraft.core.BlockPos(1 + i, 79, 37);
+                p.gameMode.destroyBlock(at);
+                broke = at;
+            }
         });
-        look(2, 180, 0);
-        shot(80, "w_mobs");
-        server(5, p -> Gaia.restore(p.server, State.of(p.server)));
-        server(100, p -> System.out.println("SHOT STATE restored dim=" + p.level().dimension().location() + " fused=" + State.of(p.server).fused + " alive=" + p.isAlive()));
+        server(20, p -> System.out.println("SHOT STATE broken=" + p.serverLevel().getBlockState(broke)));
+        server(700, p -> System.out.println("SHOT STATE healed=" + p.serverLevel().getBlockState(broke)));
+        gui(true);
+        look(2, 0, 40);
+        shot(40, "d_flesh");
+        server(5, p -> {
+            for (var metal : Deep.METALS) cmd(p, "give @s lasthorizon:" + metal + "_pickaxe");
+            cmd(p, "give @s lasthorizon:bloodstone_katana");
+            cmd(p, "give @s lasthorizon:bloodstone_war_axe");
+            cmd(p, "give @s lasthorizon:astralith_sword");
+            cmd(p, "give @s lasthorizon:nexium_sword");
+            cmd(p, "give @s lasthorizon:astralith_ingot 16");
+            cmd(p, "item replace entity @s armor.head with lasthorizon:astralith_helmet");
+            cmd(p, "item replace entity @s armor.chest with lasthorizon:astralith_chestplate");
+            cmd(p, "item replace entity @s armor.legs with lasthorizon:astralith_leggings");
+            cmd(p, "item replace entity @s armor.feet with lasthorizon:astralith_boots");
+        });
+        command(10, "gamemode creative");
+        then(20, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
+        then(30, () -> {
+            Screenshot.grab(Minecraft.getInstance().gameDirectory, "d_gear.png", Minecraft.getInstance().getMainRenderTarget(), m -> {});
+            Minecraft.getInstance().setScreen(null);
+        });
+        then(5, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+        look(5, 180, 0);
+        shot(40, "d_worn");
+        then(5, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
     }
 
     private static void look0(State s) {
@@ -242,7 +269,9 @@ public class HorizonSmoke5 {
         if (mc.screen instanceof net.minecraft.client.gui.screens.ConfirmScreen && ++wait % 20 == 0)
             for (var c : mc.screen.children()) if (c instanceof net.minecraft.client.gui.components.Button b) { b.onPress(); break; }
         if (mc.player == null || mc.level == null || !ready) return;
-        if (mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen)) return;
+        if (mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen)
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen)
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen)) return;
         if (mc.player.getAbilities().mayfly) { mc.player.getAbilities().flying = true; }
         if (aim) {
             mc.player.setYRot(yaw);
