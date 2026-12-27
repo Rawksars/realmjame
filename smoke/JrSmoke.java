@@ -64,7 +64,7 @@ public class JrSmoke {
     }
 
     private static Creatures.Creature gob;
-    private static final String[] BATCH = {"mossling", "myconid", "briar_witch", "tomb_ratkin", "bog_lurker", "scarecrow", "bandit_fox", "deep_gremlin", "cinder_kobold"};
+    private static final String[] BATCH = {"yeti", "rock_ogre", "stone_shambler", "ash_brute", "powder_brute", "lapis_golem", "redstone_construct", "obsidian_golem"};
 
     private static Creatures.Creature put(ServerLevel level, String id, double x, double z, float turn) {
         var m = Creatures.TYPES.get(id).get().create(level);
@@ -85,8 +85,8 @@ public class JrSmoke {
     private static void pair(String id, String name, float a, float b, boolean windup) {
         server(5, p -> {
             clear(p.serverLevel(), p);
-            put(p.serverLevel(), id, 1.55, -.6, a);
-            put(p.serverLevel(), id, -.55, -.6, b).winding(windup);
+            put(p.serverLevel(), id, 1.9, -.6, a);
+            put(p.serverLevel(), id, -.9, -.6, b).winding(windup);
         });
         shot(35, name);
     }
@@ -97,7 +97,7 @@ public class JrSmoke {
             cmd(p, "gamerule doDaylightCycle false");
             cmd(p, "weather clear 100000");
             cmd(p, "time set 6000");
-            cmd(p, "tp @s 0.5 199 -3.4");
+            cmd(p, "tp @s 0.5 199 -4.6");
         });
         server(200, p -> cmd(p, "fill -12 198 -8 12 198 8 smooth_stone"));
         then(5, () -> { Minecraft.getInstance().options.hideGui = true; yaw = 0; pitch = 18; });
@@ -107,7 +107,7 @@ public class JrSmoke {
         }
         server(5, p -> {
             clear(p.serverLevel(), p);
-            for (int i = 0; i < BATCH.length; i++) put(p.serverLevel(), BATCH[i], 5.2 - i * 10.4 / (BATCH.length - 1), 1.8, 0);
+            for (int i = 0; i < BATCH.length; i++) put(p.serverLevel(), BATCH[i], 6.3 - i * 12.6 / (BATCH.length - 1), 3.2, 0);
         });
         shot(40, "c_family");
     }
