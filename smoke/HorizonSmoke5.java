@@ -134,6 +134,7 @@ public class HorizonSmoke5 {
         shot(20, "sky_home");
         tp(5, 600.5, 160, 0.5);
         shot(60, "sky_600_early");
+        shot(100, "sky_600_mid");
         views(5, "early");
         views(300, "far1");
         shot(10, "sky_600");
