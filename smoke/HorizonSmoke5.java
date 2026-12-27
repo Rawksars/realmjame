@@ -185,17 +185,46 @@ public class HorizonSmoke5 {
         System.out.println("SHOT MISSING cave");
     }
 
+    private static void report(ServerPlayer p, String tag) {
+        var mobs = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80));
+        var names = new java.util.TreeMap<String, Integer>();
+        mobs.forEach(m -> names.merge(m.getType().toShortString(), 1, Integer::sum));
+        System.out.println("SHOT REPRO " + tag + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString()
+                + " hp=" + p.getHealth() + " mobs=" + names);
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
-        command(2, "gamerule doDaylightCycle false");
-        command(2, "time set 6000");
-        command(2, "weather clear 1000000");
+        command(2, "gamerule keepInventory true");
         command(2, "horizon auto off");
         server(40, p -> { State s = State.of(p.server); s.fused = true; s.setDirty(); cmd(p, "horizon corrupted"); });
-        then(2, () -> Minecraft.getInstance().options.renderDistance().set(12));
-        command(20, "gamemode spectator");
-        gui(false);
-        story();
+        command(20, "difficulty hard");
+        command(10, "horizon titan crown");
+        command(2, "gamemode survival");
+        server(2, p -> p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100000, 4)));
+        for (int i = 0; i < 14; i++)
+            server(100, p -> {
+                report(p, "crown");
+                if (State.of(p.server).chapter == 2)
+                    p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80)).forEach(m -> m.kill());
+            });
+        for (int i = 0; i < 12; i++) {
+            int n = i;
+            server(100, p -> {
+                report(p, "inside" + n);
+                var at = Realms.TitanBody.page(n % 9);
+                if (n > 2) p.teleportTo(p.serverLevel(), at.getX() + .5, at.getY() + 1, at.getZ() + 1.5, 180, 30);
+                p.setHealth(20);
+            });
+            shot(10, "r_inside" + i);
+            server(5, p -> {
+                var at = Realms.TitanBody.page(n % 9);
+                var state = p.serverLevel().getBlockState(at);
+                if (n > 2) state.useWithoutItem(p.serverLevel(), p, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false));
+                System.out.println("SHOT REPRO chest " + state.getBlock().getDescriptionId());
+            });
+            server(20, p -> p.closeContainer());
+        }
     }
 
     private static void at(double x, double y, double z, float yaw, float pitch) {

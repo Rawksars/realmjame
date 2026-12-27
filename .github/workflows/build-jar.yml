@@ -19,6 +19,7 @@ jobs:
           unzip -o ${{ matrix.zip }} -d work
           cp smoke/${{ matrix.harness }}.java work/src/main/java/com/james/${{ matrix.pkg }}/
           mkdir -p work/run
+          if [ -f smoke/extra.jar ]; then mkdir -p work/run/mods; cp smoke/extra.jar work/run/mods/; fi
           printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:8\nsimulationDistance:5\nmaxFps:30\ntutorialStep:none\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n' > work/run/options.txt
           printf '\nneoForge { runs { client { client()\n programArguments.addAll("--width", "1280", "--height", "720") } } }\n' >> work/build.gradle
       - uses: actions/setup-java@v4
@@ -36,7 +37,7 @@ jobs:
         run: |
           d=shots/${{ matrix.pkg }}; mkdir -p $d
           for f in work/run/screenshots/*.png; do convert "$f" -quality 85 "$d/$(basename "${f%.png}").jpg"; done
-          grep -E "SHOT|Exception|ERROR|error:|warning: \[|symbol|at com.james|Caused|BUILD|\.java:[0-9]" work/log.txt | head -250 > $d/log.txt
+          grep -E "SHOT|Exception|ERROR|error:|warning: \[|symbol|at com.james|Caused|BUILD|\.java:[0-9]" work/log.txt | head -400 > $d/log.txt
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git add shots && git commit -qm "Screenshots ${{ matrix.pkg }}"
           for i in 1 2 3 4; do git pull -q --rebase origin claude-test && git push -q origin HEAD:claude-test && break; sleep 10; done
