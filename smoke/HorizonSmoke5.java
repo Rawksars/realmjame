@@ -399,7 +399,7 @@ public class HorizonSmoke5 {
                 }
         });
         shot(8, "e_ring");
-        then(30, () -> {});
+        for (int i = 0; i < 9; i++) { then(8, () -> {}); then(1, () -> { var b = BirdFlight.mount(); if (b != null) say("ringrun boosted=" + b.boosted + " speed=" + String.format("%.2f", b.speed) + " at=" + b.blockPosition().toShortString()); }); }
         bird("after_ring");
         // dive off and be caught again
         key(1, "sneak", true);
@@ -410,6 +410,10 @@ public class HorizonSmoke5 {
         bird("recaught");
         // the cyclone, from afar and from within
         command(5, "gamemode creative");
+        server(10, p -> { p.stopRiding(); p.getAbilities().flying = true; p.onUpdateAbilities(); State st = State.of(p.server); st.skyAt = p.serverLevel().getGameTime(); st.setDirty();
+            Vec3 c = SkyWorld.cyclone(0, 0); float face = (float) Math.toDegrees(Math.atan2(-c.x, c.z));
+            p.teleportTo(p.serverLevel(), .5, 240, .5, face, -2); aim = true; yaw = face; pitch = -2; });
+        shot(80, "f_cyclone_horizon");
         command(5, "horizon cyclone");
         server(10, p -> { p.stopRiding(); p.getAbilities().flying = true; p.onUpdateAbilities(); });
         server(10, p -> {
