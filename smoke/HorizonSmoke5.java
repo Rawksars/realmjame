@@ -325,75 +325,100 @@ public class HorizonSmoke5 {
         });
     }
 
+    private static Vec3 eye(ServerPlayer p) {
+        return SkyWorld.cyclone(p.serverLevel().getGameTime(), State.of(p.server).skyAt);
+    }
+
+    private static void toward(Vec3 from, Vec3 to) {
+        aim = true;
+        yaw = (float) Math.toDegrees(Math.atan2(-(to.x - from.x), to.z - from.z));
+        pitch = (float) -Math.toDegrees(Math.atan2(to.y - from.y, Math.hypot(to.x - from.x, to.z - from.z)));
+    }
+
+    private static void sky(int delay, String label) {
+        server(delay, p -> {
+            Vec3 e = eye(p);
+            System.out.println("SHOT STATE " + label + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString()
+                    + " torn=" + State.of(p.server).torn.size() + " eyeDist=" + (int) Math.hypot(p.getX() - e.x, p.getZ() - e.z)
+                    + " hp=" + p.getHealth() + " fps=" + Minecraft.getInstance().getFps());
+        });
+    }
+
+    /** stand a way off from the parasite and look at it */
+    private static void hunt(int delay, double back) {
+        server(delay, p -> {
+            Vec3 e = eye(p), head = SkyWorld.parasite(p.serverLevel().getGameTime() + 40, e);
+            Vec3 mid = SkyWorld.parasite(p.serverLevel().getGameTime() - 100, e);
+            Vec3 out = mid.subtract(e).multiply(1, 0, 1).normalize();
+            Vec3 at = head.add(mid).scale(.5).add(out.scale(back)).add(0, 25, 0);
+            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, 0, 0);
+            toward(at.add(0, 1.6, 0), head.add(mid).scale(.5));
+        });
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
-        command(2, "difficulty normal");
         command(2, "time set 6000");
         command(2, "horizon auto off");
         command(5, "gamemode creative");
-        // the climb, low and high
-        command(40, "horizon titan climb");
-        then(500, () -> {});
-        shot(1, "c0_foot");
-        then(5, () -> Climb.h = 230);
-        then(80, () -> {});
-        shot(1, "c1_low");
-        then(5, () -> Climb.h = 430);
-        then(80, () -> {});
-        shot(1, "c2_mid");
-        then(5, () -> Climb.h = 700);
-        then(80, () -> {});
-        shot(1, "c3_high");
-        look(2, 180, 40);
-        shot(30, "c4_below");
-        count(1, "climb");
-        // the crown
-        command(20, "horizon titan crown");
-        look(5, 180, -6);
-        shot(40, "w0_intro");
-        count(1, "intro");
-        shot(30, "w1_intro");
-        shot(30, "w2_intro");
-        shot(34, "w3_intro");
+        command(40, "horizon titan sky");
+        command(10, "horizon cyclone 0");
+        then(200, () -> {});
+        look(2, 144, -12);
+        shot(40, "d0_day");
+        command(5, "time set 12700");
+        shot(40, "d1_dusk");
+        command(5, "time set 18000");
+        shot(40, "n0_night");
+        look(2, -30, -40);
+        shot(30, "n1_night_up");
+        look(2, 60, -12);
+        shot(30, "n2_night_side");
+        sky(1, "night");
+        command(5, "time set 6000");
+        command(5, "horizon cyclone 8");
+        look(2, 144, -12);
+        shot(60, "c0_day8");
+        // the ring of wreckage
+        command(5, "horizon cyclone 5");
+        server(20, p -> { Vec3 e = eye(p), o = e.scale(-1).multiply(1, 0, 1).normalize();
+            Vec3 at = e.add(o.scale(SkyWorld.BAND_OUT + 20)); p.teleportTo(p.serverLevel(), at.x, 215, at.z, 0, 0); toward(new Vec3(at.x, 215, at.z), e); });
+        then(100, () -> {});
+        shot(1, "r0_edge");
+        server(5, p -> { Vec3 e = eye(p), o = e.scale(-1).multiply(1, 0, 1).normalize();
+            Vec3 at = e.add(o.scale(SkyWorld.RIM + 60)); p.teleportTo(p.serverLevel(), at.x, 225, at.z, 0, 0); toward(new Vec3(at.x, 225, at.z), e); });
         then(60, () -> {});
-        shot(1, "h0_fight");
-        count(1, "fight");
-        look(2, 90, -12);
-        shot(20, "h1_side");
-        look(2, 0, -30);
-        shot(20, "h2_up");
-        server(2, p -> p.teleportTo(p.serverLevel(), .5, TitanShape.CROWN + 2, -39.5, 180, 30));
-        look(2, 180, 32);
-        shot(40, "h3_edge");
-        server(2, p -> p.teleportTo(p.serverLevel(), .5, TitanShape.CROWN + 2, -20.5, 180, 0));
-        look(2, 180, -6);
-        // the blast: wait for it to start, then look along it
-        server(1, p -> cmd(p, "gamemode survival"));
-        server(1, p -> { p.setInvulnerable(true); });
-        then(1, () -> waitFor(Crown.BLAST));
-        then(2, () -> face());
-        shot(40, "a0_rise");
-        then(2, () -> face());
-        shot(44, "a1_charge");
-        then(2, () -> face());
-        shot(30, "a2_fire");
-        shot(12, "a3_fire");
-        then(1, () -> waitFor(Crown.SLAM));
-        then(2, () -> face());
-        shot(46, "s0_raised");
-        then(2, () -> face());
-        shot(24, "s1_falling");
-        shot(8, "s2_impact");
-        shot(10, "s3_shock");
-        shot(30, "s4_stagger");
-        count(1, "after");
-        command(5, "gamemode creative");
-        server(2, p -> { for (var e : p.serverLevel().getEntities().getAll()) if (e instanceof net.minecraft.world.entity.Mob m) m.kill(); });
-        then(70, () -> {});
-        shot(1, "v0_wave2");
-        shot(34, "v1_wave2");
-        count(1, "wave2");
+        shot(1, "r1_inring");
+        look(2, 60, 0);
+        shot(20, "r2_along");
+        server(1, p -> { cmd(p, "gamemode survival"); p.setNoGravity(true); });
+        sky(1, "ringStart");
+        then(300, () -> {});
+        sky(1, "ringAfter");
+        server(1, p -> { p.setNoGravity(false); p.setHealth(20); cmd(p, "gamemode creative"); });
+        // inside
+        server(5, p -> { Vec3 e = eye(p); p.teleportTo(p.serverLevel(), e.x + 40, 215, e.z + 40, 0, 0); });
+        then(60, () -> {});
+        shot(1, "i0_murk");
+        sky(1, "inside");
+        hunt(5, 250);
+        shot(30, "p0_far");
+        hunt(2, 130);
+        shot(30, "p1_near");
+        hunt(2, 75);
+        shot(30, "p2_close");
+        shot(40, "p3_close");
+        sky(1, "hunted");
+        // it reaches home and eats it
+        command(20, "horizon cyclone 14");
+        server(10, p -> p.teleportTo(p.serverLevel(), 45.5, 250, 45.5, 135, 30));
+        look(2, 135, 30);
+        shot(20, "e0_eating");
+        sky(1, "eating");
+        shot(60, "e1_eating");
+        shot(200, "e2_eaten");
+        sky(1, "eaten");
     }
 
     private static int waiting = -1;
