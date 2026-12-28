@@ -131,17 +131,32 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative"); command(2, "difficulty normal");
+        command(2, "gamemode creative"); command(2, "time set day"); command(2, "difficulty normal");
+        command(2, "tp @s 0 201 0");
+        server(2, sp -> { for (int i = -6; i <= 6; i++) for (int k = -6; k <= 8; k++) sp.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState()); });
+        command(2, "tp @s 0 201 0"); then(40, () -> {});
+        server(2, sp -> com.james.realm.UiTest.setup(sp));
+        command(2, "gamemode survival"); command(2, "give @s minecraft:iron_sword"); command(2, "give @s minecraft:bread 12");
+        look(2, 0, 0); shot(60, "u_hud");
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        for (String id : new String[]{"wolf", "blaze", "ender_dragon", "bee", "warden", "clockwork_owl", "elephant", "unicorn"}) { server(2, sp -> com.james.realm.UiTest.out(sp, id)); shot(40, "p_" + id); }
         then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        then(2, () -> com.james.horizon.FxTest.songs());
-        for (String n : new String[]{"volcano", "desert"}) {
-            command(2, "gamemode survival"); command(2, "effect give @s minecraft:resistance 999 4 true"); command(2, "effect give @s minecraft:regeneration 999 4 true");
-            command(2, "horizon " + n + " boss"); then(40, () -> {}); command(2, "tp @s 0.5 61 203.5"); then(110, () -> {}); look(2, 0, 0);
-            shot(2, n + "_a"); then(50, () -> {}); shot(2, n + "_b");
-            server(2, sp -> com.james.horizon.FxTest.nova(sp)); shot(8, n + "_flare");
-            then(60, () -> {}); shot(2, n + "_c");
-            server(2, sp -> com.james.horizon.FxTest.kill(sp)); shot(60, n + "_nova1"); shot(34, n + "_nova2"); shot(20, n + "_nova3");
-        }
+        server(2, sp -> com.james.realm.UiTest.hits(sp));
+        server(2, sp -> com.james.realm.UiTest.pets(sp)); shot(30, "u_pets");
+        then(2, () -> { var w = Minecraft.getInstance().getWindow(); com.james.realm.UiTest.click(w.getGuiScaledWidth() / 2.0 - 100, w.getGuiScaledHeight() / 2.0 + 72); }); shot(20, "u_petbook");
+        server(2, sp -> com.james.realm.UiTest.stats(sp)); shot(20, "u_stats");
+        server(2, sp -> com.james.realm.UiTest.shop(sp)); shot(20, "u_shop");
+        server(2, sp -> com.james.realm.UiTest.book(sp)); shot(20, "u_book");
+        then(2, () -> com.james.realm.UiTest.guide(-1, 0)); shot(20, "g_next");
+        then(2, () -> com.james.realm.UiTest.guide(2, 0)); shot(20, "g_fight");
+        then(2, () -> com.james.realm.UiTest.guide(12, 4)); shot(20, "g_mach");
+        then(2, () -> com.james.realm.UiTest.guide(20, 7)); shot(20, "g_sky");
+        then(2, () -> com.james.realm.UiTest.guide(4, 12)); shot(20, "g_pet");
+        then(2, () -> System.out.println("SHOT TRIAL entries " + com.james.realm.UiTest.entries()));
+        then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player))); shot(20, "u_inv");
+        server(2, sp -> sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, q) -> net.minecraft.world.inventory.ChestMenu.threeRows(i, inv), net.minecraft.network.chat.Component.literal("Chest")))); shot(20, "u_chest");
+        server(2, sp -> sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, q) -> new net.minecraft.world.inventory.AnvilMenu(i, inv), net.minecraft.network.chat.Component.literal("Repair & Name")))); shot(20, "u_anvil");
+        then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.PauseScreen(true))); shot(20, "u_pause");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
