@@ -149,93 +149,192 @@ public class JrSmoke {
         command(delay, "summon minecraft:item " + x + " " + y + " " + z + " {Item:{id:\"" + item + "\",count:" + n + "},Motion:[0.0,0.0,0.0]}");
     }
 
+    private static void count(int delay, String label) {
+        server(delay, p -> {
+            var l = p.serverLevel();
+            int lit = 0, rails = 0;
+            for (var q : BlockPos.betweenClosed(20, 150, -4, 60, 150, 4)) {
+                var st = l.getBlockState(q);
+                if (st.is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP) && st.getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT)) lit++;
+                if (st.is(net.minecraft.world.level.block.Blocks.POWERED_RAIL) && st.getValue(net.minecraft.world.level.block.PoweredRailBlock.POWERED)) rails++;
+            }
+            var shaft = l.getBlockState(new BlockPos(30, 150, 6));
+            var zombies = l.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, new net.minecraft.world.phys.AABB(-40, 140, -40, 80, 170, 60));
+            System.out.println("SHOT STATE " + label + " lamps=" + lit + " rails=" + rails + " farShaftPowered=" + (shaft.getBlock() instanceof Machines.Machine && shaft.getValue(Machines.POWERED))
+                    + " zombies=" + zombies.stream().map(z -> (int) z.getHealth()).toList() + " hp=" + p.getHealth() + " at=" + p.blockPosition().toShortString());
+        });
+    }
+
+    private static void core(int delay, BlockPos pos, net.minecraft.world.item.Item item, int n) {
+        server(delay, p -> {
+            var l = p.serverLevel();
+            var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false);
+            var was = p.getMainHandItem();
+            for (int i = 0; i < n; i++) {
+                var stack = new net.minecraft.world.item.ItemStack(item);
+                if (item == Machines.WAND.get()) stack = was.copy();
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+                l.getBlockState(pos).useItemOn(stack, l, p, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+            }
+        });
+    }
+
+    private static void touch(int delay, BlockPos pos) {
+        server(delay, p -> {
+            var l = p.serverLevel();
+            var part = l.getBlockEntity(pos) instanceof Machines.Part q ? q : null;
+            if (part == null) { System.out.println("SHOT FAIL no core at " + pos.toShortString()); return; }
+            System.out.println("SHOT STATE use " + pos.toShortString() + " -> " + part.use(l, pos));
+        });
+    }
+
+    private static void wand(int delay, BlockPos a, BlockPos b, BlockPos... route) {
+        server(delay, p -> {
+            var stack = new net.minecraft.world.item.ItemStack(Machines.WAND.get());
+            var t = new net.minecraft.nbt.CompoundTag();
+            t.putLong("a", a.asLong());
+            t.putLong("b", b.asLong());
+            t.putLongArray("route", java.util.Arrays.stream(route).mapToLong(BlockPos::asLong).toArray());
+            net.minecraft.world.item.component.CustomData.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, stack, t);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+        });
+    }
+
+    private static void probe(int delay, String label, BlockPos from, BlockPos to) {
+        server(delay, p -> {
+            var l = p.serverLevel();
+            java.util.Map<String, Integer> found = new java.util.TreeMap<>();
+            int minY = 999, maxY = -999, minX = 999, maxX = -999;
+            for (var q : BlockPos.betweenClosed(from, to)) {
+                var st = l.getBlockState(q);
+                if (st.isAir()) continue;
+                found.merge(st.getBlock().getDescriptionId().replaceAll(".*\\.", ""), 1, Integer::sum);
+                minY = Math.min(minY, q.getY()); maxY = Math.max(maxY, q.getY()); minX = Math.min(minX, q.getX()); maxX = Math.max(maxX, q.getX());
+            }
+            var chest = new StringBuilder();
+            for (var q : BlockPos.betweenClosed(from, to))
+                if (l.getBlockEntity(q) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c) chest.append(c.getItem(0));
+            var drops = l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(net.minecraft.world.phys.Vec3.atLowerCornerOf(from), net.minecraft.world.phys.Vec3.atLowerCornerOf(to)));
+            System.out.println("SHOT STATE " + label + " x=" + minX + ".." + maxX + " y=" + minY + ".." + maxY + " " + found + " chest=" + chest + " drops=" + drops.size() + " player=" + p.blockPosition().toShortString() + " ground=" + p.onGround());
+        });
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
+        command(2, "gamerule doWeatherCycle false");
         command(2, "time set 6000");
         command(5, "gamemode creative");
-        command(5, "tp @s 2 156 14 180 30");
-        command(40, "fill -12 149 -6 16 149 12 minecraft:smooth_stone");
-        // line one: a mana engine drives shafts, gears, a belt, a press and a second belt
-        set(-8, 150, 0, "jamesrealm:mana_engine{charge:60000}");
-        set(-7, 150, 0, "jamesrealm:shaft[axis=x]");
-        set(-6, 150, 0, "jamesrealm:shaft[axis=x]");
-        set(-5, 150, 0, "jamesrealm:gear[axis=z]");
-        set(-4, 150, 0, "jamesrealm:gear[axis=z]");
-        set(-3, 150, 0, "jamesrealm:conveyor[facing=east]");
-        set(-2, 150, 0, "jamesrealm:conveyor[facing=east]");
-        set(-1, 150, 0, "jamesrealm:press[facing=east]");
-        set(0, 150, 0, "jamesrealm:conveyor[facing=east]");
-        set(1, 150, 0, "jamesrealm:conveyor[facing=east]");
-        set(2, 150, 0, "minecraft:smooth_stone_slab");
-        // a fire press on its own engine
-        set(6, 150, 0, "jamesrealm:mana_engine{charge:60000}");
-        set(7, 150, 0, "jamesrealm:press[facing=south]{charge:32}");
-        // water wheel turning a gear and shaft
-        set(-6, 149, 6, "minecraft:water");
-        set(-6, 150, 6, "jamesrealm:water_wheel[axis=z]");
-        set(-5, 150, 6, "jamesrealm:shaft[axis=x]");
-        set(-4, 150, 6, "jamesrealm:gear[axis=x]");
-        // crank, not yet wound, and a shaft facing the wrong way
-        set(2, 150, 6, "jamesrealm:shaft[axis=x]");
-        set(1, 150, 6, "jamesrealm:hand_crank[facing=west]");
-        set(5, 150, 6, "jamesrealm:mana_engine{charge:60000}");
-        set(6, 150, 6, "jamesrealm:shaft[axis=z]");
-        then(40, () -> {});
-        items(1, "idle");
-        drop(5, -2.5, 150.6, .5, "minecraft:iron_ingot", 3);
-        drop(5, 7.5, 150.6, .5, "minecraft:raw_iron", 3);
-        look(5, 180, 34);
-        command(2, "tp @s -2 154 7 180 32");
-        shot(40, "m0_line");
-        shot(8, "m1_line");
-        items(40, "working");
-        then(100, () -> {});
-        items(1, "done");
-        command(5, "tp @s -5 153 11 180 24");
-        look(2, 180, 22);
-        shot(30, "m2_wheel");
-        command(5, "tp @s 4 153 4 180 40");
-        look(2, 180, 40);
-        shot(30, "m3_close");
-        // wind the crank
-        server(5, p -> {
-            var pos = new BlockPos(1, 150, 6);
-            p.serverLevel().getBlockState(pos).useWithoutItem(p.serverLevel(), p,
-                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.WEST, pos, false));
-        });
-        items(10, "cranked");
-        items(90, "unwound");
-        // what gets made at a table, and whether the ore is in the ground
+        command(5, "tp @s 8 158 24 180 25");
+        command(40, "fill -24 149 -16 62 149 34 minecraft:smooth_stone");
+        // the nexus
+        command(2, "fill -1 150 -1 1 150 1 jamesrealm:nexus_casing");
+        for (int x : new int[]{-1, 1}) for (int z : new int[]{-1, 1}) command(1, "fill " + x + " 151 " + z + " " + x + " 152 " + z + " jamesrealm:nexus_casing");
+        set(0, 151, 0, "jamesrealm:nexus_core");
+        // far off: lamps, rails, and a lone shaft
+        command(2, "fill 24 150 -2 34 150 -2 minecraft:redstone_lamp");
+        command(2, "fill 24 150 2 34 150 2 minecraft:powered_rail[shape=east_west]");
+        set(30, 150, 6, "jamesrealm:shaft[axis=x]");
+        count(20, "before");
+        touch(2, new BlockPos(0, 151, 0));
+        core(2, new BlockPos(0, 151, 0), Machines.MANA_CRYSTAL.get(), 2);
+        core(2, new BlockPos(0, 151, 0), Machines.STORM_CRYSTAL.get(), 2);
+        count(60, "nexus");
+        touch(2, new BlockPos(0, 151, 0));
+        look(2, 180, 6);
+        command(2, "tp @s 0 153 14 180 -4");
+        shot(40, "n0_nexus");
+        command(2, "tp @s 12 156 18 160 14");
+        look(2, 140, 14);
+        shot(30, "n1_nexus_far");
+        // font, spout, coil
+        set(-14, 150, 4, "jamesrealm:life_font{charge:6000}");
+        command(2, "fill -12 149 12 -8 149 16 minecraft:farmland[moisture=7]");
+        command(2, "fill -12 150 12 -8 150 16 minecraft:wheat[age=6]");
+        set(-10, 149, 14, "minecraft:water");
+        set(-10, 150, 14, "jamesrealm:verdant_spout{charge:6000}");
+        set(14, 150, 14, "jamesrealm:storm_coil{charge:6000}");
+        command(2, "summon minecraft:zombie 17 150 14 {NoAI:1b,PersistenceRequired:1b}");
+        command(2, "time set 14000");
+        command(2, "gamemode survival");
+        command(2, "tp @s -12 150 5 90 20");
+        command(2, "damage @s 12 minecraft:generic");
+        count(2, "hurt");
+        then(200, () -> {});
+        count(1, "after200");
+        probe(1, "farm", new BlockPos(-12, 150, 12), new BlockPos(-8, 150, 16));
+        command(2, "gamemode creative");
+        command(2, "time set 6000");
+        command(2, "tp @s -6 154 20 140 30");
+        look(2, 140, 30);
+        shot(30, "a0_farm");
+        command(2, "tp @s -9 153 8 120 28");
+        look(2, 120, 28);
+        shot(30, "a1_font");
+        command(2, "tp @s 11 153 19 215 25");
+        look(2, 215, 25);
+        shot(30, "a2_coil");
+        // a flying build: a deck with a chest, a lantern, a torch and a machine on it
+        command(2, "fill 6 154 24 12 154 30 minecraft:oak_planks");
+        set(7, 155, 25, "minecraft:chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:7}]}");
+        set(11, 155, 25, "minecraft:lantern");
+        set(7, 155, 29, "minecraft:torch");
+        set(11, 155, 29, "jamesrealm:mana_engine{charge:60000}");
+        set(9, 155, 30, "jamesrealm:lift_core");
+        wand(5, new BlockPos(6, 154, 24), new BlockPos(12, 156, 30), new BlockPos(9, 167, 30), new BlockPos(29, 167, 30));
+        core(2, new BlockPos(9, 155, 30), Machines.WAND.get(), 1);
+        core(2, new BlockPos(9, 155, 30), Machines.MANA_CRYSTAL.get(), 1);
+        core(2, new BlockPos(9, 155, 30), Machines.AERO_CRYSTAL.get(), 1);
+        command(2, "gamemode survival");
+        command(2, "tp @s 9.5 155 27.5 180 20");
+        look(2, 180, 20);
+        probe(10, "deck0", new BlockPos(0, 154, 20), new BlockPos(40, 172, 34));
+        touch(2, new BlockPos(9, 155, 30));
+        then(45, () -> {});
+        probe(1, "deck1", new BlockPos(0, 153, 20), new BlockPos(40, 172, 34));
+        shot(1, "f0_rising");
+        then(150, () -> {});
+        probe(1, "deck2", new BlockPos(0, 153, 20), new BlockPos(45, 172, 34));
+        shot(1, "f1_flying");
+        command(2, "gamemode creative");
+        command(2, "tp @s 14 170 52 180 16");
+        look(2, 180, 16);
+        shot(20, "f2_outside");
+        // the pylon: lift a lump of land with a tree on it
+        command(2, "fill -22 150 -12 -16 151 -6 minecraft:dirt");
+        command(2, "fill -22 152 -12 -16 152 -6 minecraft:grass_block");
+        command(2, "fill -19 153 -9 -19 156 -9 minecraft:oak_log");
+        command(2, "fill -21 156 -11 -17 157 -7 minecraft:oak_leaves[persistent=true] keep");
+        set(-17, 153, -7, "jamesrealm:sky_pylon");
+        wand(5, new BlockPos(-22, 150, -12), new BlockPos(-16, 157, -6));
+        core(2, new BlockPos(-17, 153, -7), Machines.WAND.get(), 1);
+        touch(5, new BlockPos(-17, 153, -7));
+        then(200, () -> {});
+        probe(1, "land", new BlockPos(-24, 150, -14), new BlockPos(-14, 186, -4));
+        command(2, "tp @s -2 170 14 130 8");
+        look(2, 130, 8);
+        shot(30, "p0_land");
         server(5, p -> {
             var level = p.serverLevel();
-            for (String n : new String[]{"shaft", "gear", "hand_crank", "water_wheel", "conveyor", "press", "mana_engine"})
+            for (String n : new String[]{"storm_coil", "life_font", "verdant_spout", "nexus_casing", "nexus_core", "lift_core", "sky_pylon", "route_wand"})
                 System.out.println("SHOT STATE recipe " + n + " " + level.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("jamesrealm", n)).isPresent());
-            int mana = 0, fire = 0;
-            for (int cx = 2; cx < 6; cx++)
-                for (int cz = 2; cz < 6; cz++) {
+            var ores = new net.minecraft.world.level.block.Block[]{Machines.STORM_ORE.get(), Machines.AERO_ORE.get(), Machines.LIFE_ORE.get(), Machines.NATURE_ORE.get()};
+            int[] n = new int[4];
+            for (int cx = 6; cx < 10; cx++)
+                for (int cz = 6; cz < 10; cz++) {
                     var chunk = level.getChunk(cx, cz);
-                    for (var q : BlockPos.betweenClosed(cx * 16, -60, cz * 16, cx * 16 + 15, 45, cz * 16 + 15)) {
-                        var st = chunk.getBlockState(q);
-                        if (st.is(Machines.MANA_ORE.get())) mana++;
-                        if (st.is(Machines.FIRE_ORE.get())) fire++;
-                    }
+                    for (var q : BlockPos.betweenClosed(cx * 16, -32, cz * 16, cx * 16 + 15, 140, cz * 16 + 15))
+                        for (int i = 0; i < 4; i++) if (chunk.getBlockState(q).is(ores[i])) n[i]++;
                 }
-            System.out.println("SHOT STATE ore mana=" + mana + " fire=" + fire);
+            System.out.println("SHOT STATE ore " + java.util.Arrays.toString(n));
         });
-        command(5, "gamemode survival");
         command(2, "clear @s");
-        command(2, "give @s jamesrealm:shaft 6");
-        command(2, "give @s jamesrealm:gear 4");
-        command(2, "give @s jamesrealm:water_wheel");
-        command(2, "give @s jamesrealm:press");
-        command(2, "give @s jamesrealm:conveyor");
-        command(2, "give @s jamesrealm:hand_crank");
-        command(2, "give @s jamesrealm:mana_engine");
-        command(2, "give @s jamesrealm:mana_crystal");
-        command(2, "give @s jamesrealm:fire_crystal");
+        for (String n : new String[]{"nexus_casing", "nexus_core", "route_wand", "lift_core", "sky_pylon", "storm_coil", "life_font", "verdant_spout",
+                "storm_crystal", "aero_crystal", "life_crystal", "nature_crystal", "storm_crystal_ore", "aero_crystal_ore", "life_crystal_ore", "nature_crystal_ore"})
+            command(1, "give @s jamesrealm:" + n);
+        command(2, "gamemode survival");
         then(10, () -> Minecraft.getInstance().setScreen(new InventoryScreen(Minecraft.getInstance().player)));
-        shot(20, "m4_items");
+        shot(20, "i0_items");
         then(5, () -> Minecraft.getInstance().setScreen(null));
     }
 
