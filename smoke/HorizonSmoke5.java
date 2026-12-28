@@ -472,7 +472,7 @@ public class HorizonSmoke5 {
         server(2, p -> {
             var at = p.blockPosition().below();
             var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
-            for (var item : new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.DIAMOND_PICKAXE, SkyGear.NOVICE_PICKAXE.get(), SkyGear.PICKAXE.get()}) {
+            for (var item : new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.DIAMOND_PICKAXE, SkyGear.NOVICE_PICK.get(), SkyGear.PICKAXE.get()}) {
                 p.getInventory().setItem(8, new ItemStack(item)); p.getInventory().selected = 8;
                 System.out.println("SHOT STATE speed " + item + " " + p.getDigSpeed(stone, at));
             }
