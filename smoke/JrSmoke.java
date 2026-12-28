@@ -324,6 +324,28 @@ public class JrSmoke {
         command(2, "tp @s 33 153 28 140 30");
         look(2, 140, 30);
         shot(10, "w2_close");
+        command(2, "tp @s 30.5 152 21 180 38");
+        look(2, 180, 38);
+        shot(20, "c0_hammer");
+        shot(8, "c1_hammer");
+        command(2, "tp @s 30.5 152 26 180 38");
+        shot(20, "c2_altar");
+        command(2, "tp @s 27.5 152 29 180 38");
+        server(2, p -> {
+            var c = (net.minecraft.world.level.block.entity.ChestBlockEntity) p.serverLevel().getBlockEntity(new BlockPos(26, 150, 26));
+            c.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_BLOCK, 64));
+        });
+        shot(30, "c3_hands");
+        shot(9, "c4_hands");
+        server(2, p -> {
+            var part = (Machines.Part) p.serverLevel().getBlockEntity(new BlockPos(26, 150, 20));
+            part.dye = 0xFF30A0;
+            part.sync();
+        });
+        command(2, "tp @s 24 153 27 205 28");
+        look(2, 205, 28);
+        shot(20, "c5_dyed");
+        look(2, 180, 30);
         then(100, () -> {});
         weave(1, "weave");
         // too little: a third heavy drinker on one well
@@ -349,7 +371,8 @@ public class JrSmoke {
         command(2, "summon jamesrealm:mana_moth 26 152 20");
         weave(30, "moth");
         command(2, "summon jamesrealm:unicorn 18 150 30 {NoAI:1b,Rotation:[45f,0f]}");
-        command(2, "tp @s 14 152 34 225 12");
+        command(2, "time set 6000");
+        command(2, "tp @s 15.5 151 32.5 225 12");
         look(2, 225, 12);
         shot(30, "u0_unicorn");
         server(2, p -> {
@@ -373,7 +396,14 @@ public class JrSmoke {
         command(2, "time set 14000");
         command(2, "summon minecraft:zombie 10 150 92 {PersistenceRequired:1b}");
         command(2, "summon minecraft:zombie 0 150 126 {PersistenceRequired:1b}");
-        then(100, () -> {});
+        for (int k = 0; k < 8; k++) server(12, p -> {
+            var l = p.serverLevel();
+            var s0 = l.getBlockState(new BlockPos(0, 150, 84));
+            var part = (Machines.Part) l.getBlockEntity(new BlockPos(0, 150, 84));
+            var zs = l.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, new net.minecraft.world.phys.AABB(-60, 140, 30, 60, 180, 150));
+            System.out.println("SHOT STATE wardtick powered=" + s0.getValue(Machines.POWERED) + " live=" + part.live + " z=" + zs.stream().map(z -> z.getId() + "@" + z.blockPosition().toShortString()).toList()
+                    + " covers=" + Ward.covers(l, new net.minecraft.world.phys.Vec3(10, 150, 92)) + " ticking=" + l.isPositionEntityTicking(new BlockPos(0, 150, 84)));
+        });
         server(2, p -> {
             var l = p.serverLevel();
             var zs = l.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, new net.minecraft.world.phys.AABB(-60, 140, 30, 60, 180, 150));
