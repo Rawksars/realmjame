@@ -139,35 +139,36 @@ public class HorizonSmoke9 {
         server(2, sp -> com.james.realm.UiTest.setup(sp));
         command(2, "gamemode survival"); command(2, "give @s minecraft:iron_sword"); command(2, "give @s minecraft:bread 12");
         look(2, 0, 0); shot(60, "u_hud");
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-        for (String id : new String[]{"wolf", "blaze", "ender_dragon", "bee", "warden", "clockwork_owl", "elephant", "unicorn"}) { server(2, sp -> com.james.realm.UiTest.out(sp, id)); shot(40, "p_" + id); }
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        server(2, sp -> com.james.realm.UiTest.hits(sp));
         server(2, sp -> com.james.realm.UiTest.pets(sp)); shot(30, "u_pets");
         then(2, () -> { var w = Minecraft.getInstance().getWindow(); com.james.realm.UiTest.click(w.getGuiScaledWidth() / 2.0 - 100, w.getGuiScaledHeight() / 2.0 + 72); }); shot(20, "u_petbook");
         server(2, sp -> com.james.realm.UiTest.stats(sp)); shot(20, "u_stats");
         server(2, sp -> com.james.realm.UiTest.shop(sp)); shot(20, "u_shop");
-        server(2, sp -> com.james.realm.UiTest.book(sp)); shot(20, "u_book");
         then(2, () -> com.james.realm.UiTest.guide(-1, 0)); shot(20, "g_next");
         then(2, () -> com.james.realm.UiTest.guide(2, 0)); shot(20, "g_fight");
-        then(2, () -> com.james.realm.UiTest.guide(12, 4)); shot(20, "g_mach");
-        then(2, () -> com.james.realm.UiTest.guide(20, 7)); shot(20, "g_sky");
-        then(2, () -> com.james.realm.UiTest.guide(4, 12)); shot(20, "g_pet");
-        then(2, () -> System.out.println("SHOT TRIAL entries " + com.james.realm.UiTest.entries()));
-        then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player))); shot(20, "u_inv");
-        server(2, sp -> sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, q) -> net.minecraft.world.inventory.ChestMenu.threeRows(i, inv), net.minecraft.network.chat.Component.literal("Chest")))); shot(20, "u_chest");
-        server(2, sp -> sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, q) -> new net.minecraft.world.inventory.AnvilMenu(i, inv), net.minecraft.network.chat.Component.literal("Repair & Name")))); shot(20, "u_anvil");
-        then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.PauseScreen(true))); shot(20, "u_pause");
         then(2, () -> Minecraft.getInstance().setScreen(null));
-        command(2, "gamemode creative");
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
-        command(2, "tp @s 24 215 -40"); then(60, () -> {});
-        server(2, sp -> FurnTest.room(sp)); then(40, () -> {});
-        for (int row = 0; row < 8; row++) for (int half = 0; half < 2; half++) {
-            int r = row, h = half;
-            command(2, "gamemode spectator");
-            command(2, "tp @s " + (12 + h * 24 - .5) + " 206 " + (r * 3 - 8)); look(4, 0, 30); shot(14, "f" + r + (h == 0 ? "a" : "b"));
-        }
+        command(2, "gamemode spectator"); command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false");
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        server(2, sp -> FurnTest.go(sp, "sky", 830.5, 215, 1155)); then(200, () -> {});
+        server(2, sp -> FurnTest.count(sp, "skylaria", 100, 60));
+        look(2, 180, 20); shot(60, "k_plaza");
+        command(2, "tp @s 769.5 203 1084.5"); look(4, -90, 12); shot(60, "k_hall");
+        command(2, "tp @s 780.5 210 1088"); look(4, 100, 15); shot(30, "k_study");
+        command(2, "tp @s 782 210 1088"); look(4, -110, 15); shot(30, "k_bunks");
+        command(2, "tp @s 860.5 202.6 1165.6"); look(4, 180, 25); shot(45, "k_home0");
+        command(2, "tp @s 888.5 202.6 1157.6"); look(4, 180, 25); shot(45, "k_home1");
+        command(2, "tp @s 812.5 202.6 1167.6"); look(4, 180, 25); shot(45, "k_home2");
+        command(2, "tp @s 758.5 202.6 1103.6"); look(4, 180, 25); shot(45, "k_home3");
+        command(2, "tp @s 854.5 202.6 1207.6"); look(4, 180, 25); shot(45, "k_home4");
+        command(2, "tp @s 858.5 202.6 1073.6"); look(4, 180, 25); shot(45, "k_home5");
+        command(2, "tp @s 814 202.4 1066"); look(4, 130, 20); shot(45, "k_tower0");
+        command(2, "tp @s 814 211.4 1066"); look(4, 130, 20); shot(45, "k_tower1");
+        command(2, "tp @s 814 220.4 1066"); look(4, 130, 20); shot(45, "k_tower2");
+        command(2, "tp @s 814 229.4 1066"); look(4, 130, 20); shot(45, "k_tower3");
+        command(2, "tp @s 902.5 202.4 1173"); look(4, 180, 20); shot(45, "k_mill");
+        command(2, "tp @s 902.5 210.4 1173"); look(4, 180, 20); shot(30, "k_miller");
+        command(2, "tp @s 872.5 203.6 1097"); look(4, 170, 12); shot(50, "k_market");
+        command(2, "tp @s 786 204 1172"); look(4, 30, 20); shot(50, "k_docks");
+        command(2, "tp @s 830.5 205 1176"); look(4, 0, 18); shot(50, "k_yard");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
