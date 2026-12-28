@@ -140,7 +140,7 @@ public class HorizonSmoke9 {
         command(2, "tp @s 0 201 0");
         then(60, () -> {});
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
         for (String set : new String[]{"astralith", "voidiron", "bloodstone", "nexium"}) {
             then(5, () -> {
                 var c = Minecraft.getInstance().player;
