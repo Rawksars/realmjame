@@ -111,7 +111,6 @@ public class HorizonSmoke5 {
             }
             tp(8, ForeaGen.DX + .5, ForeaGen.DF + 1, ForeaGen.ROOM3 + 2.5);
             while (steps.size() > before) add.add(steps.remove(before));
-            java.util.Collections.reverse(add);
             steps.addAll(index, add);
         });
     }
@@ -308,6 +307,7 @@ public class HorizonSmoke5 {
         server(2, p -> { p.setInvulnerable(true); p.removeAllEffects(); p.setHealth(p.getMaxHealth()); });
         tp(2, ForeaGen.DX + .5, ForeaGen.DF + 1, ForeaGen.ARENA - 12);
         look(2, 0, -5);
+        command(2, "clear @s");
         for (int i = 0; i < 5; i++) hit(12, i);
         note(10, "burst");
         shot(20, "c0_break");
