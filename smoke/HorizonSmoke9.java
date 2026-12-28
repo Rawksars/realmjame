@@ -142,8 +142,14 @@ public class HorizonSmoke9 {
             for (int i = 0; i < 3; i++) b.interact(me(), net.minecraft.world.InteractionHand.MAIN_HAND);
         });
         note(() -> "tamed " + bird());
-        command(2, "execute in minecraft:overworld run tp @s 0 220 0");
-        for (int i = 0; i < 10; i++) { then(10, () -> {}); note(() -> "falling " + bird() + " fd=" + (int) me().fallDistance); }
+        command(2, "gamemode creative");
+        command(2, "execute in minecraft:overworld run tp @s 0 120 0");
+        then(150, () -> {});
+        then(2, () -> { me().getAbilities().flying = true; me().onUpdateAbilities(); });
+        command(2, "tp @s 0 230 0");
+        then(60, () -> {});
+        command(2, "gamemode survival");
+        for (int i = 0; i < 14; i++) { then(6, () -> {}); note(() -> "falling " + bird() + " fd=" + (int) me().fallDistance + " fly=" + me().getAbilities().flying); }
         shot(5, "b1_caught");
         then(2, () -> me().stopRiding());
         command(2, "gamemode creative");
