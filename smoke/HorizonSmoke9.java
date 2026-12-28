@@ -131,13 +131,13 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative"); command(2, "time set day"); command(2, "difficulty normal");
+        command(2, "gamemode creative"); command(2, "gamerule fallDamage false"); command(2, "time set day"); command(2, "difficulty normal");
         server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
         command(2, "tp @s 0 210 0"); then(40, () -> {});
         server(2, sp -> { for (int i = -9; i <= 9; i++) for (int k = -9; k <= 9; k++) sp.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState()); });
         then(10, () -> {}); command(2, "tp @s 0.5 201 0.5"); then(20, () -> {});
         server(2, sp -> com.james.realm.UiTest.setup(sp));
-        command(2, "gamemode survival"); command(2, "give @s minecraft:iron_sword"); command(2, "give @s minecraft:bread 12");
+        command(2, "give @s minecraft:iron_sword"); command(2, "give @s minecraft:bread 12");
         look(2, 0, 0); shot(60, "u_hud");
         server(2, sp -> com.james.realm.UiTest.pets(sp)); shot(30, "u_pets");
         then(2, () -> { var w = Minecraft.getInstance().getWindow(); com.james.realm.UiTest.click(w.getGuiScaledWidth() / 2.0 - 100, w.getGuiScaledHeight() / 2.0 + 72); }); shot(20, "u_petbook");
