@@ -132,9 +132,10 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative"); command(2, "time set day"); command(2, "difficulty normal");
-        command(2, "tp @s 0 201 0");
-        server(2, sp -> { for (int i = -6; i <= 6; i++) for (int k = -6; k <= 8; k++) sp.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState()); });
-        command(2, "tp @s 0 201 0"); then(40, () -> {});
+        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
+        command(2, "tp @s 0 210 0"); then(40, () -> {});
+        server(2, sp -> { for (int i = -9; i <= 9; i++) for (int k = -9; k <= 9; k++) sp.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState()); });
+        then(10, () -> {}); command(2, "tp @s 0.5 201 0.5"); then(20, () -> {});
         server(2, sp -> com.james.realm.UiTest.setup(sp));
         command(2, "gamemode survival"); command(2, "give @s minecraft:iron_sword"); command(2, "give @s minecraft:bread 12");
         look(2, 0, 0); shot(60, "u_hud");
@@ -157,6 +158,16 @@ public class HorizonSmoke9 {
         server(2, sp -> sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, q) -> net.minecraft.world.inventory.ChestMenu.threeRows(i, inv), net.minecraft.network.chat.Component.literal("Chest")))); shot(20, "u_chest");
         server(2, sp -> sp.openMenu(new net.minecraft.world.SimpleMenuProvider((i, inv, q) -> new net.minecraft.world.inventory.AnvilMenu(i, inv), net.minecraft.network.chat.Component.literal("Repair & Name")))); shot(20, "u_anvil");
         then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.PauseScreen(true))); shot(20, "u_pause");
+        then(2, () -> Minecraft.getInstance().setScreen(null));
+        command(2, "gamemode creative");
+        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
+        command(2, "tp @s 24 215 -40"); then(60, () -> {});
+        server(2, sp -> FurnTest.room(sp)); then(40, () -> {});
+        for (int row = 0; row < 8; row++) for (int half = 0; half < 2; half++) {
+            int r = row, h = half;
+            command(2, "gamemode spectator");
+            command(2, "tp @s " + (12 + h * 24 - .5) + " 206 " + (r * 3 - 8)); look(4, 0, 30); shot(14, "f" + r + (h == 0 ? "a" : "b"));
+        }
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
