@@ -428,6 +428,7 @@ public class HorizonSmoke5 {
         // counters
         server(5, p -> SkylariaLife.open(p, 1));
         shot(20, "s0_smith");
+        then(2, () -> Minecraft.getInstance().setScreen(null));
         server(2, p -> SkylariaLife.open(p, 5));
         shot(20, "s1_delve");
         then(2, () -> Minecraft.getInstance().setScreen(null));
@@ -542,7 +543,8 @@ public class HorizonSmoke5 {
         if (mc.player == null || mc.level == null || !ready) return;
         if (mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen)
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen)) return;
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen)
+                && !(mc.screen instanceof SkylariaClient.Shop)) return;
         if (mc.player.getAbilities().mayfly) { mc.player.getAbilities().flying = true; }
         if (aim) {
             mc.player.setYRot(yaw);
