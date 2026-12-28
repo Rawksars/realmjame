@@ -188,6 +188,33 @@ public class HorizonSmoke9 {
             then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
             shot(20, "h_" + set + "_back");
         }
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        for (String which : new String[]{"caldera_fang", "sunpiercer"}) {
+            server(5, sp -> {
+                var l = sp.serverLevel();
+                sp.teleportTo(0.5, 201, -2.5);
+                sp.setYRot(0); sp.setXRot(3);
+                for (var old : l.getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(20))) old.discard();
+                l.getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
+                var h = net.minecraft.world.entity.EntityType.HUSK.create(l);
+                h.moveTo(0.5, 201, 2.5, 180, 0);
+                h.setNoAi(true);
+                h.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100);
+                h.setHealth(100);
+                l.addFreshEntity(h);
+            });
+            server(20, sp -> {
+                var bow = stack("lasthorizon:" + which);
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, bow);
+                sp.getInventory().setItem(8, stack("minecraft:arrow"));
+                if (which.equals("caldera_fang")) bow.getItem().use(sp.level(), sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+                else bow.getItem().releaseUsing(bow, sp.level(), sp, bow.getUseDuration(sp) - 25);
+            });
+            server(30, sp -> {
+                for (var h : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(20)))
+                    System.out.println("SHOT TRIAL " + which + " husk hp " + h.getHealth());
+            });
+        }
     }
 
     private static int n;
