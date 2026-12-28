@@ -156,8 +156,8 @@ public class HorizonSmoke9 {
         command(2, "gamemode survival");
         command(2, "effect give @s minecraft:resistance 999 4 true");
         command(2, "effect give @s minecraft:regeneration 999 4 true");
-        command(2, "tp @s 150.5 61 -56.5");
-        look(2, 0, -20);
+        command(2, "tp @s 150.5 61 -62.5");
+        look(2, 0, -14);
         shot(45, "r1_falling");
         shot(20, "r2_falling");
         shot(14, "r3_landing");
