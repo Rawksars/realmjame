@@ -131,20 +131,10 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative"); command(2, "gamerule fallDamage false"); command(2, "time set day"); command(2, "difficulty normal");
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
-        command(2, "tp @s 0 210 0"); then(40, () -> {});
-        server(2, sp -> { for (int i = -9; i <= 9; i++) for (int k = -9; k <= 9; k++) sp.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState()); });
-        then(10, () -> {}); command(2, "tp @s 0.5 201 0.5"); then(20, () -> {});
-        command(2, "gamemode spectator"); command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false");
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        server(2, sp -> { var at = com.james.realm.UiTest.dungeon(sp, "diamond"); sp.teleportTo(at.getX() - 25 + .5, at.getY() + 1, at.getZ() - 46 + .5); }); command(40, "tp @s ~-30 ~1 ~8"); look(2, -120, 10); server(40, sp -> FurnTest.count(sp, "m1", 70, 30)); shot(40, "m1_q"); command(2, "tp @s ~ ~8 ~"); shot(30, "m1_up"); command(2, "tp @s ~92 ~-8 ~-15"); look(2, 60, 10); shot(40, "m1_w"); command(2, "tp @s ~-24 ~3 ~-25"); look(2, 150, 10); shot(40, "m1_t"); command(2, "tp @s ~-30 ~-2 ~84"); look(2, 170, 10); shot(40, "m1_e");
-        server(2, sp -> { var at = com.james.realm.UiTest.dungeon(sp, "goblin"); sp.teleportTo(at.getX() - 25 + .5, at.getY() + 1, at.getZ() - 46 + .5); }); command(40, "tp @s ~-30 ~1 ~8"); look(2, -120, 10); server(40, sp -> FurnTest.count(sp, "m2", 70, 30)); shot(40, "m2_q"); command(2, "tp @s ~ ~8 ~"); shot(30, "m2_up"); command(2, "tp @s ~92 ~-8 ~-15"); look(2, 60, 10); shot(40, "m2_w"); command(2, "tp @s ~-24 ~3 ~-25"); look(2, 150, 10); shot(40, "m2_t"); command(2, "tp @s ~-30 ~-2 ~84"); look(2, 170, 10); shot(40, "m2_e");
-        server(2, sp -> com.james.realm.UiTest.cave(sp, "lapis")); look(2, 45, 25); server(60, sp -> FurnTest.count(sp, "cave", 26, 20)); shot(60, "m_cave");
-        server(2, sp -> FurnTest.city(sp));
-        server(2, sp -> FurnTest.lot(sp, 0, -1)); then(320, () -> {}); server(2, sp -> FurnTest.lot(sp, 0, 0)); look(2, -45, 15); shot(40, "t0_0"); server(2, sp -> FurnTest.count(sp, "tower0", 12, 40)); server(2, sp -> FurnTest.lot(sp, 0, 2)); shot(30, "t0_2");
-        server(2, sp -> FurnTest.lot(sp, 1, -1)); then(320, () -> {}); server(2, sp -> FurnTest.lot(sp, 1, 0)); look(2, -45, 15); shot(40, "t1_0"); server(2, sp -> FurnTest.count(sp, "tower1", 12, 40)); server(2, sp -> FurnTest.lot(sp, 1, 2)); shot(30, "t1_2");
-        server(2, sp -> FurnTest.lot(sp, 2, -1)); then(320, () -> {}); server(2, sp -> FurnTest.lot(sp, 2, 0)); look(2, -45, 15); shot(40, "t2_0"); server(2, sp -> FurnTest.count(sp, "tower2", 12, 40)); server(2, sp -> FurnTest.lot(sp, 2, 2)); shot(30, "t2_2");
+        command(2, "gamemode creative"); then(40, () -> {});
+        then(2, () -> com.james.realm.UiTest.guide(22, 0)); shot(20, "gf0");
+        then(2, () -> com.james.realm.UiTest.guide(22, 20)); shot(20, "gf1");
+        then(2, () -> System.out.println("SHOT TRIAL entries " + com.james.realm.UiTest.entries()));
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
