@@ -153,7 +153,6 @@ public class HorizonSmoke9 {
             me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:astralith_chestplate"));
             me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:bloodstone_leggings"));
             me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:nexium_boots"));
-            com.james.horizon.AffixTest.run(me());
             inv.selected = 0;
         });
         then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
