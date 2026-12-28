@@ -131,26 +131,16 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative");
-        command(2, "difficulty normal");
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        command(2, "gamemode creative"); command(2, "difficulty normal");
         then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        server(2, sp -> { com.james.horizon.DeepTest.reach(false); com.james.horizon.DeepTest.reach(true); });
+        then(2, () -> com.james.horizon.FxTest.songs());
         for (String n : new String[]{"volcano", "desert"}) {
-            command(2, "horizon " + n + " door"); command(2, "gamemode spectator"); then(120, () -> {});
-            command(2, "tp @s 0.5 98 -66.5"); look(2, 0, -8); shot(60, n + "_door");
-            command(2, "tp @s 0.5 76 205.5"); look(2, 0, -5); shot(60, n + "_boss");
             command(2, "gamemode survival"); command(2, "effect give @s minecraft:resistance 999 4 true"); command(2, "effect give @s minecraft:regeneration 999 4 true");
-            command(2, "horizon " + n + " hall"); then(300, () -> {});
-            server(2, sp -> com.james.horizon.DeepTest.state(sp, n + " hall")); look(2, 0, 5); shot(2, n + "_hall");
-            command(2, "horizon " + n + " shaft"); then(60, () -> {});
-            server(2, sp -> com.james.horizon.DeepTest.ring(sp)); look(2, 0, 12); shot(20, n + "_bridge");
-            command(2, "horizon " + n + " crossing"); then(20, () -> {});
-            command(2, "tp @s -5.5 61 112.5"); then(30, () -> {}); server(2, sp -> com.james.horizon.DeepTest.state(sp, n + " fell"));
-            command(2, "horizon " + n + " guard"); command(2, "tp @s 0.5 61 150.5"); then(60, () -> {});
-            server(2, sp -> com.james.horizon.DeepTest.state(sp, n + " guard")); look(2, 0, 5); shot(2, n + "_guard");
-            command(2, "horizon " + n + " boss"); then(100, () -> {});
-            server(2, sp -> com.james.horizon.DeepTest.state(sp, n + " boss")); shot(2, n + "_fight");
+            command(2, "horizon " + n + " boss"); then(160, () -> {}); look(2, 0, 0);
+            shot(2, n + "_a"); then(50, () -> {}); shot(2, n + "_b");
+            server(2, sp -> com.james.horizon.FxTest.nova(sp)); shot(8, n + "_flare");
+            then(60, () -> {}); shot(2, n + "_c");
+            server(2, sp -> com.james.horizon.FxTest.kill(sp)); shot(60, n + "_nova1"); shot(34, n + "_nova2"); shot(20, n + "_nova3");
         }
     }
 
