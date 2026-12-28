@@ -106,83 +106,153 @@ public class JrSmoke {
         return m;
     }
 
+    private static void golems(String when) {
+        server(1, p -> { for (var g : p.serverLevel().getEntitiesOfClass(Golem.class, p.getBoundingBox().inflate(20)))
+            System.out.println("SHOT GOLEM " + when + " " + String.format("%.3f %.3f %.3f", g.getX(), g.getY(), g.getZ()) + " push=" + g.isPushable()); });
+    }
+
+    private static void event(String id, int run, String shotName) {
+        server(5, p -> cmd(p, "worldevent start " + id));
+        server(run, p -> {
+            var tagged = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, p.getBoundingBox().inflate(48), x -> x.getPersistentData().contains("jr_event"));
+            System.out.println("SHOT EVENT " + id + " on=" + Events.is(id) + " brought=" + tagged.size() + " hp=" + p.getHealth() + " food=" + p.getFoodData().getFoodLevel() + " fps=" + Minecraft.getInstance().getFps());
+        });
+        if (shotName != null) shot(1, shotName);
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> {
+            var left = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, p.getBoundingBox().inflate(48), x -> x.getPersistentData().contains("jr_event"));
+            System.out.println("SHOT AFTER " + id + " left=" + left.size());
+        });
+    }
+
     private static void build() {
         server(20, p -> {
             cmd(p, "gamerule doDaylightCycle false");
             cmd(p, "gamerule doMobSpawning false");
+            cmd(p, "worldevent auto off");
             cmd(p, "time set noon");
             cmd(p, "weather clear");
-            cmd(p, "gamemode spectator");
-            cmd(p, "effect give @s night_vision 6000 0 true");
+            cmd(p, "tp @s 0.5 100 0.5");
         });
-        look(5, 0, 0);
+        server(60, p -> {
+            var level = p.serverLevel();
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0);
+            cmd(p, "fill -24 " + (y - 1) + " -24 24 " + (y - 1) + " 24 grass_block");
+            cmd(p, "fill -24 " + y + " -24 24 " + (y + 20) + " 24 air");
+            p.teleportTo(level, .5, y, .5, 0, 15);
+            ix = .5; iy = y; iz = .5;
+        });
         server(20, p -> {
-            long t0 = System.currentTimeMillis();
-            cmd(p, "execute in minecraft:overworld run jr dungeon redstone");
-            System.out.println("SHOT BUILT ms=" + (System.currentTimeMillis() - t0));
+            var stack = GolemCore.of("cobblestone", 1);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+            var at = net.minecraft.core.BlockPos.containing(ix, iy - 1, iz + 4);
+            stack.useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(at.getCenter().add(.4, .5, -.4), net.minecraft.core.Direction.UP, at, false)));
         });
-        server(100, p -> { ix = p.getX(); iy = p.getY(); iz = p.getZ(); System.out.println("SHOT IN " + ix + " " + iy + " " + iz); });
+        look(2, 0, 20);
+        golems("placed");
+        shot(40, "g1_golem");
+        server(5, p -> p.teleportTo(p.serverLevel(), ix, iy, iz + 4, 0, 40)); // stand right in it
+        golems("stood_in");
+        then(40, () -> {});
+        golems("after");
+        server(2, p -> System.out.println("SHOT PLAYERAT " + p.position()));
+        server(5, p -> p.teleportTo(p.serverLevel(), ix, iy, iz, 0, 0));
+        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start meteor_shower"); });
+        look(2, -90, -32);
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        view("d1_entrance", 0, 3, 56, 180, 0);
-        view("d2_chamber", 0, 14, 24, 180, 8);
-        view("d3_gallery", -24, 16, 20, -135, 15);
-        view("d4_throne", 0, 8, -36, 180, 5);
-        view("d5_works", 34, 9, 0, -90, 15);
-        view("d6_quarters", -34, 10, 0, 90, 10);
-        view("d7_vault", 36, 6, 36, -45, 25);
-        view("d8_above", 0, 110, 66, 180, 55);
-        server(10, p -> cmd(p, "tp @s " + (ix + 3000) + " 100 " + iz));
-        server(20, p -> cmd(p, "jr dungeon lapis"));
-        server(100, p -> { ix = p.getX(); iy = p.getY(); iz = p.getZ(); });
-        view("e1_entrance", 0, 3, 56, 180, 0);
-        view("e2_chamber", 0, 14, 24, 180, 8);
-        view("e3_works", 34, 9, 0, -90, 15);
-        // one that the world generator made by itself
-        server(10, p -> {
-            var c = Dungeon.centre(p.serverLevel().getSeed(), -200, -200);
-            ix = c.getX(); iy = c.getY(); iz = c.getZ() + 46;
-            System.out.println("SHOT NATURAL " + c.toShortString());
-            cmd(p, "tp @s " + c.getX() + " " + (c.getY() + 14) + " " + (c.getZ() + 24));
-        });
-        look(2, 180, 8);
-        shot(400, "n1_natural");
-        view("n2_throne", 0, 8, -36, 180, 5);
-        server(1, p -> System.out.println("SHOT NATURAL block=" + p.serverLevel().getBlockState(
-                new net.minecraft.core.BlockPos((int) ix, (int) iy + 40, (int) iz - 46 + 64))));
-
-        // wings and fins
-        server(10, p -> {
-            cmd(p, "tp @s 0.5 201 0");
-        });
-        server(100, p -> {
-            cmd(p, "fill -30 198 -20 30 198 45 grass_block");
-            cmd(p, "fill -12 199 14 12 209 34 glass hollow");
-            cmd(p, "fill -11 200 15 11 208 33 water");
-            cmd(p, "fill -11 209 15 11 209 33 air");
-        });
-        server(20, p -> {
-            summon(p, "harpy", -6, 199, 8);
-            summon(p, "ender_moth", 0, 199, 8);
-            summon(p, "cinder_imp", 6, 199, 8);
-            summon(p, "star_jelly", 3, 199, 6);
-            summon(p, "reef_shark", -5, 202, 20);
-            summon(p, "merrow", 0, 202, 22);
-            summon(p, "tide_serpent", 5, 203, 26);
-            summon(p, "zap_jelly", 3, 204, 18);
-        });
-        where("start");
-        server(5, p -> cmd(p, "tp @s 0.5 203 -4"));
-        look(2, 0, 5);
-        shot(60, "f1_idle"); where("3s");
-        shot(60, "f2_idle"); where("6s");
-        shot(60, "f3_idle"); where("9s");
-        server(5, p -> { cmd(p, "gamemode survival"); cmd(p, "effect give @s resistance 600 4 true"); cmd(p, "tp @s 0.5 199 2");
-            for (var m : pets) if (!m.isInWater()) m.setTarget(p); });
-        look(2, 0, -15);
-        shot(25, "f4_chase"); where("chase1");
-        shot(25, "f5_chase"); where("chase2");
-        shot(25, "f6_chase"); where("chase3");
-        server(1, p -> { System.out.println("SHOT PLAYER hp=" + p.getHealth()); });
+        shot(170, "s00_meteor_shower");
+        then(1, () -> System.out.println("SHOT FPS meteor_shower " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start sky_split"); });
+        look(2, -90, -48);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(260, "s01_sky_split");
+        then(1, () -> System.out.println("SHOT FPS sky_split " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start blood_moon"); });
+        look(2, 17, -33);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s02_blood_moon");
+        then(1, () -> System.out.println("SHOT FPS blood_moon " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start aurora"); });
+        look(2, 0, -28);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s03_aurora");
+        then(1, () -> System.out.println("SHOT FPS aurora " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start eclipse"); });
+        look(2, 17, -42);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s04_eclipse");
+        then(1, () -> System.out.println("SHOT FPS eclipse " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start great_comet"); });
+        look(2, -70, -36);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s05_great_comet");
+        then(1, () -> System.out.println("SHOT FPS great_comet " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start galaxy_night"); });
+        look(2, 30, -42);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s06_galaxy_night");
+        then(1, () -> System.out.println("SHOT FPS galaxy_night " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 13500"); cmd(p, "worldevent start sky_lanterns"); });
+        look(2, 0, -12);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s07_sky_lanterns");
+        then(1, () -> System.out.println("SHOT FPS sky_lanterns " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start sky_whales"); });
+        look(2, 0, -30);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s08_sky_whales");
+        then(1, () -> System.out.println("SHOT FPS sky_whales " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start prism_sky"); });
+        look(2, -20, -28);
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        shot(170, "s09_prism_sky");
+        then(1, () -> System.out.println("SHOT FPS prism_sky " + Minecraft.getInstance().getFps()));
+        server(2, p -> cmd(p, "worldevent stop"));
+        then(80, () -> Minecraft.getInstance().options.hideGui = false);
+        server(5, p -> { cmd(p, "time set noon"); cmd(p, "gamemode survival"); cmd(p, "difficulty normal");
+            cmd(p, "effect give @s resistance 6000 3 true"); cmd(p, "effect give @s regeneration 6000 3 true"); });
+        look(5, 0, 10);
+        event("mining_time", 70, "a_mining");
+        event("bountiful_harvest", 70, null);
+        event("gold_rush", 70, null);
+        event("wisdom_surge", 70, null);
+        event("blessing_of_life", 70, null);
+        event("fortunes_favor", 70, null);
+        event("fish_frenzy", 70, null);
+        event("giants_strength", 70, null);
+        event("crystal_bloom", 70, null);
+        event("golem_overdrive", 70, null);
+        event("butterfingers", 70, null);
+        event("heavy_boots", 70, null);
+        event("chicken_storm", 130, "a_chickens");
+        event("great_hunger", 70, null);
+        event("hiccups", 70, null);
+        event("gremlins", 70, null);
+        event("cobweb_season", 70, null);
+        event("phantom_noises", 70, null);
+        event("rusty_tools", 70, null);
+        event("bat_swarm", 70, null);
+        event("frenzied_fury", 170, "d_frenzy");
+        event("the_horde", 170, "d_horde");
+        event("charged_night", 170, null);
+        event("wrath_of_storms", 170, "d_storm");
+        event("starfall", 170, "d_stars");
+        event("spider_nest", 170, null);
+        event("sky_hunters", 170, null);
+        event("colossi", 160, "d_colossi");
+        event("miasma", 170, "d_miasma");
+        event("goblin_raid", 170, "d_goblins");
+        server(5, p -> System.out.println("SHOT DONE hp=" + p.getHealth() + " deadOrAlive=" + p.isAlive()));
     }
 
     @SubscribeEvent
