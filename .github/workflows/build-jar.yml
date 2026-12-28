@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{pkg: horizon, zip: lasthorizon-17.0.0.zip, harness: HorizonSmoke7}]
+        include: [{pkg: horizon, zip: lasthorizon-18.0.0.zip, harness: HorizonSmoke8}]
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick
