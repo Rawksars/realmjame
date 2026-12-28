@@ -463,11 +463,21 @@ public class HorizonSmoke5 {
             int n = k;
             server(18, p -> {
                 var fish = p.serverLevel().getEntitiesOfClass(SkyFish.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(50));
-                if (!fish.isEmpty()) System.out.println("SHOT STATE fish " + n + " kind=" + fish.get(0).kind() + " d=" + (int) fish.get(0).position().distanceTo(p.position()));
+                if (!fish.isEmpty()) { System.out.println("SHOT STATE fish " + n + " kind=" + fish.get(0).kind() + " d=" + (int) fish.get(0).position().distanceTo(p.position()));
+                    if (fish.get(0).position().distanceTo(p.position()) < 10) SkylariaLife.cast(p); }
             });
             shot(1, "f" + k + "_fish");
         }
         note(1, "fished");
+        server(2, p -> {
+            var at = p.blockPosition().below();
+            var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+            for (var item : new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.DIAMOND_PICKAXE, SkyGear.NOVICE_PICKAXE.get(), SkyGear.PICKAXE.get()}) {
+                p.getInventory().setItem(8, new ItemStack(item)); p.getInventory().selected = 8;
+                System.out.println("SHOT STATE speed " + item + " " + p.getDigSpeed(stone, at));
+            }
+            p.getInventory().selected = 0;
+        });
         // the sail
         at(5, 0, 70, 130, 180, 15);
         server(2, p -> { cmd(p, "gamemode survival"); p.setInvulnerable(true); p.getInventory().setItem(0, new ItemStack(SkyGear.GLIDER.get())); p.getInventory().selected = 0; });
