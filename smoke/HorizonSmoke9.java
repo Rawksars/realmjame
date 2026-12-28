@@ -162,23 +162,15 @@ public class HorizonSmoke9 {
         look(2, 0, 5);
         shot(20, "g2_armour");
         then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-        then(2, () -> me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:astralith_leggings")));
-        then(2, () -> me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:astralith_boots")));
+        String[][] slots = {{"head", "helmet"}, {"chest", "chestplate"}, {"legs", "leggings"}, {"feet", "boots"}};
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
-        look(2, 0, 5);
-        shot(30, "h1_front");
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-        shot(20, "h2_back");
-        for (String set : new String[]{"voidiron", "bloodstone", "nexium"}) {
-            then(2, () -> {
-                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
-                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
-                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
-                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
-                Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
-            });
-            shot(30, "h3_" + set);
+        for (String set : new String[]{"astralith", "voidiron", "bloodstone", "nexium"}) {
+            for (String[] sl : slots) command(3, "item replace entity @s armor." + sl[0] + " with lasthorizon:" + set + "_" + sl[1]);
+            then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            look(2, 0, 5);
+            shot(30, "h_" + set + "_front");
+            then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            shot(20, "h_" + set + "_back");
         }
     }
 
