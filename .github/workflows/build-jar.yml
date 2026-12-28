@@ -38,6 +38,7 @@ jobs:
           d=shots/${{ matrix.pkg }}; mkdir -p $d
           for f in work/run/screenshots/*.png; do convert "$f" -quality 85 "$d/$(basename "${f%.png}").jpg"; done
           grep -E "SHOT|Exception|ERROR|error:|warning: \[|symbol|at com.james|Caused|BUILD|\.java:[0-9]" work/log.txt | head -400 > $d/log.txt
+          cat work/run/crash-reports/*.txt 2>/dev/null | head -90 >> $d/log.txt || true
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git add shots && git commit -qm "Screenshots ${{ matrix.pkg }}"
           for i in 1 2 3 4; do git pull -q --rebase origin claude-test && git push -q origin HEAD:claude-test && break; sleep 10; done
