@@ -356,68 +356,63 @@ public class HorizonSmoke5 {
         });
     }
 
+    /** face to face with it */
+    private static void meet(int delay, double back) {
+        server(delay, p -> {
+            Vec3 e = eye(p);
+            long now = p.serverLevel().getGameTime() + 30;
+            Vec3 head = SkyWorld.parasite(now, e), ahead = head.subtract(SkyWorld.parasite(now - 30, e)).normalize();
+            Vec3 side = new Vec3(-ahead.z, 0, ahead.x).normalize();
+            Vec3 at = head.add(ahead.scale(back)).add(side.scale(back * .45)).add(0, 12, 0);
+            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, 0, 0);
+            toward(at.add(0, 1.6, 0), head.add(ahead.scale(8)));
+        });
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
+        command(2, "gamerule naturalRegeneration false");
         command(2, "time set 6000");
         command(2, "horizon auto off");
         command(5, "gamemode creative");
         command(40, "horizon titan sky");
         command(10, "horizon cyclone 0");
-        then(200, () -> {});
+        then(1150, () -> {}); // let the voice finish
         look(2, 144, -12);
-        shot(40, "d0_day");
+        shot(20, "d0_day");
         command(5, "time set 12700");
         shot(40, "d1_dusk");
         command(5, "time set 18000");
-        shot(40, "n0_night");
-        look(2, -30, -40);
-        shot(30, "n1_night_up");
-        look(2, 60, -12);
-        shot(30, "n2_night_side");
-        sky(1, "night");
+        look(2, -30, -35);
+        shot(40, "n0_night_up");
+        look(2, 180, -15);
+        shot(20, "n1_night_north");
         command(5, "time set 6000");
-        command(5, "horizon cyclone 8");
-        look(2, 144, -12);
-        shot(60, "c0_day8");
-        // the ring of wreckage
+        // the ring, in survival
         command(5, "horizon cyclone 5");
         server(20, p -> { Vec3 e = eye(p), o = e.scale(-1).multiply(1, 0, 1).normalize();
-            Vec3 at = e.add(o.scale(SkyWorld.BAND_OUT + 20)); p.teleportTo(p.serverLevel(), at.x, 215, at.z, 0, 0); toward(new Vec3(at.x, 215, at.z), e); });
-        then(100, () -> {});
-        shot(1, "r0_edge");
-        server(5, p -> { Vec3 e = eye(p), o = e.scale(-1).multiply(1, 0, 1).normalize();
-            Vec3 at = e.add(o.scale(SkyWorld.RIM + 60)); p.teleportTo(p.serverLevel(), at.x, 225, at.z, 0, 0); toward(new Vec3(at.x, 225, at.z), e); });
+            Vec3 at = e.add(o.scale(SkyWorld.RIM + 80)); p.teleportTo(p.serverLevel(), at.x, 220, at.z, 0, 0); toward(new Vec3(at.x, 220, at.z), e); });
         then(60, () -> {});
-        shot(1, "r1_inring");
-        look(2, 60, 0);
-        shot(20, "r2_along");
+        shot(1, "r0_inring");
         server(1, p -> { cmd(p, "gamemode survival"); p.setNoGravity(true); });
         sky(1, "ringStart");
-        then(300, () -> {});
+        then(600, () -> {});
         sky(1, "ringAfter");
         server(1, p -> { p.setNoGravity(false); p.setHealth(20); cmd(p, "gamemode creative"); });
-        // inside
-        server(5, p -> { Vec3 e = eye(p); p.teleportTo(p.serverLevel(), e.x + 40, 215, e.z + 40, 0, 0); });
-        then(60, () -> {});
-        shot(1, "i0_murk");
-        sky(1, "inside");
-        hunt(5, 250);
-        shot(30, "p0_far");
-        hunt(2, 130);
-        shot(30, "p1_near");
-        hunt(2, 75);
-        shot(30, "p2_close");
-        shot(40, "p3_close");
-        sky(1, "hunted");
-        // it reaches home and eats it
+        command(5, "horizon cyclone 8");
+        look(2, 144, -12);
+        server(2, p -> p.teleportTo(p.serverLevel(), .5, 215, .5, 144, -12));
+        shot(60, "c0_day8");
+        meet(5, 85);
+        shot(30, "p0_face");
+        meet(2, 55);
+        shot(30, "p1_face");
         command(20, "horizon cyclone 14");
         server(10, p -> p.teleportTo(p.serverLevel(), 45.5, 250, 45.5, 135, 30));
         look(2, 135, 30);
-        shot(20, "e0_eating");
-        sky(1, "eating");
-        shot(60, "e1_eating");
-        shot(200, "e2_eaten");
+        then(300, () -> {});
+        shot(1, "e2_eaten");
         sky(1, "eaten");
     }
 
