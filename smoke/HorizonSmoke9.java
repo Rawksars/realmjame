@@ -163,19 +163,24 @@ public class HorizonSmoke9 {
         look(2, 0, 5);
         shot(20, "g2_armour");
         then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-        command(2, "gamemode survival");
-        then(2, () -> {
-            var at = me().blockPosition();
-            for (int i = -2; i <= 2; i++) for (int k = 8; k <= 14; k++) me().serverLevel().setBlockAndUpdate(at.offset(i, 16, k), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-        });
-        look(2, 0, -52);
-        then(10, () -> {});
-        note(() -> "before swing " + me().blockPosition());
-        then(2, () -> Minecraft.getInstance().options.keyUse.setDown(true));
-        for (int i = 0; i < 4; i++) { then(8, () -> {}); note(() -> "swing " + me().position() + " hp=" + me().getHealth()); shot(1, "g3_swing" + me0()); }
-        then(2, () -> Minecraft.getInstance().options.keyUse.setDown(false));
-        then(60, () -> {});
-        note(() -> "after swing " + me().blockPosition() + " hp=" + me().getHealth());
+        then(2, () -> me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:astralith_leggings")));
+        then(2, () -> me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:astralith_boots")));
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        look(2, 0, 5);
+        shot(30, "h1_front");
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        shot(20, "h2_back");
+        for (String set : new String[]{"voidiron", "bloodstone", "nexium"}) {
+            then(2, () -> {
+                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
+                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
+                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
+                me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
+                Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            });
+            shot(30, "h3_" + set);
+        }
     }
 
     private static int n;
