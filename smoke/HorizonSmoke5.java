@@ -306,40 +306,128 @@ public class HorizonSmoke5 {
         waitFor(() -> !Cine.showing());
     }
 
+    private static void bird(String tag) {
+        then(1, () -> {
+            var p = Minecraft.getInstance().player;
+            var b = BirdFlight.mount();
+            say(tag + " riding=" + (b != null) + (b == null ? "" : " speed=" + String.format("%.2f", b.speed) + " charges=" + b.charges + " climb=" + (int) b.climb)
+                    + " at=" + p.blockPosition().toShortString() + " hp=" + p.getHealth() + " fps=" + Minecraft.getInstance().getFps());
+        });
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "horizon auto off");
         command(2, "difficulty peaceful");
         command(2, "gamemode survival");
-        server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); cmd(p, "horizon titan climb"); });
-        waitFor(() -> Climb.holding);
+        server(5, p -> { State s = State.of(p.server); s.fused = true; s.setDirty(); cmd(p, "horizon titan sky"); });
+        then(60, () -> {});
+        look(2, 0, 4);
+        then(100, () -> {});
+        shot(120, "a_voice_1");
+        shot(240, "a_voice_2");
+        shot(230, "a_voice_3");
+        then(400, () -> {});
+        // the birds that live there
+        server(20, p -> {
+            var list = p.serverLevel().getEntitiesOfClass(Bird.class, p.getBoundingBox().inflate(200));
+            say("wild birds=" + list.size());
+        });
+        server(5, p -> {
+            var level = p.serverLevel();
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0);
+            for (var b : level.getEntitiesOfClass(Bird.class, p.getBoundingBox().inflate(200))) b.discard();
+            p.teleportTo(level, .5, y, .5, 0, 8);
+            for (int i = 0; i < 4; i++) {
+                var b = Flock.make(level, new Vec3(-7.5 + i * 5, y + .2, 9.5), new int[]{0, 1, 3, 4}[i]);
+                b.setNoAi(true);
+                b.setYRot(180 + (i - 1.5f) * 25);
+                b.yBodyRot = b.yHeadRot = b.getYRot();
+            }
+        });
+        look(2, 0, 2);
+        gui(false);
+        shot(60, "b_birds");
+        gui(true);
+        server(5, p -> {
+            var level = p.serverLevel();
+            var all = level.getEntitiesOfClass(Bird.class, p.getBoundingBox().inflate(60));
+            all.forEach(Bird::discard);
+            var b = Flock.make(level, p.position().add(0, 0, 4), 1);
+            var meat = new ItemStack(net.minecraft.world.item.Items.APPLE, 8);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, meat);
+            for (int i = 0; i < 3; i++) p.interactOn(b, net.minecraft.world.InteractionHand.MAIN_HAND);
+            say("fed: trust=" + b.trust() + " mine=" + b.owns(p));
+            b.discard();
+        });
+        // run off the edge
+        server(20, p -> p.teleportTo(p.serverLevel(), 46.5, 214, .5, -90, 10));
+        look(1, -90, 10);
+        shot(30, "c_fall");
+        shot(20, "c_swoop");
+        waitFor(() -> BirdFlight.mount() != null);
+        bird("caught");
+        shot(40, "c_riding");
+        look(1, -125, 0);
+        key(1, "jump", true);
+        then(40, () -> {});
+        bird("flapping");
+        key(1, "jump", false);
+        look(1, -125, 45);
         then(30, () -> {});
-        shot(2, "b_climb_low");
-        key(2, "up", true);
-        waitFor(() -> Climb.h > 70 || !Climb.holding);
-        key(1, "up", false);
-        shot(2, "b_climb_high");
-        pos(1, "before_shudder");
-        // no sneaking: the next shudder throws us, and we should catch the wall again
-        waitFor(() -> !Climb.holding);
-        pos(1, "thrown");
-        waitFor(() -> Climb.holding);
-        pos(1, "recaught");
-        for (int i = 0; i < 3; i++) pos(30, "after" + i);
-        for (int k = 0; k < 2; k++) { // and once more, from higher
-            key(2, "up", true);
-            waitFor(() -> Climb.h > 150 || !Climb.holding);
-            key(1, "up", false);
-            waitFor(() -> !Climb.holding);
-            pos(1, "thrown" + k);
-            waitFor(() -> Climb.holding);
-            pos(1, "recaught" + k);
-        }
+        bird("dived");
+        look(1, -125, -20);
+        shot(20, "d_climb");
+        bird("climbing");
+        then(1, () -> Minecraft.getInstance().options.keySprint.setDown(true));
+        shot(12, "d_charge");
+        bird("charged");
+        then(1, () -> Minecraft.getInstance().options.keySprint.setDown(false));
+        // through a ring
+        server(10, p -> {
+            for (int i = 1; i < 8; i++)
+                for (int k = -7; k < 8; k++) {
+                    double[] r = SkyWorld.ring(i, k);
+                    if (r == null || SkyWorld.rock(i, k) == null) continue;
+                    float face = (float) Math.toDegrees(r[3]);
+                    Vec3 dir = Vec3.directionFromRotation(0, face);
+                    var b = p.getVehicle();
+                    if (b != null) { b.teleportTo(r[0] - dir.x * 40, r[1] - 1.5, r[2] - dir.z * 40); p.connection.send(new net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket(b)); }
+                    aim = true; yaw = face; pitch = 0;
+                    say("ring at " + (int) r[0] + " " + (int) r[1] + " " + (int) r[2]);
+                    return;
+                }
+        });
+        shot(8, "e_ring");
+        then(30, () -> {});
+        bird("after_ring");
+        // dive off and be caught again
+        key(1, "sneak", true);
+        then(6, () -> {});
+        key(1, "sneak", false);
+        bird("dived_off");
+        waitFor(() -> BirdFlight.mount() != null);
+        bird("recaught");
+        // the cyclone, from afar and from within
         command(5, "gamemode creative");
-        command(10, "horizon titan inside");
-        then(200, () -> {});
-        look(2, 180, -4);
-        shot(60, "d_inside_door");
+        command(5, "horizon cyclone");
+        server(10, p -> { p.stopRiding(); p.getAbilities().flying = true; p.onUpdateAbilities(); });
+        server(10, p -> {
+            Vec3 c = SkyWorld.cyclone(p.serverLevel().getGameTime(), -10_000_000);
+            float face = (float) Math.toDegrees(Math.atan2(-c.x, c.z));
+            p.teleportTo(p.serverLevel(), .5, 240, .5, face, -2);
+            aim = true; yaw = face; pitch = -2;
+        });
+        shot(80, "f_cyclone_far");
+        for (String[] view : new String[][]{{"430", "f_cyclone_near"}, {"225", "f_cyclone_wall"}, {"100", "f_cyclone_eye"}}) {
+            server(5, p -> {
+                Vec3 c = SkyWorld.cyclone(p.serverLevel().getGameTime(), -10_000_000);
+                Vec3 to = new Vec3(c.x, 0, c.z).normalize();
+                double back = Double.parseDouble(view[0]);
+                p.teleportTo(p.serverLevel(), c.x - to.x * back, 230, c.z - to.z * back, yaw, -2);
+            });
+            shot(100, view[1]);
+        }
     }
 
     private static void wear0(ServerPlayer p, String m) {
