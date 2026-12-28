@@ -194,10 +194,8 @@ public class HorizonSmoke9 {
         if (mc.screen instanceof net.minecraft.client.gui.screens.ConfirmScreen && ++wait % 20 == 0)
             for (var c : mc.screen.children()) if (c instanceof net.minecraft.client.gui.components.Button b) { b.onPress(); break; }
         if (mc.player == null || mc.level == null || !ready) return;
-        if (mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen)
-                && !(mc.screen instanceof SkylariaClient.Shop)) return;
+        if (mc.screen instanceof net.minecraft.client.gui.screens.ReceivingLevelScreen || mc.screen instanceof net.minecraft.client.gui.screens.LevelLoadingScreen
+                || mc.screen instanceof net.minecraft.client.gui.screens.ProgressScreen || mc.screen instanceof net.minecraft.client.gui.screens.ConfirmScreen) return;
         if (mc.player.getAbilities().mayfly && !grounded) { mc.player.getAbilities().flying = true; }
         if (aim) {
             mc.player.setYRot(yaw);
