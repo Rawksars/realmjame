@@ -152,15 +152,16 @@ public class JrSmoke {
     private static void count(int delay, String label) {
         server(delay, p -> {
             var l = p.serverLevel();
-            int lit = 0, rails = 0;
+            int lit = 0, rails = 0, pistons = 0;
             for (var q : BlockPos.betweenClosed(20, 150, -4, 60, 150, 4)) {
                 var st = l.getBlockState(q);
+                if (st.is(net.minecraft.world.level.block.Blocks.PISTON) && st.getValue(net.minecraft.world.level.block.piston.PistonBaseBlock.EXTENDED)) pistons++;
                 if (st.is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP) && st.getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT)) lit++;
                 if (st.is(net.minecraft.world.level.block.Blocks.POWERED_RAIL) && st.getValue(net.minecraft.world.level.block.PoweredRailBlock.POWERED)) rails++;
             }
             var shaft = l.getBlockState(new BlockPos(30, 150, 6));
             var zombies = l.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, new net.minecraft.world.phys.AABB(-40, 140, -40, 80, 170, 60));
-            System.out.println("SHOT STATE " + label + " lamps=" + lit + " rails=" + rails + " farShaftPowered=" + (shaft.getBlock() instanceof Machines.Machine && shaft.getValue(Machines.POWERED))
+            System.out.println("SHOT STATE " + label + " lamps=" + lit + " rails=" + rails + " pistons=" + pistons + " farShaftPowered=" + (shaft.getBlock() instanceof Machines.Machine && shaft.getValue(Machines.POWERED))
                     + " zombies=" + zombies.stream().map(z -> (int) z.getHealth()).toList() + " hp=" + p.getHealth() + " at=" + p.blockPosition().toShortString());
         });
     }
@@ -254,6 +255,7 @@ public class JrSmoke {
         command(2, "fill 24 150 -2 34 150 -2 minecraft:redstone_lamp");
         command(2, "fill 24 150 2 34 150 2 minecraft:powered_rail[shape=east_west]");
         set(30, 150, 6, "jamesrealm:shaft[axis=x]");
+        command(2, "fill 36 150 0 40 150 0 minecraft:piston[facing=up]");
         count(20, "before");
         touch(2, new BlockPos(0, 151, 0));
         core(2, new BlockPos(0, 151, 0), Machines.MANA_CRYSTAL.get(), 2);
