@@ -132,97 +132,45 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative");
-        command(2, "time set day");
-        command(2, "weather clear");
-        command(2, "difficulty peaceful");
-        command(2, "tp @s 0 201 0");
-        then(2, () -> {
-            var l = me().serverLevel();
-            for (int i = -3; i <= 3; i++) for (int k = -3; k <= 3; k++) l.setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
-        });
-        command(2, "tp @s 0 201 0");
-        then(60, () -> {});
-        then(2, () -> {
-            var inv = me().getInventory();
-            String[] ids = {"lasthorizon:heartwood_blade", "lasthorizon:caldera_fang", "lasthorizon:sunpiercer", "lasthorizon:astralith_sword", "lasthorizon:nexium_pickaxe",
-                    "lasthorizon:shadow_reaver", "minecraft:iron_sword", "jamesrealm:spider_artifact", "minecraft:arrow"};
-            for (int i = 0; i < 9; i++) inv.setItem(i, stack(ids[i]));
-            String[] more = {"lasthorizon:bloodstone_katana", "lasthorizon:voidiron_chestplate", "lasthorizon:skysteel_sword", "jamesrealm:bat_talisman", "jamesrealm:perfect_ruby_gemstone"};
-            for (int i = 0; i < more.length; i++) inv.setItem(9 + i, stack(more[i]));
-            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:astralith_helmet"));
-            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:astralith_chestplate"));
-            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:bloodstone_leggings"));
-            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:nexium_boots"));
-            inv.selected = 0;
-        });
-        then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
-        shot(20, "g1_inventory");
-        then(2, () -> Minecraft.getInstance().setScreen(null));
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
-        look(2, 0, 5);
-        shot(20, "g2_armour");
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-        String[][] slots = {{"head", "helmet"}, {"chest", "chestplate"}, {"legs", "leggings"}, {"feet", "boots"}};
+        command(2, "difficulty normal");
+        command(2, "gamerule doMobSpawning false");
+        command(2, "horizon forea");
+        then(200, () -> {});
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        for (String set : new String[]{"astralith", "voidiron", "bloodstone", "nexium"}) {
-            server(3, sp -> {
-                var eq = net.minecraft.world.entity.EquipmentSlot.class;
-                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
-                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
-                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
-                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
-                sp.inventoryMenu.broadcastChanges();
-                System.out.println("SHOT TRIAL wearing " + sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD));
-            });
-            then(20, () -> {
-                var c = Minecraft.getInstance().player;
-                System.out.println("SHOT TRIAL client had " + c.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD));
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
-            });
-            then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
-            look(2, 0, 5);
-            shot(30, "h_" + set + "_front");
-            then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-            shot(20, "h_" + set + "_back");
-        }
         then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        for (String which : new String[]{"caldera_fang", "sunpiercer"}) {
-            server(5, sp -> {
-                var l = sp.serverLevel();
-                sp.teleportTo(0.5, 201, -2.5);
-                sp.setYRot(0); sp.setXRot(3);
-                for (var old : l.getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(20))) old.discard();
-                l.getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
-                var h = net.minecraft.world.entity.EntityType.HUSK.create(l);
-                h.moveTo(0.5, 201, 2.5, 180, 0);
-                h.setNoAi(true);
-                h.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100);
-                h.setHealth(100);
-                l.addFreshEntity(h);
+        command(2, "tp @s 30 125 30");
+        look(2, 40, -35);
+        then(140, () -> {});
+        shot(2, "f1_sky");
+        look(2, 130, 5);
+        shot(40, "f2_forest");
+        command(2, "tp @s 150.5 61 -22.5");
+        look(2, 180, 5);
+        then(160, () -> {});
+        server(2, sp -> System.out.println("SHOT TRIAL at " + sp.blockPosition() + " bloom " + sp.serverLevel().getBlockState(new net.minecraft.core.BlockPos(150, 61, -146))));
+        command(2, "tp @s 150.5 63 -22.5");
+        shot(60, "f3_room");
+        // in the arena, to the side of where it comes down
+        command(2, "tp @s 150.5 62 -52.5");
+        then(100, () -> {});
+        command(2, "gamemode survival");
+        command(2, "effect give @s minecraft:resistance 999 4 true");
+        command(2, "effect give @s minecraft:regeneration 999 4 true");
+        command(2, "tp @s 150.5 61 -56.5");
+        look(2, 0, -20);
+        shot(45, "r1_falling");
+        shot(20, "r2_falling");
+        shot(14, "r3_landing");
+        shot(40, "r4_up");
+        for (int i = 0; i < 9; i++) {
+            then(30, () -> {});
+            server(2, sp -> {
+                for (var r : sp.serverLevel().getEntitiesOfClass(com.james.horizon.RotTree.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(70)))
+                    System.out.println("SHOT TRIAL tree at " + r.blockPosition() + " hp " + r.getHealth() + " me " + sp.blockPosition() + " hp " + sp.getHealth());
             });
-            server(20, sp -> {
-                var bow = stack("lasthorizon:" + which);
-                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, bow);
-                sp.getInventory().setItem(8, stack("minecraft:arrow"));
-                if (which.equals("caldera_fang")) bow.getItem().use(sp.level(), sp, net.minecraft.world.InteractionHand.MAIN_HAND);
-                else {
-                    bow.getItem().releaseUsing(bow, sp.level(), sp, bow.getUseDuration(sp) - 25);
-                    for (var ar : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(20)))
-                        System.out.println("SHOT TRIAL arrow " + ar.position() + " v " + ar.getDeltaMovement() + " sun " + ar.getPersistentData().getBoolean("lh_sun") + " held " + sp.getMainHandItem() + " game " + sp.gameMode.getGameModeForPlayer());
-                }
-            });
-            server(30, sp -> {
-                for (var h : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(20)))
-                    System.out.println("SHOT TRIAL " + which + " husk hp " + h.getHealth() + "/" + h.getMaxHealth() + " at " + h.position() + " glow " + h.hasGlowingTag() + h.getActiveEffects());
-            });
+            shot(2, "r5_fight" + i);
         }
     }
-
-    private static int n;
-    private static int me0() { return n++; }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
