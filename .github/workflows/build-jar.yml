@@ -30,7 +30,7 @@ jobs:
         with:
           gradle-version: '8.14'
       - run: |
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 260 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > log.txt 2>&1 || true
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 800 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > log.txt 2>&1 || true
           grep -E "SHOT|at com.james|error:|symbol" log.txt | head -150
         working-directory: work
       - if: always()
