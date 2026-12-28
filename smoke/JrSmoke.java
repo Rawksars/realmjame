@@ -171,7 +171,7 @@ public class JrSmoke {
         then(1, () -> System.out.println("SHOT FPS sky_split " + Minecraft.getInstance().getFps()));
         server(2, p -> cmd(p, "worldevent stop"));
         server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start blood_moon"); });
-        look(2, 17, -33);
+        look(2, -73, -33);
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
         shot(170, "s02_blood_moon");
         then(1, () -> System.out.println("SHOT FPS blood_moon " + Minecraft.getInstance().getFps()));
@@ -183,13 +183,13 @@ public class JrSmoke {
         then(1, () -> System.out.println("SHOT FPS aurora " + Minecraft.getInstance().getFps()));
         server(2, p -> cmd(p, "worldevent stop"));
         server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start eclipse"); });
-        look(2, 17, -42);
+        look(2, -73, -42);
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
         shot(170, "s04_eclipse");
         then(1, () -> System.out.println("SHOT FPS eclipse " + Minecraft.getInstance().getFps()));
         server(2, p -> cmd(p, "worldevent stop"));
         server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start great_comet"); });
-        look(2, -70, -36);
+        look(2, -105, -36);
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
         shot(170, "s05_great_comet");
         then(1, () -> System.out.println("SHOT FPS great_comet " + Minecraft.getInstance().getFps()));
@@ -207,13 +207,13 @@ public class JrSmoke {
         then(1, () -> System.out.println("SHOT FPS sky_lanterns " + Minecraft.getInstance().getFps()));
         server(2, p -> cmd(p, "worldevent stop"));
         server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start sky_whales"); });
-        look(2, 0, -30);
+        look(2, -90, -30);
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
         shot(170, "s08_sky_whales");
         then(1, () -> System.out.println("SHOT FPS sky_whales " + Minecraft.getInstance().getFps()));
         server(2, p -> cmd(p, "worldevent stop"));
         server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start prism_sky"); });
-        look(2, -20, -28);
+        look(2, -6, -28);
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
         shot(170, "s09_prism_sky");
         then(1, () -> System.out.println("SHOT FPS prism_sky " + Minecraft.getInstance().getFps()));
@@ -222,36 +222,20 @@ public class JrSmoke {
         server(5, p -> { cmd(p, "time set noon"); cmd(p, "gamemode survival"); cmd(p, "difficulty normal");
             cmd(p, "effect give @s resistance 6000 3 true"); cmd(p, "effect give @s regeneration 6000 3 true"); });
         look(5, 0, 10);
-        event("mining_time", 70, "a_mining");
-        event("bountiful_harvest", 70, null);
-        event("gold_rush", 70, null);
-        event("wisdom_surge", 70, null);
-        event("blessing_of_life", 70, null);
-        event("fortunes_favor", 70, null);
-        event("fish_frenzy", 70, null);
-        event("giants_strength", 70, null);
-        event("crystal_bloom", 70, null);
-        event("golem_overdrive", 70, null);
-        event("butterfingers", 70, null);
-        event("heavy_boots", 70, null);
-        event("chicken_storm", 130, "a_chickens");
-        event("great_hunger", 70, null);
-        event("hiccups", 70, null);
-        event("gremlins", 70, null);
-        event("cobweb_season", 70, null);
-        event("phantom_noises", 70, null);
-        event("rusty_tools", 70, null);
-        event("bat_swarm", 70, null);
-        event("frenzied_fury", 170, "d_frenzy");
-        event("the_horde", 170, "d_horde");
-        event("charged_night", 170, null);
-        event("wrath_of_storms", 170, "d_storm");
-        event("starfall", 170, "d_stars");
-        event("spider_nest", 170, null);
-        event("sky_hunters", 170, null);
-        event("colossi", 160, "d_colossi");
-        event("miasma", 170, "d_miasma");
-        event("goblin_raid", 170, "d_goblins");
+        server(5, p -> cmd(p, "worldevent start colossi"));
+        then(150, () -> {});
+        server(2, p -> {
+            var g = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48), x -> x.getPersistentData().getString("jr_event").equals("colossi"));
+            if (!g.isEmpty()) {
+                var m = g.get(0);
+                m.setNoAi(true);
+                m.teleportTo(p.getX(), p.getY(), p.getZ() + 11);
+                m.setYRot(180); m.yBodyRot = m.yHeadRot = 180;
+            }
+        });
+        look(2, 0, -12);
+        shot(30, "d_colossi");
+        server(2, p -> cmd(p, "worldevent stop"));
         server(5, p -> System.out.println("SHOT DONE hp=" + p.getHealth() + " deadOrAlive=" + p.isAlive()));
     }
 
