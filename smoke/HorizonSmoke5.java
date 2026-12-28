@@ -310,44 +310,36 @@ public class HorizonSmoke5 {
         command(20, "gamerule doMobSpawning false");
         command(2, "horizon auto off");
         command(2, "difficulty peaceful");
-        command(2, "gamemode creative");
-        server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); cmd(p, "horizon corrupted"); });
-        then(60, () -> {});
-        standOff(20, 620, 260, 330, -8, true);
-        shot(120, "a_titan_front");
-        standOff(10, 420, -330, 420, -12, false);
-        shot(80, "a_titan_back");
-        command(5, "gamemode survival");
-        command(5, "horizon titan climb");
+        command(2, "gamemode survival");
+        server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); cmd(p, "horizon titan climb"); });
         waitFor(() -> Climb.holding);
-        then(100, () -> say("song playing=" + Score.playing()));
-        shot(5, "b_climb");
-        pos(2, "before_shudder");
-        // cling without sneaking: the shudder throws us, and we should catch the wall again
+        then(30, () -> {});
+        shot(2, "b_climb_low");
+        key(2, "up", true);
+        waitFor(() -> Climb.h > 70 || !Climb.holding);
+        key(1, "up", false);
+        shot(2, "b_climb_high");
+        pos(1, "before_shudder");
+        // no sneaking: the next shudder throws us, and we should catch the wall again
         waitFor(() -> !Climb.holding);
         pos(1, "thrown");
-        for (int i = 0; i < 6; i++) pos(20, "after" + i);
-        then(1, () -> say("song playing=" + Score.playing()));
+        waitFor(() -> Climb.holding);
+        pos(1, "recaught");
+        for (int i = 0; i < 3; i++) pos(30, "after" + i);
         command(5, "gamemode creative");
         command(10, "horizon titan crown");
         then(100, () -> {});
-        gui(true);
-        movie("c_grab", "grab", new int[]{45, 80, 110, 140, 165, 195, 222, 250});
+        movie("c_grab", "grab", new int[]{20, 48, 70, 110, 135, 150});
+        movie("e_end", "end", new int[]{100, 350, 500});
         command(5, "horizon titan inside");
-        then(200, () -> {});
+        then(160, () -> {});
         command(1, "tp @s 2400.5 112 42.5 180 -6");
         look(2, 180, -6);
         shot(60, "d_inside_1");
-        shot(33, "d_inside_2");
-        look(2, 120, 4);
-        shot(40, "d_inside_3");
-        movie("e_end", "end", new int[]{40, 120, 210, 262, 290, 350, 430, 490, 560, 640});
         command(5, "horizon titan husk");
         then(200, () -> {});
         look(2, 0, -8);
         shot(40, "f_husk_1");
-        look(2, 60, -30);
-        shot(40, "f_husk_2");
     }
 
     private static void wear0(ServerPlayer p, String m) {
