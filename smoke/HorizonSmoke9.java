@@ -138,22 +138,13 @@ public class HorizonSmoke9 {
         then(10, () -> {}); command(2, "tp @s 0.5 201 0.5"); then(20, () -> {});
         command(2, "gamemode spectator"); command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false");
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        server(2, sp -> FurnTest.go(sp, "forea", 30, 100, 6)); look(4, -60, 25); then(160, () -> {}); server(2, sp -> FurnTest.count(sp, "f_village", 50, 20)); shot(6, "f_village");
-        server(2, sp -> FurnTest.go(sp, "forea", 54.5, 95.2, 18.4)); look(4, 0, 30); then(30, () -> {}); shot(6, "f_hut0");
-        server(2, sp -> FurnTest.go(sp, "forea", 36.5, 95.2, 24.4)); look(4, 0, 30); then(30, () -> {}); shot(6, "f_hut1");
-        server(2, sp -> FurnTest.go(sp, "forea", 56.5, 95.2, 2.4)); look(4, 0, 30); then(30, () -> {}); shot(6, "f_hut2");
-        server(2, sp -> FurnTest.go(sp, "forea", -30, 102, -40)); look(4, 100, 25); then(80, () -> {}); server(2, sp -> FurnTest.count(sp, "f_shroom", 40, 16)); shot(6, "f_shroom");
-        server(2, sp -> FurnTest.go(sp, "forea", -53.5, 95.4, -39.8)); look(4, 180, 30); then(30, () -> {}); shot(6, "f_cap0");
-        server(2, sp -> FurnTest.go(sp, "forea", -37.5, 95.4, -47.8)); look(4, 180, 30); then(30, () -> {}); shot(6, "f_cap1");
-        command(2, "horizon volcano hall"); command(2, "gamemode spectator"); then(120, () -> {}); command(2, "tp @s ~ 66 6"); look(2, 0, 10); server(2, sp -> FurnTest.count(sp, "ember", 60, 40)); shot(40, "d_ember");
-        command(2, "tp @s 0 64 187"); look(2, 180, 15); shot(40, "d_emberrest");
-        command(2, "horizon desert hall"); command(2, "gamemode spectator"); then(120, () -> {}); command(2, "tp @s ~ 66 6"); look(2, 0, 10); shot(40, "d_sun");
-        command(2, "tp @s 0 64 187"); look(2, 180, 15); shot(40, "d_sunrest"); command(2, "tp @s 0 66 141"); look(2, 0, 12); shot(40, "d_sunkeep");
-        server(2, sp -> FurnTest.go(sp, "corrupt", 516, 83, -265)); look(4, 140, 10); then(200, () -> {}); server(2, sp -> FurnTest.count(sp, "c_a", 80, 60)); shot(6, "c_a");
-        server(2, sp -> FurnTest.go(sp, "corrupt", 487, 83, -443)); look(4, 140, 12); then(60, () -> {}); shot(6, "c_archive");
-        server(2, sp -> FurnTest.go(sp, "corrupt", 487, 89, -443)); look(4, 140, 12); then(20, () -> {}); shot(6, "c_arch2");
-        server(2, sp -> FurnTest.go(sp, "corrupt", 546, 83, -324)); look(4, 140, 12); then(60, () -> {}); shot(6, "c_home");
-        server(2, sp -> FurnTest.go(sp, "corrupt", 250.5, 83, -293)); look(4, 180, 12); then(80, () -> {}); shot(6, "c_lab");
+        server(2, sp -> { var at = com.james.realm.UiTest.dungeon(sp, "diamond"); sp.teleportTo(at.getX() - 25 + .5, at.getY() + 1, at.getZ() - 46 + .5); }); command(40, "tp @s ~-30 ~1 ~8"); look(2, -120, 10); server(40, sp -> FurnTest.count(sp, "m1", 70, 30)); shot(40, "m1_q"); command(2, "tp @s ~ ~8 ~"); shot(30, "m1_up"); command(2, "tp @s ~92 ~-8 ~-15"); look(2, 60, 10); shot(40, "m1_w"); command(2, "tp @s ~-24 ~3 ~-25"); look(2, 150, 10); shot(40, "m1_t"); command(2, "tp @s ~-30 ~-2 ~84"); look(2, 170, 10); shot(40, "m1_e");
+        server(2, sp -> { var at = com.james.realm.UiTest.dungeon(sp, "goblin"); sp.teleportTo(at.getX() - 25 + .5, at.getY() + 1, at.getZ() - 46 + .5); }); command(40, "tp @s ~-30 ~1 ~8"); look(2, -120, 10); server(40, sp -> FurnTest.count(sp, "m2", 70, 30)); shot(40, "m2_q"); command(2, "tp @s ~ ~8 ~"); shot(30, "m2_up"); command(2, "tp @s ~92 ~-8 ~-15"); look(2, 60, 10); shot(40, "m2_w"); command(2, "tp @s ~-24 ~3 ~-25"); look(2, 150, 10); shot(40, "m2_t"); command(2, "tp @s ~-30 ~-2 ~84"); look(2, 170, 10); shot(40, "m2_e");
+        server(2, sp -> com.james.realm.UiTest.cave(sp, "lapis")); look(2, 45, 25); server(60, sp -> FurnTest.count(sp, "cave", 26, 20)); shot(60, "m_cave");
+        server(2, sp -> FurnTest.city(sp));
+        server(2, sp -> FurnTest.lot(sp, 0, -1)); then(320, () -> {}); server(2, sp -> FurnTest.lot(sp, 0, 0)); look(2, -45, 15); shot(40, "t0_0"); server(2, sp -> FurnTest.count(sp, "tower0", 12, 40)); server(2, sp -> FurnTest.lot(sp, 0, 2)); shot(30, "t0_2");
+        server(2, sp -> FurnTest.lot(sp, 1, -1)); then(320, () -> {}); server(2, sp -> FurnTest.lot(sp, 1, 0)); look(2, -45, 15); shot(40, "t1_0"); server(2, sp -> FurnTest.count(sp, "tower1", 12, 40)); server(2, sp -> FurnTest.lot(sp, 1, 2)); shot(30, "t1_2");
+        server(2, sp -> FurnTest.lot(sp, 2, -1)); then(320, () -> {}); server(2, sp -> FurnTest.lot(sp, 2, 0)); look(2, -45, 15); shot(40, "t2_0"); server(2, sp -> FurnTest.count(sp, "tower2", 12, 40)); server(2, sp -> FurnTest.lot(sp, 2, 2)); shot(30, "t2_2");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
