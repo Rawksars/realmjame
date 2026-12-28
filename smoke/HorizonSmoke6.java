@@ -116,7 +116,7 @@ public class HorizonSmoke6 {
         command(2, "gamemode survival");
         command(2, "xp set @s 12 levels");
         tp(2, SkylariaMap.ALTAR_AT.getX() + .5, SkylariaMap.ALTAR_AT.getY() + .2, SkylariaMap.ALTAR_AT.getZ() + 7.5);
-        look(2, 180, 10);
+        look(2, 180, 5);
         shot(80, "g0_threads");
         tp(2, SkylariaMap.ALTAR_AT.getX() + .5, SkylariaMap.ALTAR_AT.getY() + .2, SkylariaMap.ALTAR_AT.getZ() + 2.0);
         shot(30, "g1_near");
@@ -197,7 +197,8 @@ public class HorizonSmoke6 {
         // over it goes
         server(2, p -> { Whale.fought = p.serverLevel().getGameTime() - Whale.OVER - 25; Whale.send(p.serverLevel()); });
         look(2, 0, -10);
-        shot(12, "r0_rolling");
+        look(2, 40, -10);
+        shot(30, "r0_rolling");
         shot(50, "r1_over");
         note(2, "inverted");
         shoot(2, 1);
@@ -210,6 +211,7 @@ public class HorizonSmoke6 {
         // the end of it
         server(2, p -> Whale.health = 1);
         shoot(2, 1);
+        then(3, () -> aim = false);
         note(30, "dead");
         for (int i = 0; i < 5; i++) shot(55, "f" + i);
         then(60, () -> {});
