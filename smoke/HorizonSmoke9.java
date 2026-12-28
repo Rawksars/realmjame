@@ -126,54 +126,59 @@ public class HorizonSmoke9 {
                 + " mods=" + net.neoforged.fml.ModList.get().isLoaded("jcraft");
     }
 
+    private static net.minecraft.world.item.ItemStack stack(String id) {
+        return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id)));
+    }
+
     private static void build() {
         command(2, "gamemode creative");
         command(2, "time set day");
         command(2, "weather clear");
+        command(2, "difficulty peaceful");
         command(2, "horizon skylaria");
         then(120, () -> {});
+        command(2, "execute in minecraft:overworld run tp @s 0 100 0");
+        then(200, () -> {});
+        command(2, "spreadplayers 0 0 0 4 false @s");
+        then(40, () -> {});
+        then(2, () -> {
+            var inv = me().getInventory();
+            String[] ids = {"lasthorizon:heartwood_blade", "lasthorizon:caldera_fang", "lasthorizon:sunpiercer", "lasthorizon:astralith_sword", "lasthorizon:nexium_pickaxe",
+                    "lasthorizon:shadow_reaver", "minecraft:iron_sword", "jamesrealm:spider_artifact", "minecraft:arrow"};
+            for (int i = 0; i < 9; i++) inv.setItem(i, stack(ids[i]));
+            String[] more = {"lasthorizon:bloodstone_katana", "lasthorizon:voidiron_chestplate", "lasthorizon:skysteel_sword", "jamesrealm:bat_talisman", "jamesrealm:perfect_ruby_gemstone"};
+            for (int i = 0; i < more.length; i++) inv.setItem(9 + i, stack(more[i]));
+            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:astralith_helmet"));
+            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:astralith_chestplate"));
+            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:bloodstone_leggings"));
+            me().setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:nexium_boots"));
+            com.james.horizon.AffixTest.run(me());
+            inv.selected = 0;
+        });
+        then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
+        shot(20, "g1_inventory");
+        then(2, () -> Minecraft.getInstance().setScreen(null));
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        look(2, 0, 5);
+        shot(20, "g2_armour");
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
         command(2, "gamemode survival");
         then(2, () -> {
-            var b = com.james.horizon.Content.BIRD.get().create(me().serverLevel());
-            b.moveTo(me().getX() + 3, me().getY(), me().getZ(), 0, 0);
-            me().serverLevel().addFreshEntity(b);
-            me().getInventory().setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE, 8));
-            me().getInventory().selected = 0;
-            for (int i = 0; i < 3; i++) b.interact(me(), net.minecraft.world.InteractionHand.MAIN_HAND);
+            var at = me().blockPosition();
+            for (int i = -2; i <= 2; i++) for (int k = 8; k <= 14; k++) me().serverLevel().setBlockAndUpdate(at.offset(i, 16, k), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
         });
-        note(() -> "tamed " + bird());
-        command(2, "gamemode creative");
-        command(2, "execute in minecraft:overworld run tp @s 0 120 0");
-        then(150, () -> {});
-        then(2, () -> { me().getAbilities().flying = true; me().onUpdateAbilities(); });
-        command(2, "tp @s 0 230 0");
-        then(60, () -> {});
-        command(2, "gamemode survival");
-        for (int i = 0; i < 14; i++) { then(6, () -> {}); note(() -> "falling " + bird() + " fd=" + (int) me().fallDistance + " fly=" + me().getAbilities().flying); }
-        shot(5, "b1_caught");
-        then(2, () -> me().stopRiding());
-        command(2, "gamemode creative");
-        command(2, "spreadplayers 60 60 0 4 false @s");
-        then(100, () -> {});
-        command(2, "gamemode survival");
-        command(2, "difficulty peaceful");
-        then(60, () -> {});
-        note(() -> "standing " + bird());
-        command(2, "bird");
-        then(100, () -> {});
-        look(2, 0, 20);
-        shot(20, "b2_whistled");
-        note(() -> "whistled " + bird());
-        command(2, "kill @s");
+        look(2, 0, -52);
         then(10, () -> {});
-        then(2, () -> Minecraft.getInstance().player.respawn());
+        note(() -> "before swing " + me().blockPosition());
+        then(2, () -> Minecraft.getInstance().options.keyUse.setDown(true));
+        for (int i = 0; i < 4; i++) { then(8, () -> {}); note(() -> "swing " + me().position() + " hp=" + me().getHealth()); shot(1, "g3_swing" + me0()); }
+        then(2, () -> Minecraft.getInstance().options.keyUse.setDown(false));
         then(60, () -> {});
-        command(2, "bird");
-        then(100, () -> {});
-        note(() -> "after death " + bird());
-        then(2, () -> Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
-        shot(20, "b3_inventory");
+        note(() -> "after swing " + me().blockPosition() + " hp=" + me().getHealth());
     }
+
+    private static int n;
+    private static int me0() { return n++; }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
