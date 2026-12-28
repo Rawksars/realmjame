@@ -209,8 +209,16 @@ public class HorizonSmoke6 {
         see(2, CameraType.FIRST_PERSON);
         then(120, () -> {});
         // the end of it
-        server(2, p -> Whale.health = 1);
-        shoot(2, 1);
+        server(2, p -> {
+            Whale.health = 1;
+            Whale.act = 0;
+            Whale.rest = 4000;
+            for (var q : p.serverLevel().getEntitiesOfClass(WhalePart.class, p.getBoundingBox().inflate(70)))
+                if (q.index == 1) {
+                    var arrow = new net.minecraft.world.entity.projectile.Arrow(p.serverLevel(), p, new ItemStack(net.minecraft.world.item.Items.ARROW), null);
+                    System.out.println("SHOT NOTE last " + q.hurt(p.damageSources().arrow(arrow, p), 9));
+                }
+        });
         then(3, () -> aim = false);
         note(30, "dead");
         for (int i = 0; i < 5; i++) shot(55, "f" + i);
