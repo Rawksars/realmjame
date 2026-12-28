@@ -29,7 +29,7 @@ public class HorizonSmoke5 {
     private static boolean started;
     private static int wait, index, t;
     private static float yaw, pitch;
-    private static boolean aim = true;
+    private static boolean aim = true, grounded;
     private static volatile boolean ready = true;
     private record Step(int delay, Runnable run) {}
     private static final List<Step> steps = new ArrayList<>();
@@ -62,406 +62,282 @@ public class HorizonSmoke5 {
         });
     }
 
-    private static void report(int delay, String label) {
-        server(delay, p -> {
-            State s = State.of(p.server);
-            int raiders = 0;
-            for (var e : p.serverLevel().getEntities().getAll()) if (e instanceof Raider) raiders++;
-            System.out.println("SHOT STATE " + label + " active=" + s.active + " progress=" + s.progress + " extra=" + s.extra
-                    + " raid=" + s.raid + " raidTicks=" + s.raidTicks + " bomb=" + s.raidBomb.toShortString() + " raiders=" + raiders
-                    + " dead=" + s.dead + " dim=" + p.level().dimension().location() + " items=" + p.getInventory().items.stream()
-                    .filter(i -> !i.isEmpty()).map(i -> i.getItem().toString()).toList() + " hp=" + p.getHealth());
-        });
-    }
-
     private static void look(int delay, float y, float x) { then(delay, () -> { aim = true; yaw = y; pitch = x; }); }
-
-    private static void gui(boolean shown) { then(1, () -> Minecraft.getInstance().options.hideGui = !shown); }
-
     private static void tp(int delay, double x, double y, double z) { command(delay, "tp @s " + x + " " + y + " " + z); }
-
-    private static void call(String name, ServerPlayer p, Object... extra) {
-        try {
-            for (var m : Shadow.class.getDeclaredMethods()) if (m.getName().equals(name)) {
-                m.setAccessible(true);
-                Object[] args = new Object[1 + extra.length];
-                args[0] = p.server;
-                System.arraycopy(extra, 0, args, 1, extra.length);
-                m.invoke(null, args);
-            }
-        } catch (Exception x) { System.out.println("SHOT FAIL " + x); x.printStackTrace(); }
-    }
-
-    private static void slabs(int delay, String label) {
-        server(delay, p -> {
-            int n = 0;
-            for (var q : net.minecraft.core.BlockPos.betweenClosed(-14, 180, -14, 14, 180, 16))
-                if (p.serverLevel().getBlockState(q).is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE)) n++;
-            System.out.println("SHOT STAGE " + label + " " + n + " hp=" + p.getHealth());
-        });
-    }
-
-    private static void views(int delay, String label) {
-        server(delay, p -> {
-            try {
-                var f = Director.class.getDeclaredField("views");
-                f.setAccessible(true);
-                var v = ((java.util.Map<?, ?>) f.get(null)).get(p.getUUID());
-                var shown = v.getClass().getDeclaredField("shown");
-                shown.setAccessible(true);
-                var g = (Land.Grid) shown.get(v);
-                var nf = v.getClass().getDeclaredField("next");
-                nf.setAccessible(true);
-                var nx = (Land.Grid) nf.get(v);
-                System.out.println("SHOT NEXT " + label + " " + (nx == null ? "none" : nx.centerX + "," + nx.centerZ + " sketched=" + nx.sketched + " ready=" + nx.ready));
-                System.out.println("SHOT VIEW " + label + " player=" + p.blockPosition().toShortString() + " window="
-                        + (g == null ? "none" : g.centerX + "," + g.centerZ) + " built=" + State.of(p.server).built);
-            } catch (Exception x) { System.out.println("SHOT FAIL " + x); }
-        });
-    }
-
-    private static void where(int delay, String label) {
-        server(delay, p -> System.out.println("SHOT STATE " + label + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString()
-                + " flying=" + p.getAbilities().flying + " gravity=" + p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY)));
-    }
-
-    private static void toCity(ServerPlayer p) {
-        for (int r = 0; r < 120; r++)
-            for (int lx = -r; lx <= r; lx++)
-                for (int lz = -r; lz <= r; lz++) {
-                    if (Math.max(Math.abs(lx), Math.abs(lz)) != r || City.lot(lx, lz) == null) continue;
-                    if (City.lot(lx + 2, lz) == null || City.lot(lx - 2, lz) == null || City.lot(lx, lz + 2) == null) continue;
-                    var terra = p.server.getLevel(Director.TERRA);
-                    terra.getChunk((lx * City.LOT) >> 4, (lz * City.LOT) >> 4);
-                    int y = terra.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, lx * City.LOT, lz * City.LOT);
-                    if (terra.getBlockState(new net.minecraft.core.BlockPos(lx * City.LOT, y - 1, lz * City.LOT)).getFluidState().isEmpty()) {
-                        cityX = lx * City.LOT; cityY = y; cityZ = lz * City.LOT;
-                        System.out.println("SHOT CITY " + cityX + " " + cityY + " " + cityZ);
-                        p.teleportTo(terra, cityX, cityY + 45, cityZ, 0, 20);
-                        return;
-                    }
-                }
-    }
-
-    private static volatile int cityX, cityY, cityZ;
-
-    private static void mob(ServerPlayer p, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type, double x, double y, double z) {
-        var m = type.spawn(p.serverLevel(), net.minecraft.core.BlockPos.containing(x, y, z), net.minecraft.world.entity.MobSpawnType.EVENT);
-        if (m != null) { m.setNoAi(true); m.setYRot(0); m.yBodyRot = 0; m.yHeadRot = 0; }
-    }
-
-    private static volatile net.minecraft.core.BlockPos broke;
-
-    /** find a block of this kind near a point and stand a few steps off, looking at it */
-    private static void seek(ServerPlayer p, net.minecraft.world.level.block.Block want, int low, int high, boolean air) {
-        var level = p.serverLevel();
-        var at = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (int r = 0; r < 240; r += 3)
-            for (int dx = -r; dx <= r; dx += 3)
-                for (int dz = -r; dz <= r; dz += 3) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
-                    var chunk = level.getChunk(dx >> 4, dz >> 4);
-                    for (int y = low; y <= high; y += 2)
-                        if (chunk.getBlockState(at.set(dx, y, dz)).is(want)) {
-                            System.out.println("SHOT FOUND " + want + " " + at.toShortString());
-                            p.teleportTo(level, dx - 17.5, y + 11, dz - 17.5, -45, 24);
-                            return;
-                        }
-                }
-        System.out.println("SHOT MISSING " + want);
-    }
-
-    private static void cave(ServerPlayer p) {
-        var level = p.serverLevel();
-        for (int x = 80; x < 400; x += 3)
-            for (int z = 80; z < 200; z += 3) {
-                var chunk = level.getChunk(x >> 4, z >> 4);
-                for (int y = 20; y < 50; y += 2) {
-                    boolean room = true;
-                    for (int k = 0; k < 9 && room; k++) room = chunk.getBlockState(new net.minecraft.core.BlockPos(x, y + k % 3, z)).isAir();
-                    if (!room || !chunk.getBlockState(new net.minecraft.core.BlockPos(x, y + 4, z)).isAir()) continue;
-                    System.out.println("SHOT CAVE " + x + " " + y + " " + z);
-                    p.teleportTo(level, x + .5, y, z + .5, 0, 0);
-                    return;
-                }
-            }
-        System.out.println("SHOT MISSING cave");
-    }
-
-    private static void say(String w) { System.out.println("SHOT NOTE " + w); }
-
     private static void see(int delay, CameraType type) { then(delay, () -> Minecraft.getInstance().options.setCameraType(type)); }
-
-    private static void hud(int delay, boolean on) { then(delay, () -> Minecraft.getInstance().options.hideGui = !on); }
-
-    private static void key(int delay, String which, boolean down) {
-        then(delay, () -> {
-            var o = Minecraft.getInstance().options;
-            (which.equals("up") ? o.keyUp : which.equals("sneak") ? o.keyShift : which.equals("jump") ? o.keyJump : o.keyLeft).setDown(down);
-        });
-    }
-
-    private static void pos(int delay, String tag) {
-        then(delay, () -> {
-            var p = Minecraft.getInstance().player;
-            say(tag + " at=" + String.format("%.1f %.1f %.1f", p.getX(), p.getY(), p.getZ()) + " holding=" + Climb.holding + " h=" + (int) Climb.h + " u=" + (int) Climb.u
-                    + " hp=" + p.getHealth() + " dim=" + p.level().dimension().location());
-        });
-    }
-
-    private static ItemStack item(String n) {
-        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(LastHorizon.ID, n)));
-    }
-
-    private static void wear(int delay, String m) {
-        server(delay, p -> {
-            p.setItemSlot(EquipmentSlot.HEAD, item(m + "_helmet"));
-            p.setItemSlot(EquipmentSlot.CHEST, item(m + "_chestplate"));
-            p.setItemSlot(EquipmentSlot.LEGS, item(m + "_leggings"));
-            p.setItemSlot(EquipmentSlot.FEET, item(m + "_boots"));
-            p.getInventory().selected = 0;
-            p.getInventory().setItem(0, item(m.equals("bloodstone") ? m + "_katana" : m + "_sword"));
-            p.setItemSlot(EquipmentSlot.OFFHAND, item(m.equals("bloodstone") ? m + "_war_axe" : m + "_pickaxe"));
-        });
-    }
-
-    private static void toWalker(double dist, double height) {
-        server(10, p -> {
-            var it = Titan.walker(p.serverLevel().getGameTime(), 0, 0);
-            p.teleportTo(p.serverLevel(), it.x - dist, height, it.z, -90, 0);
-            say("walker at " + it);
-        });
-        look(1, -90, height > 150 ? -8 : -24);
-    }
-
-    private static void walkIn(String tag) {
-        server(10, p -> cmd(p, "horizon corrupted"));
-        // stand well outside its reach first, then step into it, as a player walking up would
-        server(60, p -> p.teleportTo(p.serverLevel(), Titan.REST.x + 90, 160, Titan.REST.z, 90, 0));
-        pos(30, tag + "_outside");
-        server(5, p -> p.teleportTo(p.serverLevel(), Titan.REST.x + 40, 160, Titan.REST.z, 90, 0));
-        pos(60, tag + "_walked_in");
-    }
-
-    private static void chapterNote(String tag) {
-        server(5, p -> say(tag + " chapter=" + State.of(p.server).chapter + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString() + " hp=" + p.getHealth()));
-    }
-
-    private static volatile boolean auto;
-    private static int autoTicks, drops;
-    private static boolean was;
-
-    /** play the climb: forward, weaving side to side and dashing now and then, sneaking through each shudder */
-    private static void drive() {
-        var mc = Minecraft.getInstance();
-        if (!auto || mc.player == null || mc.level == null) return;
-        long t = mc.level.getGameTime() % TitanShape.SHUDDER;
-        boolean hold = t >= TitanShape.SHAKE - 12 && t < TitanShape.SHAKE + 40;
-        mc.options.keyShift.setDown(hold);
-        mc.options.keyUp.setDown(!hold);
-        mc.options.keyLeft.setDown(!hold && autoTicks / 70 % 2 == 0);
-        mc.options.keyRight.setDown(!hold && autoTicks / 70 % 2 == 1);
-        mc.options.keyJump.setDown(!hold && autoTicks % 50 < 2);
-        if (was && !Climb.holding && mc.level.dimension() == Gaia.CORRUPTED) System.out.println("SHOT NOTE DROP " + (++drops) + " h=" + (int) Climb.h);
-        was = Climb.holding;
-        if (++autoTicks % 150 == 0) System.out.println("SHOT NOTE auto h=" + (int) Climb.h + " u=" + (int) Climb.u + " holding=" + Climb.holding
-                + " coming=" + Climb.falling.size() + " hp=" + mc.player.getHealth() + " dim=" + mc.level.dimension().location() + " fps=" + mc.getFps());
-    }
-
-    private static void stop(int delay) {
-        then(delay, () -> {
-            auto = false;
-            var o = Minecraft.getInstance().options;
-            for (var k : new net.minecraft.client.KeyMapping[]{o.keyUp, o.keyShift, o.keyLeft, o.keyRight, o.keyJump}) k.setDown(false);
-        });
-    }
-
-    private static void waitFor(java.util.function.BooleanSupplier done) {
-        then(1, new Runnable() { int n; public void run() {
-            if (!done.getAsBoolean() && ++n < 4000) steps.add(index, new Step(1, this));
-        } });
-    }
-
-    private static void standOff(int delay, double back, double side, double up, float tilt, boolean front) {
-        server(delay, p -> {
-            State s = State.of(p.server);
-            Gait g = Gait.at(p.serverLevel().getGameTime(), s.chapter, s.wakeAt, s.wakeX, s.wakeZ);
-            Vec3 at = g.world(new Vec3(side, up, front ? back : -back));
-            float face = g.yaw() + (front ? 180 : 0);
-            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, face, tilt);
-            aim = true;
-            yaw = face;
-            pitch = tilt;
-        });
-    }
-
-    private static void movie(String name, String which, int[] ats) {
-        command(20, "horizon cine " + which);
-        int last = 0;
-        for (int i = 0; i < ats.length; i++) {
-            shot(Math.max(1, ats[i] - last), name + "_" + ats[i]);
-            last = ats[i];
-        }
-        waitFor(() -> !Cine.showing());
-    }
-
-    private static void bird(String tag) {
-        then(1, () -> {
-            var p = Minecraft.getInstance().player;
-            var b = BirdFlight.mount();
-            say(tag + " riding=" + (b != null) + (b == null ? "" : " speed=" + String.format("%.2f", b.speed) + " charges=" + b.charges + " climb=" + (int) b.climb)
-                    + " at=" + p.blockPosition().toShortString() + " hp=" + p.getHealth() + " fps=" + Minecraft.getInstance().getFps());
-        });
-    }
-
-    private static void count(int delay, String label) {
-        server(delay, p -> {
-            int mobs = 0, frozen = 0;
-            for (var e : p.serverLevel().getEntities().getAll())
-                if (e instanceof net.minecraft.world.entity.Mob m && m.isAlive()) { mobs++; if (m.isNoAi()) frozen++; else if (label.equals("intro")) System.out.println("SHOT MOB " + m.getType().toShortString() + " " + m.blockPosition().toShortString()); }
-            System.out.println("SHOT STATE " + label + " mobs=" + mobs + " frozen=" + frozen + " hp=" + p.getHealth() + " at=" + p.blockPosition().toShortString()
-                    + " cam=" + Minecraft.getInstance().getCameraEntity().getType().toShortString() + " fps=" + Minecraft.getInstance().getFps());
-        });
-    }
-
-    private static Vec3 eye(ServerPlayer p) {
-        return SkyWorld.cyclone(p.serverLevel().getGameTime(), State.of(p.server).skyAt);
-    }
-
-    private static void toward(Vec3 from, Vec3 to) {
-        aim = true;
-        yaw = (float) Math.toDegrees(Math.atan2(-(to.x - from.x), to.z - from.z));
-        pitch = (float) -Math.toDegrees(Math.atan2(to.y - from.y, Math.hypot(to.x - from.x, to.z - from.z)));
-    }
-
-    private static void sky(int delay, String label) {
-        server(delay, p -> {
-            Vec3 e = eye(p);
-            System.out.println("SHOT STATE " + label + " dim=" + p.level().dimension().location() + " at=" + p.blockPosition().toShortString()
-                    + " torn=" + State.of(p.server).torn.size() + " eyeDist=" + (int) Math.hypot(p.getX() - e.x, p.getZ() - e.z)
-                    + " hp=" + p.getHealth() + " fps=" + Minecraft.getInstance().getFps());
-        });
-    }
-
-    /** stand a way off from the parasite and look at it */
-    private static void hunt(int delay, double back) {
-        server(delay, p -> {
-            Vec3 e = eye(p), head = SkyWorld.parasite(p.serverLevel().getGameTime() + 40, e);
-            Vec3 mid = SkyWorld.parasite(p.serverLevel().getGameTime() - 100, e);
-            Vec3 out = mid.subtract(e).multiply(1, 0, 1).normalize();
-            Vec3 at = head.add(mid).scale(.5).add(out.scale(back)).add(0, 25, 0);
-            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, 0, 0);
-            toward(at.add(0, 1.6, 0), head.add(mid).scale(.5));
-        });
-    }
-
-    /** face to face with it */
-    private static void meet(int delay, double back) {
-        server(delay, p -> {
-            Vec3 e = eye(p);
-            long now = p.serverLevel().getGameTime() + 30;
-            Vec3 head = SkyWorld.parasite(now, e), ahead = head.subtract(SkyWorld.parasite(now - 30, e)).normalize();
-            Vec3 side = new Vec3(-ahead.z, 0, ahead.x).normalize();
-            Vec3 at = head.add(ahead.scale(back)).add(side.scale(back * .45)).add(0, 12, 0);
-            p.teleportTo(p.serverLevel(), at.x, at.y, at.z, 0, 0);
-            toward(at.add(0, 1.6, 0), head.add(ahead.scale(8)));
-        });
-    }
-
-    private static void at(int delay, double dx, double dy, double dz, float yw, float pt) {
-        command(delay, "tp @s " + (SkylariaMap.X + dx) + " " + (SkylariaMap.Y + dy) + " " + (SkylariaMap.Z + dz));
-        look(2, yw, pt);
-    }
-
-    private static int aeros(ServerPlayer p) {
-        int n = 0;
-        for (var s : p.getInventory().items) if (s.is(SkyGear.AERO.get())) n += s.getCount();
-        return n;
-    }
+    private static void ground(int delay, boolean on) { then(delay, () -> { grounded = on; var p = Minecraft.getInstance().player; if (on) p.getAbilities().flying = false; }); }
 
     private static void note(int delay, String label) {
         server(delay, p -> {
-            var folk = p.serverLevel().getEntitiesOfClass(SkyFolk.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(200));
-            System.out.println("SHOT STATE " + label + " folk=" + folk.size() + " aeros=" + aeros(p) + " lvl=" + p.experienceLevel + " maxhp=" + p.getMaxHealth()
-                    + " boons=" + p.getPersistentData().getCompound("lh_boons") + " at=" + p.blockPosition().toShortString() + " hp=" + p.getHealth()
-                    + " fps=" + Minecraft.getInstance().getFps() + " inv=" + p.getInventory().items.stream().filter(q -> !q.isEmpty()).map(q -> q.getCount() + "x" + q.getItem()).toList());
+            var level = p.serverLevel();
+            var box = p.getBoundingBox().inflate(60);
+            var boss = level.getEntitiesOfClass(RotTree.class, box);
+            System.out.println("SHOT STATE " + label + " dim=" + p.level().dimension().location().getPath() + " at=" + p.blockPosition().toShortString()
+                    + " hp=" + p.getHealth() + "/" + p.getMaxHealth() + " folk=" + level.getEntitiesOfClass(ForeaFolk.class, box).size()
+                    + " wild=" + level.getEntitiesOfClass(Wild.class, box).size() + " parts=" + level.getEntitiesOfClass(RotPart.class, box).size()
+                    + (boss.isEmpty() ? "" : " boss=" + (int) boss.get(0).getHealth() + " phase=" + boss.get(0).phase() + " act=" + boss.get(0).act() + " bossAt=" + boss.get(0).blockPosition().toShortString())
+                    + " fps=" + Minecraft.getInstance().getFps()
+                    + " inv=" + p.getInventory().items.stream().filter(q -> !q.isEmpty()).map(q -> q.getCount() + "x" + q.getItem()).toList());
         });
     }
 
-    private static void dig(int delay, int dx, int dy, int dz, String label) {
+    private static boolean gate(ServerPlayer p, int z) {
+        return p.serverLevel().getBlockState(new net.minecraft.core.BlockPos(ForeaGen.DX, ForeaGen.DF + 2, z)).is(ForeaBlocks.GATE.get());
+    }
+
+    private static void click(ServerPlayer p, net.minecraft.core.BlockPos at) {
+        var s = p.serverLevel().getBlockState(at);
+        s.useWithoutItem(p.serverLevel(), p, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false));
+    }
+
+    private static List<Integer> tune() {
+        try {
+            var f = ForeaPuzzles.class.getDeclaredField("tune");
+            f.setAccessible(true);
+            return new ArrayList<>((List<Integer>) f.get(null));
+        } catch (Exception x) { System.out.println("SHOT FAIL " + x); return List.of(); }
+    }
+
+    /** step the pads as the echo gave them */
+    private static void answer() {
+        then(5, () -> {
+            var order = tune();
+            System.out.println("SHOT NOTE tune " + order);
+            var add = new ArrayList<Step>();
+            int before = steps.size();
+            for (int colour : order) {
+                tp(8, ForeaGen.DX + .5, ForeaGen.DF + 1, ForeaGen.ROOM3 + 2.5);
+                tp(8, ForeaGen.DX + ForeaGen.PADS[colour][0] + .5, ForeaGen.DF + 1, ForeaGen.ROOM3 + ForeaGen.PADS[colour][1] + .5);
+            }
+            tp(8, ForeaGen.DX + .5, ForeaGen.DF + 1, ForeaGen.ROOM3 + 2.5);
+            while (steps.size() > before) add.add(steps.remove(before));
+            java.util.Collections.reverse(add);
+            steps.addAll(index, add);
+        });
+    }
+
+    private static void mob(int delay, java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type, double x, double y, double z, boolean frozen) {
         server(delay, p -> {
-            var q = new net.minecraft.core.BlockPos(SkylariaMap.X + dx, SkylariaMap.Y + dy, SkylariaMap.Z + dz);
-            var was = p.serverLevel().getBlockState(q);
-            boolean done = p.gameMode.destroyBlock(q);
-            System.out.println("SHOT STATE dig " + label + " " + was.getBlock() + " broke=" + done + " now=" + p.serverLevel().getBlockState(q).getBlock());
+            var m = type.get().create(p.serverLevel());
+            m.moveTo(x, y, z, 180, 0);
+            m.yBodyRot = m.yHeadRot = 180;
+            m.setNoAi(frozen);
+            p.serverLevel().addFreshEntity(m);
+        });
+    }
+
+    private static void hit(int delay, int index) {
+        server(delay, p -> {
+            for (var part : p.serverLevel().getEntitiesOfClass(RotPart.class, p.getBoundingBox().inflate(60)))
+                if (part.index == index) { part.hurt(p.damageSources().playerAttack(p), 1000); System.out.println("SHOT NOTE hit " + index); }
         });
     }
 
     private static void build() {
         command(20, "gamerule doMobSpawning false");
-        command(2, "gamemode creative");
+        command(2, "time set 6000");
+        command(2, "horizon auto off");
+        command(5, "gamemode creative");
         command(20, "horizon skylaria");
-        then(200, () -> {});
-        command(2, "tp @s " + (SkylariaMap.X - 84.5) + " " + (SkylariaMap.Y + 2) + " " + (SkylariaMap.Z + 84.5));
-        look(2, 45, 8);
-        server(40, p -> { p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(SkyGear.ROD.get())); p.getInventory().selected = 0; SkylariaLife.cast(p); });
-        for (int k = 0; k < 300; k++) {
-            server(2, p -> {
-                try {
-                    var f = SkylariaLife.class.getDeclaredField("lines");
-                    f.setAccessible(true);
-                    var line = ((java.util.Map<?, ?>) f.get(null)).get(p.getUUID());
-                    if (line == null) return;
-                    var b = line.getClass().getDeclaredField("bite");
-                    b.setAccessible(true);
-                    long bite = b.getLong(line);
-                    if (bite > 0 && p.serverLevel().getGameTime() >= bite + 2) {
-                        SkylariaLife.cast(p);
-                        System.out.println("SHOT STATE reeled inv=" + p.getInventory().items.stream().filter(q -> !q.isEmpty()).map(q -> q.getCount() + "x" + q.getItem()).toList() + " xp=" + p.experienceLevel);
-                    }
-                } catch (Exception x) { System.out.println("SHOT FAIL " + x); }
-            });
-        }
-        shot(5, "c0_catch");
+        then(150, () -> {});
+        tp(2, SkylariaMap.X + .5, SkylariaMap.Y + 40, SkylariaMap.Z + .5);
+        look(2, 141, 12);
+        shot(60, "b0_far");
+        tp(2, Forea.BX + .5, 215, Forea.BZ + 110);
+        look(2, 180, 22);
+        shot(80, "b1_near");
+        // no glider: thrown back
+        command(2, "clear @s");
+        command(2, "gamemode survival");
+        ground(1, true);
+        tp(2, Forea.BX + .5, 122, Forea.BZ + .5);
+        note(30, "noglider");
+        // with one
+        command(60, "tp @s " + Forea.BX + " 150 " + Forea.BZ);
+        command(1, "give @s lasthorizon:paraglider");
+        look(1, 0, 40);
+        shot(30, "d0_dive");
+        shot(40, "d1_dive");
+        note(50, "arrived");
+        look(1, 0, 25);
+        shot(10, "d2_arrive");
+        shot(80, "d3_glide");
+        note(300, "landed");
+        // the tour
+        ground(1, false);
+        command(2, "gamemode creative");
+        command(2, "horizon forea");
+        then(100, () -> {});
+        tp(2, .5, 135, -70);
+        look(2, 0, 25);
+        shot(160, "f0_over");
+        tp(2, -90, 122, 60);
+        look(2, -125, 15);
+        shot(120, "f1_grove");
+        tp(2, 14.5, 95, .5);
+        look(2, -66, 5);
+        shot(80, "f2_forest");
+        tp(2, ForeaGen.RX - 16, 99, ForeaGen.RZ - 16);
+        look(2, -45, 18);
+        shot(80, "v0_raccoon");
+        tp(2, ForeaGen.RX + 2.5, 94, ForeaGen.RZ - 8);
+        look(2, 0, 10);
+        shot(40, "v1_raccoon");
+        note(1, "village");
+        server(2, p -> SkylariaLife.open(p, 9));
+        shot(20, "v2_shop");
+        then(2, () -> Minecraft.getInstance().setScreen(null));
+        tp(2, ForeaGen.SX + 16, 101, ForeaGen.SZ + 18);
+        look(2, 138, 16);
+        shot(100, "v3_shroom");
+        tp(2, ForeaGen.SX + 2.5, 94, ForeaGen.SZ + 11);
+        look(2, 180, 8);
+        shot(40, "v4_shroom");
+        // the beasts
+        command(2, "horizon forea");
+        tp(40, .5, 93, -9.5);
+        look(2, 0, 8);
+        mob(10, Forea.THORNLING, -6, 93, -2, true);
+        mob(1, Forea.SNAPJAW, -3, 93, -1.5, true);
+        mob(1, Forea.SPOREPOD, 0, 94.5, -2, true);
+        mob(1, Forea.STUMPER, 3, 93, -1.5, true);
+        mob(1, Forea.BAT, 6.5, 94, -2.5, true);
+        shot(30, "m0_lineup");
+        command(5, "kill @e[type=!player,distance=..30]");
+        command(5, "gamemode survival");
+        ground(1, true);
+        tp(20, 60.5, 100, -60.5);
+        then(60, () -> {});
+        server(2, p -> {
+            var at = p.position();
+            for (var t : List.of(Forea.THORNLING.get(), Forea.SNAPJAW.get(), Forea.STUMPER.get(), Forea.BAT.get(), Forea.SPOREPOD.get())) {
+                var m = t.create(p.serverLevel());
+                m.moveTo(at.x + 4, at.y + (t == Forea.BAT.get() ? 4 : .5), at.z + 4, 0, 0);
+                p.serverLevel().addFreshEntity(m);
+            }
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1200, 3));
+        });
+        look(2, -45, 10);
+        shot(40, "m1_fight");
+        note(160, "fought");
+        command(2, "kill @e[type=!player,distance=..60]");
+        note(20, "drops");
+        command(2, "gamemode creative");
+        ground(1, false);
+        // the hollow
+        command(2, "horizon forea dungeon");
+        then(120, () -> {});
+        tp(2, ForeaGen.DX + .5, 108, ForeaGen.DZ - 34);
+        look(2, 0, -6);
+        shot(100, "h0_tree");
+        tp(2, ForeaGen.DX + .5, 103, ForeaGen.DZ - 3.5);
+        look(2, 0, 50);
+        shot(40, "h1_stair");
+        tp(2, ForeaGen.DX + .5, ForeaGen.DF + 2, ForeaGen.ROOM1 - 7);
+        look(2, 0, 8);
+        shot(40, "p0_blooms");
+        server(2, p -> {
+            click(p, ForeaGen.BLOOMS[0]);
+            System.out.println("SHOT STATE wrong lit=" + p.serverLevel().getBlockState(ForeaGen.BLOOMS[0]).getValue(ForeaBlocks.LIT));
+            for (int colour : ForeaGen.ORDER) click(p, ForeaGen.BLOOMS[colour]);
+            System.out.println("SHOT STATE blooms gate1shut=" + gate(p, ForeaGen.GATE1));
+        });
+        shot(20, "p1_blooms");
+        tp(2, ForeaGen.DX - 1.5, ForeaGen.DF + 4, ForeaGen.ROOM2 - 9);
+        look(2, 0, 32);
+        shot(40, "p2_light");
+        server(2, p -> {
+            int[][] at = {{-4, 0}, {-4, -6}, {3, -6}, {3, 5}};
+            for (int[] q : at) click(p, new net.minecraft.core.BlockPos(ForeaGen.DX + q[0], ForeaGen.DF + 2, ForeaGen.ROOM2 + q[1]));
+            System.out.println("SHOT STATE light sink=" + p.serverLevel().getBlockState(ForeaGen.SINK).getValue(ForeaBlocks.LIT) + " gate2shut=" + gate(p, ForeaGen.GATE2));
+        });
+        shot(30, "p3_light");
+        tp(2, ForeaGen.DX + .5, ForeaGen.DF + 4, ForeaGen.ROOM3 - 8);
+        look(2, 0, 30);
+        shot(40, "p4_echo");
+        command(2, "gamemode survival");
+        ground(1, true);
+        tp(5, ForeaGen.DX + .5, ForeaGen.DF + 1, ForeaGen.ROOM3 + 2.5);
+        server(10, p -> click(p, ForeaGen.ECHO));
+        shot(18, "p5_echo");
+        then(80, () -> {});
+        answer();
+        then(110, () -> {});
+        answer();
+        then(130, () -> {});
+        answer();
+        server(30, p -> System.out.println("SHOT STATE echo gate3shut=" + gate(p, ForeaGen.GATE3)));
+        // the tree
+        command(2, "gamemode creative");
+        ground(1, false);
+        command(2, "horizon forea boss");
+        shot(40, "a0_ante");
+        command(2, "gamemode survival");
+        ground(1, true);
+        server(2, p -> p.setInvulnerable(true));
+        tp(2, ForeaGen.DX + .5, ForeaGen.DF + 1, ForeaGen.ARENA - 13);
+        look(2, 0, -12);
+        shot(30, "a1_intro");
+        note(60, "boss");
+        see(2, CameraType.FIRST_PERSON);
+        shot(20, "a2_boss");
+        for (int i = 0; i < 6; i++) shot(37, "a3_attack" + i);
+        note(1, "fighting");
+        // can a sac actually be aimed at
+        server(2, p -> {
+            for (var b : p.serverLevel().getEntitiesOfClass(RotTree.class, p.getBoundingBox().inflate(60))) b.setNoAi(true);
+        });
+        server(20, p -> {
+            for (var part : p.serverLevel().getEntitiesOfClass(RotPart.class, p.getBoundingBox().inflate(60)))
+                if (part.index == 0) {
+                    p.teleportTo(p.serverLevel(), part.getX(), ForeaGen.DF + 1, part.getZ() - 3.2, 0, 10);
+                    aim = true; yaw = 0; pitch = 8;
+                }
+        });
+        then(20, () -> {
+            var h = Minecraft.getInstance().hitResult;
+            System.out.println("SHOT STATE aim " + (h instanceof net.minecraft.world.phys.EntityHitResult e ? e.getEntity().getType().toShortString() : h.getType().toString()));
+        });
+        shot(2, "a4_sac");
+        server(2, p -> {
+            for (var b : p.serverLevel().getEntitiesOfClass(RotTree.class, p.getBoundingBox().inflate(60))) b.setNoAi(false);
+            p.setInvulnerable(false);
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 6000, 3));
+        });
+        note(200, "hurting");
+        server(2, p -> { p.setInvulnerable(true); p.removeAllEffects(); p.setHealth(p.getMaxHealth()); });
+        tp(2, ForeaGen.DX + .5, ForeaGen.DF + 1, ForeaGen.ARENA - 12);
+        look(2, 0, -5);
+        for (int i = 0; i < 5; i++) hit(12, i);
+        note(10, "burst");
+        shot(20, "c0_break");
+        look(1, 0, 20);
+        shot(20, "c1_fall");
+        shot(30, "c2_fall");
+        note(70, "below");
+        look(1, 0, -8);
+        see(2, CameraType.FIRST_PERSON);
+        for (int i = 0; i < 6; i++) shot(34, "e0_arm" + i);
+        note(1, "arm");
+        for (int i = 0; i < 8; i++) hit(14, 5);
+        shot(30, "w0_dying");
+        note(80, "won");
+        shot(30, "w1_won");
+        server(2, p -> System.out.println("SHOT STATE after lantern=" + p.serverLevel().getBlockState(ForeaGen.HEARTH).getValue(ForeaBlocks.LIT)
+                + " chest=" + p.serverLevel().getBlockState(new net.minecraft.core.BlockPos(ForeaGen.DX + 3, ForeaGen.LOW + 1, ForeaGen.ARENA)).getBlock()
+                + " door=" + gate(p, ForeaGen.DOOR)));
+        shot(120, "w2_room");
+        tp(2, ForeaGen.DX + .5, ForeaGen.LOW + 1, ForeaGen.ARENA + .5);
+        key(10, true);
+        note(60, "left");
+        key(1, false);
     }
 
-    private static int waiting = -1;
-
-    private static void waitFor(int attack) { waiting = attack; }
-
-    /** turn toward whatever the hand is doing */
-    private static void face() {
-        try {
-            var from = CrownClient.class.getDeclaredField("from");
-            from.setAccessible(true);
-            double a = (double) from.get(null);
-            var p = Minecraft.getInstance().player;
-            var at = Crown.palm(a);
-            aim = true;
-            yaw = (float) Math.toDegrees(Math.atan2(-(at.x - p.getX()), at.z - p.getZ()));
-            pitch = -14;
-        } catch (Exception x) { System.out.println("SHOT FAIL " + x); }
-    }
-
-    private static boolean attacking(int kind) {
-        try {
-            var f = CrownClient.class.getDeclaredField("attack");
-            f.setAccessible(true);
-            var g = CrownClient.class.getDeclaredField("age");
-            g.setAccessible(true);
-            return (int) f.get(null) == kind && (int) g.get(null) < 12;
-        } catch (Exception x) { return true; }
-    }
-
-    private static void look0(State s) {
-        yaw = -s.azimuth;
-        pitch = -22;
-    }
+    private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
     @SubscribeEvent
     public static void deaths(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) System.out.println("SHOT DEATH " + e.getSource().getMsgId() + " by " + e.getSource().getEntity() + " at " + p.blockPosition().toShortString());
+        if (e.getEntity() instanceof ServerPlayer p) System.out.println("SHOT DEATH " + e.getSource().getMsgId() + " at " + p.blockPosition().toShortString());
     }
 
     @SubscribeEvent
@@ -485,17 +361,12 @@ public class HorizonSmoke5 {
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen)
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen)
                 && !(mc.screen instanceof SkylariaClient.Shop)) return;
-        if (mc.player.getAbilities().mayfly) { mc.player.getAbilities().flying = true; }
+        if (mc.player.getAbilities().mayfly && !grounded) { mc.player.getAbilities().flying = true; }
         if (aim) {
             mc.player.setYRot(yaw);
             mc.player.setXRot(pitch);
             mc.player.yBodyRot = yaw;
             mc.player.yHeadRot = yaw;
-        }
-        drive();
-        if (waiting >= 0) {
-            if (!attacking(waiting)) return;
-            waiting = -1;
         }
         if (index >= steps.size()) { mc.stop(); return; }
         if (++t >= steps.get(index).delay()) { t = 0; steps.get(index++).run().run(); }
