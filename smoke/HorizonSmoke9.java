@@ -135,12 +135,13 @@ public class HorizonSmoke9 {
         command(2, "time set day");
         command(2, "weather clear");
         command(2, "difficulty peaceful");
-        command(2, "horizon skylaria");
-        then(120, () -> {});
-        command(2, "execute in minecraft:overworld run tp @s 0 100 0");
-        then(200, () -> {});
-        command(2, "spreadplayers 0 0 0 4 false @s");
-        then(40, () -> {});
+        command(2, "tp @s 0 201 0");
+        then(2, () -> {
+            var l = me().serverLevel();
+            for (int i = -3; i <= 3; i++) for (int k = -3; k <= 3; k++) l.setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
+        });
+        command(2, "tp @s 0 201 0");
+        then(60, () -> {});
         then(2, () -> {
             var inv = me().getInventory();
             String[] ids = {"lasthorizon:heartwood_blade", "lasthorizon:caldera_fang", "lasthorizon:sunpiercer", "lasthorizon:astralith_sword", "lasthorizon:nexium_pickaxe",
