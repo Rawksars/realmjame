@@ -117,50 +117,130 @@ public class HorizonSmoke8 {
 
     private static ServerPlayer me() { return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0); }
 
+    private static net.minecraft.core.BlockPos at(int x, int y, int z) { return new net.minecraft.core.BlockPos(x, y, z); }
+
+    private static String bars(int z) { return "gate@" + z + " shut=" + me().serverLevel().getBlockState(at(0, 61, z)).is(net.minecraft.world.level.block.Blocks.IRON_BARS); }
+
+    private static void click(int x, int y, int z) {
+        then(8, () -> me().gameMode.useItemOn(me(), me().serverLevel(), me().getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(x + .5, y + .5, z + .5), net.minecraft.core.Direction.NORTH, at(x, y, z), false)));
+    }
+
+    private static java.util.List<com.james.horizon.Warden2> bosses() {
+        return me().serverLevel().getEntitiesOfClass(com.james.horizon.Warden2.class, me().getBoundingBox().inflate(70));
+    }
+
+    private static void act(int which, double aimX, double aimZ) {
+        then(2, () -> {
+            try {
+                var b = bosses().get(0);
+                for (String n : new String[]{"AIMX", "AIMZ"}) {
+                    var f = com.james.horizon.Warden2.class.getDeclaredField(n);
+                    f.setAccessible(true);
+                    @SuppressWarnings("unchecked") var key = (net.minecraft.network.syncher.EntityDataAccessor<Float>) f.get(null);
+                    b.getEntityData().set(key, (float) (n.equals("AIMX") ? aimX : aimZ));
+                }
+                var m = com.james.horizon.Warden2.class.getDeclaredMethod("begin", int.class);
+                m.setAccessible(true);
+                m.invoke(b, which);
+            } catch (Exception x) { System.out.println("SHOT TRIAL act " + x); }
+        });
+    }
+
+    private static void fly(String name, double x, double y, double z, int yaw, int pitch, int wait) {
+        then(2, () -> { me().getAbilities().flying = true; me().onUpdateAbilities(); });
+        tp(2, x, y, z);
+        look(2, yaw, pitch);
+        shot(wait, name);
+    }
+
+    private static void note(java.util.function.Supplier<String> s) { then(2, () -> System.out.println("SHOT TRIAL " + s.get())); }
+
+    private static ServerPlayer me() { return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0); }
+
     private static void build() {
         command(2, "gamemode creative");
         command(2, "weather clear");
-        command(2, "horizon skylaria");
-        then(120, () -> {});
-        for (String land : new String[]{"volcano", "desert"}) {
-            String n = land.substring(0, 1);
-            command(2, "horizon " + land);
-            then(200, () -> {});
-            note(() -> "arrived " + me().level().dimension().location() + " " + me().blockPosition());
-            command(2, "gamemode creative");
-            then(2, () -> { me().getAbilities().flying = true; me().onUpdateAbilities(); });
-            look(n + "1_land", 0, 112, -62, 0, 18);
-            command(2, "horizon " + land + " hall");
-            then(60, () -> {});
-            look(n + "2_hall", 0, 61, 3, 0, 0);
-            look(n + "3_room1", 0, 68, 16, 0, 35);
-            look(n + "4_room2", 0, 70, 40, 0, 35);
-            look(n + "5_arena", 0, 82, 108, 0, 35);
-            command(2, "gamemode survival");
-            command(2, "effect give @s minecraft:resistance 600 4");
-            command(2, "effect give @s minecraft:regeneration 600 4");
-            command(2, "effect give @s minecraft:fire_resistance 600 0");
-            command(2, "horizon " + land + " boss");
-            look(2, 0, -20);
-            then(40, () -> {});
-            tp(2, .5, 61, 116.5);
-            then(30, () -> {});
-            note(() -> "bosses " + me().serverLevel().getEntitiesOfClass(com.james.horizon.Warden2.class, me().getBoundingBox().inflate(60)).size());
-            for (int i = 0; i < 6; i++) { then(45, () -> {}); shot(2, n + "6_fight" + i); }
+        command(2, "effect clear");
+        command(2, "horizon volcano hall");
+        then(200, () -> {});
+        command(2, "gamemode survival");
+        command(2, "effect give @s minecraft:resistance 600 4");
+        command(2, "effect give @s minecraft:regeneration 600 4");
+        note(() -> "v " + bars(37) + " " + bars(64) + " " + bars(89));
+        tp(2, .5, 61, 17.5); then(10, () -> {});
+        for (int[] t : new int[][]{{-5, 20}, {0, 25}, {5, 25}}) { tp(2, t[0] + .5, 61, t[1] + .5); then(15, () -> {}); }
+        note(() -> "fires solved: " + bars(37));
+        tp(2, .5, 61, 42.5); then(10, () -> {});
+        click(0, 61, 42);
+        then(5, () -> {});
+        note(() -> "hint block " + me().serverLevel().getBlockState(at(-3, 60, 45)));
+        then(60, () -> {});
+        tp(2, -5.5, 61, 45.5); then(30, () -> {});
+        note(() -> "fake stone " + me().serverLevel().getBlockState(at(-6, 60, 45)) + " player " + me().blockPosition() + " hp " + me().getHealth());
+        tp(2, .5, 61, 60.5); then(10, () -> {});
+        note(() -> "crossed: " + bars(64));
+        tp(2, .5, 61, 75.5);
+        for (int w = 0; w < 4; w++) {
+            then(45, () -> {});
             then(2, () -> {
-                var list = me().serverLevel().getEntitiesOfClass(com.james.horizon.Warden2.class, me().getBoundingBox().inflate(60));
-                if (list.isEmpty()) return;
-                var b = list.get(0);
-                float before = b.getHealth();
-                b.hurt(me().damageSources().playerAttack(me()), 50);
-                System.out.println("TRIAL hit " + before + " -> " + b.getHealth());
-                b.hurt(me().damageSources().genericKill(), 100000);
+                var list = me().serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, me().getBoundingBox().inflate(30), m -> m.getTags().contains("lh_guard"));
+                System.out.println("SHOT TRIAL guards " + list.size());
+                list.forEach(m -> m.discard());
             });
-            then(60, () -> {});
-            look(2, 0, 25);
-            shot(20, n + "7_won");
-            note(() -> "after win: chest " + me().serverLevel().getBlockState(new net.minecraft.core.BlockPos(0, 61, 118)) + " persisted " + me().getPersistentData().getCompound("PlayerPersisted"));
         }
+        then(45, () -> {});
+        note(() -> "guard done: " + bars(89));
+        command(2, "gamemode creative");
+        command(2, "horizon volcano boss");
+        fly("w0_start", .5, 68, 112.5, 0, 0, 20);
+        then(5, () -> {});
+        then(2, () -> me().serverLevel().getServer().execute(() -> {}));
+        tp(2, .5, 61, 115.5); then(20, () -> {});
+        note(() -> "bosses (creative) " + bosses().size());
+        command(2, "gamemode survival"); tp(2, .5, 61, 116.5); then(10, () -> {});
+        command(2, "gamemode creative");
+        fly("w1_idle", .5, 70, 108.5, 0, 5, 40);
+        act(1, .5, 116.5);
+        fly("w2_slam", 14.5, 66, 112.5, 60, 8, 50);
+        command(2, "horizon desert hall");
+        then(200, () -> {});
+        note(() -> "d " + bars(37) + " " + bars(64) + " " + bars(89));
+        command(2, "gamemode survival");
+        command(2, "effect give @s minecraft:resistance 600 4");
+        tp(2, .5, 61, 28.5); then(10, () -> {});
+        for (int i = 0; i < 4; i++) {
+            int x = -6 + i * 4, turns = ((new int[]{2, 0, 3, 1})[i] - i + 4) % 4;
+            for (int k = 0; k < turns; k++) click(x, 62, 31);
+        }
+        then(10, () -> {});
+        note(() -> "pillars solved: " + bars(37));
+        for (int[] s : new int[][]{{-9, 42}, {9, 45}, {-9, 53}, {9, 60}, {0, 56}}) { tp(2, s[0] + .5, 61, s[1] - .5); click(s[0], 61, s[1]); }
+        then(10, () -> {});
+        note(() -> "lamps: " + bars(64));
+        command(2, "gamemode creative");
+        command(2, "horizon desert boss");
+        then(20, () -> {});
+        command(2, "gamemode survival"); tp(2, .5, 61, 116.5); then(10, () -> {});
+        command(2, "gamemode creative");
+        fly("s1_idle", 13.5, 68, 120.5, 50, 22, 40);
+        act(5, .5, 130.5 - 12);
+        fly("s2_stab", 18.5, 66, 128.5, 90, 14, 20);
+        command(2, "gamemode survival"); command(2, "effect give @s minecraft:resistance 600 4");
+        tp(2, .5, 61, 144.5); then(5, () -> {});
+        then(2, () -> bosses().get(0).setPos(.5, 61, 139.5));
+        then(10, () -> {});
+        note(() -> "mirror: act=" + bosses().get(0).getEntityData() + " plate " + me().serverLevel().getBlockState(at(0, 60, 144)));
+        command(2, "gamemode creative");
+        fly("s3_stun", 14.5, 68, 134.5, 60, 20, 15);
+        tp(2, .5, 90, -39.5); then(5, () -> {});
+        then(2, () -> me().getAbilities().flying = false);
+        command(2, "gamemode survival");
+        then(40, () -> {});
+        then(2, () -> Minecraft.getInstance().options.keyShift.setDown(true));
+        then(40, () -> {});
+        then(2, () -> Minecraft.getInstance().options.keyShift.setDown(false));
+        note(() -> "home: " + me().level().dimension().location().getPath());
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
