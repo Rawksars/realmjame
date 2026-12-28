@@ -236,6 +236,20 @@ public class JrSmoke {
         look(2, 0, -12);
         shot(30, "d_colossi");
         server(2, p -> cmd(p, "worldevent stop"));
+        server(5, p -> { cmd(p, "worldevent stop"); cmd(p, "gamemode survival"); cmd(p, "time set noon"); });
+        then(40, () -> Minecraft.getInstance().setScreen(new InventoryScreen(Minecraft.getInstance().player)));
+        shot(20, "h0_inventory");
+        then(2, () -> Minecraft.getInstance().setScreen(new GuideScreen(null)));
+        shot(15, "h1_start");
+        Object[][] pages = {{4, 0, "", "h2_golems"}, {11, 3, "", "h3_creatures"}, {13, 12, "", "h4_events"}, {0, 0, "ruby", "h5_search"}, {6, 0, "", "h6_gems"}, {9, 2, "", "h7_vault"}};
+        for (Object[] pg : pages) {
+            then(3, () -> ((GuideScreen) Minecraft.getInstance().screen).show((Integer) pg[0], (Integer) pg[1], (String) pg[2]));
+            shot(10, (String) pg[3]);
+        }
+        then(2, () -> {
+            System.out.println("SHOT GUIDE entries=" + Guide.entries().size());
+            Minecraft.getInstance().setScreen(null);
+        });
         server(5, p -> System.out.println("SHOT DONE hp=" + p.getHealth() + " deadOrAlive=" + p.isAlive()));
     }
 
