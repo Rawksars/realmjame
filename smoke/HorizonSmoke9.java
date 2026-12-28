@@ -132,43 +132,26 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative");
-        command(2, "difficulty normal");
-        command(2, "gamerule doMobSpawning false");
-        command(2, "horizon forea");
-        then(200, () -> {});
+        command(2, "time set day");
+        command(2, "tp @s 0 201 0");
+        server(2, sp -> {
+            for (int i = -3; i <= 3; i++) for (int k = -6; k <= 3; k++) sp.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
+        });
+        command(2, "tp @s 0 201 0");
+        then(60, () -> {});
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        command(2, "tp @s 30 125 30");
-        look(2, 40, -35);
-        then(140, () -> {});
-        shot(2, "f1_sky");
-        look(2, 130, 5);
-        shot(40, "f2_forest");
-        command(2, "tp @s 150.5 61 -22.5");
-        look(2, 180, 5);
-        then(160, () -> {});
-        server(2, sp -> System.out.println("SHOT TRIAL at " + sp.blockPosition() + " bloom " + sp.serverLevel().getBlockState(new net.minecraft.core.BlockPos(150, 61, -146))));
-        command(2, "tp @s 150.5 63 -22.5");
-        shot(60, "f3_room");
-        // in the arena, to the side of where it comes down
-        command(2, "tp @s 150.5 62 -52.5");
-        then(100, () -> {});
-        command(2, "gamemode survival");
-        command(2, "effect give @s minecraft:resistance 999 4 true");
-        command(2, "effect give @s minecraft:regeneration 999 4 true");
-        command(2, "tp @s 150.5 61 -62.5");
-        look(2, 0, -14);
-        shot(45, "r1_falling");
-        shot(20, "r2_falling");
-        shot(14, "r3_landing");
-        shot(40, "r4_up");
-        for (int i = 0; i < 9; i++) {
-            then(30, () -> {});
-            server(2, sp -> {
-                for (var r : sp.serverLevel().getEntitiesOfClass(com.james.horizon.RotTree.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(70)))
-                    System.out.println("SHOT TRIAL tree at " + r.blockPosition() + " hp " + r.getHealth() + " me " + sp.blockPosition() + " hp " + sp.getHealth());
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        for (String set : new String[]{"astralith", "voidiron", "bloodstone", "nexium"}) {
+            then(5, () -> {
+                var c = Minecraft.getInstance().player;
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
             });
-            shot(2, "r5_fight" + i);
+            // the front camera looks back at us, so turning us round shows the back
+            look(2, 180, 8);
+            shot(30, "k_" + set);
         }
     }
 
