@@ -296,6 +296,16 @@ public class HorizonSmoke5 {
         });
     }
 
+    private static void movie(String name, String which, int[] ats) {
+        command(20, "horizon cine " + which);
+        int last = 0;
+        for (int i = 0; i < ats.length; i++) {
+            shot(Math.max(1, ats[i] - last), name + "_" + ats[i]);
+            last = ats[i];
+        }
+        waitFor(() -> !Cine.showing());
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "horizon auto off");
@@ -303,37 +313,41 @@ public class HorizonSmoke5 {
         command(2, "gamemode creative");
         server(5, p -> { State s = State.of(p.server); s.fused = true; s.chapter = 1; s.wakeAt = p.serverLevel().getGameTime() - 5000; s.setDirty(); cmd(p, "horizon corrupted"); });
         then(60, () -> {});
-        // a cow kept under its left foot until it is stepped on
-        for (int i = 0; i < 60; i++) {
-            int n = i;
-            server(5, p -> {
-                State s = State.of(p.server);
-                Gait g = Gait.at(p.serverLevel().getGameTime(), s.chapter, s.wakeAt, s.wakeX, s.wakeZ);
-                Vec3 foot = g.world(g.posed(TitanShape.LEG_L, -68, 0, 26)).add(0, 14, 0);
-                if (n == 0) {
-                    p.teleportTo(p.serverLevel(), foot.x + 60, 120, foot.z, 0, 0);
-                    p.getAbilities().flying = true;
-                    var cow = net.minecraft.world.entity.EntityType.COW.spawn(p.serverLevel(), net.minecraft.core.BlockPos.containing(foot), net.minecraft.world.entity.MobSpawnType.COMMAND);
-                    cow.setNoAi(true);
-                    cow.addTag("victim");
-                }
-                for (var c : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.Cow.class, p.getBoundingBox().inflate(300))) {
-                    if (!c.getTags().contains("victim")) continue;
-                    if (n % 10 == 9) say("cow hp=" + c.getHealth() + " lift=" + (int) g.lift(TitanShape.LEG_L));
-                    c.teleportTo(foot.x, foot.y, foot.z);
-                }
-            });
-        }
+        standOff(20, 620, 260, 330, -8, true);
+        shot(120, "a_titan_front");
+        standOff(10, 420, -330, 420, -12, false);
+        shot(80, "a_titan_back");
         command(5, "gamemode survival");
         command(5, "horizon titan climb");
         waitFor(() -> Climb.holding);
-        then(2, () -> auto = true);
-        waitFor(() -> Climb.h > 320 || !Climb.holding);
-        stop(1);
-        command(1, "effect give @s minecraft:instant_health 1 4");
-        then(20, () -> { var o = Minecraft.getInstance().options; o.keyShift.setDown(true); o.keyJump.setDown(true); });
-        then(8, () -> { var o = Minecraft.getInstance().options; o.keyShift.setDown(false); o.keyJump.setDown(false); });
-        for (int i = 0; i < 9; i++) pos(100, "falling" + i);
+        then(100, () -> say("song playing=" + Score.playing()));
+        shot(5, "b_climb");
+        pos(2, "before_shudder");
+        // cling without sneaking: the shudder throws us, and we should catch the wall again
+        waitFor(() -> !Climb.holding);
+        pos(1, "thrown");
+        for (int i = 0; i < 6; i++) pos(20, "after" + i);
+        then(1, () -> say("song playing=" + Score.playing()));
+        command(5, "gamemode creative");
+        command(10, "horizon titan crown");
+        then(100, () -> {});
+        gui(true);
+        movie("c_grab", "grab", new int[]{45, 80, 110, 140, 165, 195, 222, 250});
+        command(5, "horizon titan inside");
+        then(200, () -> {});
+        command(1, "tp @s 2400.5 112 42.5 180 -6");
+        look(2, 180, -6);
+        shot(60, "d_inside_1");
+        shot(33, "d_inside_2");
+        look(2, 120, 4);
+        shot(40, "d_inside_3");
+        movie("e_end", "end", new int[]{40, 120, 210, 262, 290, 350, 430, 490, 560, 640});
+        command(5, "horizon titan husk");
+        then(200, () -> {});
+        look(2, 0, -8);
+        shot(40, "f_husk_1");
+        look(2, 60, -30);
+        shot(40, "f_husk_2");
     }
 
     private static void wear0(ServerPlayer p, String m) {
