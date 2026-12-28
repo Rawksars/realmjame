@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{pkg: horizon, zip: lasthorizon-13.0.0.zip, harness: HorizonSmoke5}]
+        include: [{pkg: realm, zip: jamesrealm-0.19.zip, harness: JrSmoke}]
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick

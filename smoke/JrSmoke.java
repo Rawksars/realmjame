@@ -125,132 +125,118 @@ public class JrSmoke {
         });
     }
 
-    private static void build() {
-        server(20, p -> {
-            cmd(p, "gamerule doDaylightCycle false");
-            cmd(p, "gamerule doMobSpawning false");
-            cmd(p, "worldevent auto off");
-            cmd(p, "time set noon");
-            cmd(p, "weather clear");
-            cmd(p, "tp @s 0.5 100 0.5");
-        });
-        server(60, p -> {
-            var level = p.serverLevel();
-            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0);
-            cmd(p, "fill -24 " + (y - 1) + " -24 24 " + (y - 1) + " 24 grass_block");
-            cmd(p, "fill -24 " + y + " -24 24 " + (y + 20) + " 24 air");
-            p.teleportTo(level, .5, y, .5, 0, 15);
-            ix = .5; iy = y; iz = .5;
-        });
-        server(20, p -> {
-            var stack = GolemCore.of("cobblestone", 1);
-            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
-            var at = net.minecraft.core.BlockPos.containing(ix, iy - 1, iz + 4);
-            stack.useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND,
-                    new net.minecraft.world.phys.BlockHitResult(at.getCenter().add(.4, .5, -.4), net.minecraft.core.Direction.UP, at, false)));
-        });
-        look(2, 0, 20);
-        golems("placed");
-        shot(40, "g1_golem");
-        server(5, p -> p.teleportTo(p.serverLevel(), ix, iy, iz + 4, 0, 40)); // stand right in it
-        golems("stood_in");
-        then(40, () -> {});
-        golems("after");
-        server(2, p -> System.out.println("SHOT PLAYERAT " + p.position()));
-        server(5, p -> p.teleportTo(p.serverLevel(), ix, iy, iz, 0, 0));
-        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start meteor_shower"); });
-        look(2, -90, -32);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s00_meteor_shower");
-        then(1, () -> System.out.println("SHOT FPS meteor_shower " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start sky_split"); });
-        look(2, -90, -48);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(260, "s01_sky_split");
-        then(1, () -> System.out.println("SHOT FPS sky_split " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start blood_moon"); });
-        look(2, -73, -33);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s02_blood_moon");
-        then(1, () -> System.out.println("SHOT FPS blood_moon " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start aurora"); });
-        look(2, 0, -28);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s03_aurora");
-        then(1, () -> System.out.println("SHOT FPS aurora " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start eclipse"); });
-        look(2, -73, -42);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s04_eclipse");
-        then(1, () -> System.out.println("SHOT FPS eclipse " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start great_comet"); });
-        look(2, -105, -36);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s05_great_comet");
-        then(1, () -> System.out.println("SHOT FPS great_comet " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 18000"); cmd(p, "worldevent start galaxy_night"); });
-        look(2, 30, -42);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s06_galaxy_night");
-        then(1, () -> System.out.println("SHOT FPS galaxy_night " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 13500"); cmd(p, "worldevent start sky_lanterns"); });
-        look(2, 0, -12);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s07_sky_lanterns");
-        then(1, () -> System.out.println("SHOT FPS sky_lanterns " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start sky_whales"); });
-        look(2, -90, -30);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s08_sky_whales");
-        then(1, () -> System.out.println("SHOT FPS sky_whales " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "time set 6000"); cmd(p, "worldevent start prism_sky"); });
-        look(2, -6, -28);
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        shot(170, "s09_prism_sky");
-        then(1, () -> System.out.println("SHOT FPS prism_sky " + Minecraft.getInstance().getFps()));
-        server(2, p -> cmd(p, "worldevent stop"));
-        then(80, () -> Minecraft.getInstance().options.hideGui = false);
-        server(5, p -> { cmd(p, "time set noon"); cmd(p, "gamemode survival"); cmd(p, "difficulty normal");
-            cmd(p, "effect give @s resistance 6000 3 true"); cmd(p, "effect give @s regeneration 6000 3 true"); });
-        look(5, 0, 10);
-        server(5, p -> cmd(p, "worldevent start colossi"));
-        then(150, () -> {});
-        server(2, p -> {
-            var g = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48), x -> x.getPersistentData().getString("jr_event").equals("colossi"));
-            if (!g.isEmpty()) {
-                var m = g.get(0);
-                m.setNoAi(true);
-                m.teleportTo(p.getX(), p.getY(), p.getZ() + 11);
-                m.setYRot(180); m.yBodyRot = m.yHeadRot = 180;
+    private static void command(int delay, String c) { server(delay, p -> cmd(p, c)); }
+
+    private static void set(int x, int y, int z, String state) { command(1, "setblock " + x + " " + y + " " + z + " " + state); }
+
+    private static void items(int delay, String label) {
+        server(delay, p -> {
+            StringBuilder s = new StringBuilder();
+            for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(-20, 140, -20, 30, 170, 30)))
+                s.append(e.getItem().getCount()).append('x').append(e.getItem().getItem()).append('@').append(e.blockPosition().toShortString()).append("; ");
+            StringBuilder on = new StringBuilder();
+            for (var q : BlockPos.betweenClosed(-12, 150, -6, 16, 153, 12)) {
+                var st = p.serverLevel().getBlockState(q);
+                if (st.getBlock() instanceof Machines.Machine) on.append(st.getBlock().getDescriptionId().replace("block.jamesrealm.", ""))
+                        .append(st.getValue(Machines.POWERED) ? "+" : "-").append(q.getX()).append(',').append(q.getZ()).append(' ');
             }
+            System.out.println("SHOT STATE " + label + " items: " + s);
+            System.out.println("SHOT STATE " + label + " power: " + on);
         });
-        look(2, 0, -12);
-        shot(30, "d_colossi");
-        server(2, p -> cmd(p, "worldevent stop"));
-        server(5, p -> { cmd(p, "worldevent stop"); cmd(p, "gamemode survival"); cmd(p, "time set noon"); });
-        then(40, () -> Minecraft.getInstance().setScreen(new InventoryScreen(Minecraft.getInstance().player)));
-        shot(20, "h0_inventory");
-        then(2, () -> Minecraft.getInstance().setScreen(new GuideScreen(null)));
-        shot(15, "h1_start");
-        Object[][] pages = {{4, 0, "", "h2_golems"}, {11, 3, "", "h3_creatures"}, {13, 12, "", "h4_events"}, {0, 0, "ruby", "h5_search"}, {6, 0, "", "h6_gems"}, {9, 2, "", "h7_vault"}};
-        for (Object[] pg : pages) {
-            then(3, () -> ((GuideScreen) Minecraft.getInstance().screen).show((Integer) pg[0], (Integer) pg[1], (String) pg[2]));
-            shot(10, (String) pg[3]);
-        }
-        then(2, () -> {
-            System.out.println("SHOT GUIDE entries=" + Guide.entries().size());
-            Minecraft.getInstance().setScreen(null);
+    }
+
+    private static void drop(int delay, double x, double y, double z, String item, int n) {
+        command(delay, "summon minecraft:item " + x + " " + y + " " + z + " {Item:{id:\"" + item + "\",count:" + n + "},Motion:[0.0,0.0,0.0]}");
+    }
+
+    private static void build() {
+        command(20, "gamerule doMobSpawning false");
+        command(2, "gamerule doDaylightCycle false");
+        command(2, "time set 6000");
+        command(5, "gamemode creative");
+        command(5, "tp @s 2 156 14 180 30");
+        command(40, "fill -12 149 -6 16 149 12 minecraft:smooth_stone");
+        // line one: a mana engine drives shafts, gears, a belt, a press and a second belt
+        set(-8, 150, 0, "jamesrealm:mana_engine{charge:60000}");
+        set(-7, 150, 0, "jamesrealm:shaft[axis=x]");
+        set(-6, 150, 0, "jamesrealm:shaft[axis=x]");
+        set(-5, 150, 0, "jamesrealm:gear[axis=z]");
+        set(-4, 150, 0, "jamesrealm:gear[axis=z]");
+        set(-3, 150, 0, "jamesrealm:conveyor[facing=east]");
+        set(-2, 150, 0, "jamesrealm:conveyor[facing=east]");
+        set(-1, 150, 0, "jamesrealm:press[facing=east]");
+        set(0, 150, 0, "jamesrealm:conveyor[facing=east]");
+        set(1, 150, 0, "jamesrealm:conveyor[facing=east]");
+        set(2, 150, 0, "minecraft:smooth_stone_slab");
+        // a fire press on its own engine
+        set(6, 150, 0, "jamesrealm:mana_engine{charge:60000}");
+        set(7, 150, 0, "jamesrealm:press[facing=south]{charge:32}");
+        // water wheel turning a gear and shaft
+        set(-6, 149, 6, "minecraft:water");
+        set(-6, 150, 6, "jamesrealm:water_wheel[axis=z]");
+        set(-5, 150, 6, "jamesrealm:shaft[axis=x]");
+        set(-4, 150, 6, "jamesrealm:gear[axis=x]");
+        // crank, not yet wound, and a shaft facing the wrong way
+        set(2, 150, 6, "jamesrealm:shaft[axis=x]");
+        set(1, 150, 6, "jamesrealm:hand_crank[facing=west]");
+        set(5, 150, 6, "jamesrealm:mana_engine{charge:60000}");
+        set(6, 150, 6, "jamesrealm:shaft[axis=z]");
+        then(40, () -> {});
+        items(1, "idle");
+        drop(5, -2.5, 150.6, .5, "minecraft:iron_ingot", 3);
+        drop(5, 7.5, 150.6, .5, "minecraft:raw_iron", 3);
+        look(5, 180, 34);
+        command(2, "tp @s -2 154 7 180 32");
+        shot(40, "m0_line");
+        shot(8, "m1_line");
+        items(40, "working");
+        then(100, () -> {});
+        items(1, "done");
+        command(5, "tp @s -5 153 11 180 24");
+        look(2, 180, 22);
+        shot(30, "m2_wheel");
+        command(5, "tp @s 4 153 4 180 40");
+        look(2, 180, 40);
+        shot(30, "m3_close");
+        // wind the crank
+        server(5, p -> {
+            var pos = new BlockPos(1, 150, 6);
+            p.serverLevel().getBlockState(pos).useWithoutItem(p.serverLevel(), p,
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.WEST, pos, false));
         });
-        server(5, p -> System.out.println("SHOT DONE hp=" + p.getHealth() + " deadOrAlive=" + p.isAlive()));
+        items(10, "cranked");
+        items(90, "unwound");
+        // what gets made at a table, and whether the ore is in the ground
+        server(5, p -> {
+            var level = p.serverLevel();
+            for (String n : new String[]{"shaft", "gear", "hand_crank", "water_wheel", "conveyor", "press", "mana_engine"})
+                System.out.println("SHOT STATE recipe " + n + " " + level.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("jamesrealm", n)).isPresent());
+            int mana = 0, fire = 0;
+            for (int cx = 2; cx < 6; cx++)
+                for (int cz = 2; cz < 6; cz++) {
+                    var chunk = level.getChunk(cx, cz);
+                    for (var q : BlockPos.betweenClosed(cx * 16, -60, cz * 16, cx * 16 + 15, 45, cz * 16 + 15)) {
+                        var st = chunk.getBlockState(q);
+                        if (st.is(Machines.MANA_ORE.get())) mana++;
+                        if (st.is(Machines.FIRE_ORE.get())) fire++;
+                    }
+                }
+            System.out.println("SHOT STATE ore mana=" + mana + " fire=" + fire);
+        });
+        command(5, "gamemode survival");
+        command(2, "clear @s");
+        command(2, "give @s jamesrealm:shaft 6");
+        command(2, "give @s jamesrealm:gear 4");
+        command(2, "give @s jamesrealm:water_wheel");
+        command(2, "give @s jamesrealm:press");
+        command(2, "give @s jamesrealm:conveyor");
+        command(2, "give @s jamesrealm:hand_crank");
+        command(2, "give @s jamesrealm:mana_engine");
+        command(2, "give @s jamesrealm:mana_crystal");
+        command(2, "give @s jamesrealm:fire_crystal");
+        then(10, () -> Minecraft.getInstance().setScreen(new InventoryScreen(Minecraft.getInstance().player)));
+        shot(20, "m4_items");
+        then(5, () -> Minecraft.getInstance().setScreen(null));
     }
 
     @SubscribeEvent
