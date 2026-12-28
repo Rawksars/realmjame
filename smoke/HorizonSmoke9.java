@@ -174,6 +174,14 @@ public class HorizonSmoke9 {
                 sp.inventoryMenu.broadcastChanges();
                 System.out.println("SHOT TRIAL wearing " + sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD));
             });
+            then(20, () -> {
+                var c = Minecraft.getInstance().player;
+                System.out.println("SHOT TRIAL client had " + c.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD));
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
+                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
+            });
             then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
             look(2, 0, 5);
             shot(30, "h_" + set + "_front");
