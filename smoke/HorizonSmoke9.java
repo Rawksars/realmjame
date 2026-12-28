@@ -208,11 +208,15 @@ public class HorizonSmoke9 {
                 sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, bow);
                 sp.getInventory().setItem(8, stack("minecraft:arrow"));
                 if (which.equals("caldera_fang")) bow.getItem().use(sp.level(), sp, net.minecraft.world.InteractionHand.MAIN_HAND);
-                else bow.getItem().releaseUsing(bow, sp.level(), sp, bow.getUseDuration(sp) - 25);
+                else {
+                    bow.getItem().releaseUsing(bow, sp.level(), sp, bow.getUseDuration(sp) - 25);
+                    for (var ar : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(20)))
+                        System.out.println("SHOT TRIAL arrow " + ar.position() + " v " + ar.getDeltaMovement() + " sun " + ar.getPersistentData().getBoolean("lh_sun") + " held " + sp.getMainHandItem() + " game " + sp.gameMode.getGameModeForPlayer());
+                }
             });
             server(30, sp -> {
                 for (var h : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, new net.minecraft.world.phys.AABB(sp.blockPosition()).inflate(20)))
-                    System.out.println("SHOT TRIAL " + which + " husk hp " + h.getHealth());
+                    System.out.println("SHOT TRIAL " + which + " husk hp " + h.getHealth() + "/" + h.getMaxHealth() + " at " + h.position() + " glow " + h.hasGlowingTag() + h.getActiveEffects());
             });
         }
     }
