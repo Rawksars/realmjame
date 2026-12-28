@@ -423,7 +423,7 @@ public class HorizonSmoke5 {
             aim = true; yaw = face; pitch = -2;
         });
         shot(80, "f_cyclone_far");
-        for (String[] view : new String[][]{{"430", "f_cyclone_near"}, {"225", "f_cyclone_wall"}, {"100", "f_cyclone_eye"}}) {
+        for (String[] view : new String[][]{{"660", "f_cyclone_near"}, {"345", "f_cyclone_wall"}, {"150", "f_cyclone_eye"}}) {
             server(5, p -> {
                 Vec3 c = SkyWorld.cyclone(p.serverLevel().getGameTime(), -10_000_000);
                 Vec3 to = new Vec3(c.x, 0, c.z).normalize();
