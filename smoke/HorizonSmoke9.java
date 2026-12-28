@@ -164,35 +164,6 @@ public class HorizonSmoke9 {
         command(2, "tp @s 138.5 74 -131.5"); look(2, -50, 25); shot(30, "x_room2");
     }
 
-    private static net.minecraft.world.item.ItemStack stack(String id) {
-        return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id)));
-    }
-
-    private static void build() {
-        command(2, "gamemode creative");
-        command(2, "time set day");
-        command(2, "tp @s 0 201 0");
-        server(2, sp -> {
-            for (int i = -3; i <= 3; i++) for (int k = -6; k <= 3; k++) sp.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(i, 200, k), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
-        });
-        command(2, "tp @s 0 201 0");
-        then(60, () -> {});
-        then(2, () -> Minecraft.getInstance().options.hideGui = true);
-        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-        for (String set : new String[]{"astralith", "voidiron", "bloodstone", "nexium"}) {
-            then(5, () -> {
-                var c = Minecraft.getInstance().player;
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
-                c.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
-            });
-            // the front camera looks back at us, so turning us round shows the back
-            look(2, 180, 8);
-            shot(30, "k_" + set);
-        }
-    }
-
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
     @SubscribeEvent
