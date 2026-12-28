@@ -18,14 +18,14 @@ jobs:
         with:
           gradle-version: '8.14'
       - run: |
-          for z in lasthorizon-15.0.0; do
+          for z in jamesrealm-0.20.1; do
             unzip -o $z.zip -d $z
             (cd $z && gradle build --no-daemon)
           done
       - name: Save the jars to the branch
         run: |
           mkdir -p dist
-          cp lasthorizon-15.0.0/build/libs/*.jar dist/
+          cp jamesrealm-0.20.1/build/libs/*.jar dist/
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add dist
