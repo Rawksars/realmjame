@@ -113,9 +113,7 @@ public class HorizonSmoke8 {
         shot(70, name);
     }
 
-    private static void note(java.util.function.Supplier<String> s) { then(2, () -> System.out.println("TRIAL " + s.get())); }
 
-    private static ServerPlayer me() { return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0); }
 
     private static net.minecraft.core.BlockPos at(int x, int y, int z) { return new net.minecraft.core.BlockPos(x, y, z); }
 
