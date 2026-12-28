@@ -165,7 +165,15 @@ public class HorizonSmoke9 {
         String[][] slots = {{"head", "helmet"}, {"chest", "chestplate"}, {"legs", "leggings"}, {"feet", "boots"}};
         then(2, () -> Minecraft.getInstance().options.hideGui = true);
         for (String set : new String[]{"astralith", "voidiron", "bloodstone", "nexium"}) {
-            for (String[] sl : slots) command(3, "item replace entity @s armor." + sl[0] + " with lasthorizon:" + set + "_" + sl[1]);
+            server(3, sp -> {
+                var eq = net.minecraft.world.entity.EquipmentSlot.class;
+                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, stack("lasthorizon:" + set + "_helmet"));
+                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, stack("lasthorizon:" + set + "_chestplate"));
+                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, stack("lasthorizon:" + set + "_leggings"));
+                sp.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, stack("lasthorizon:" + set + "_boots"));
+                sp.inventoryMenu.broadcastChanges();
+                System.out.println("SHOT TRIAL wearing " + sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD));
+            });
             then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
             look(2, 0, 5);
             shot(30, "h_" + set + "_front");
