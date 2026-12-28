@@ -319,7 +319,7 @@ public class HorizonSmoke5 {
         server(delay, p -> {
             int mobs = 0, frozen = 0;
             for (var e : p.serverLevel().getEntities().getAll())
-                if (e instanceof net.minecraft.world.entity.Mob m && m.isAlive()) { mobs++; if (m.isNoAi()) frozen++; }
+                if (e instanceof net.minecraft.world.entity.Mob m && m.isAlive()) { mobs++; if (m.isNoAi()) frozen++; else if (label.equals("intro")) System.out.println("SHOT MOB " + m.getType().toShortString() + " " + m.blockPosition().toShortString()); }
             System.out.println("SHOT STATE " + label + " mobs=" + mobs + " frozen=" + frozen + " hp=" + p.getHealth() + " at=" + p.blockPosition().toShortString()
                     + " cam=" + Minecraft.getInstance().getCameraEntity().getType().toShortString() + " fps=" + Minecraft.getInstance().getFps());
         });
@@ -363,6 +363,11 @@ public class HorizonSmoke5 {
         shot(20, "h1_side");
         look(2, 0, -30);
         shot(20, "h2_up");
+        server(2, p -> p.teleportTo(p.serverLevel(), .5, TitanShape.CROWN + 2, -39.5, 180, 30));
+        look(2, 180, 32);
+        shot(40, "h3_edge");
+        server(2, p -> p.teleportTo(p.serverLevel(), .5, TitanShape.CROWN + 2, -20.5, 180, 0));
+        look(2, 180, -6);
         // the blast: wait for it to start, then look along it
         server(1, p -> cmd(p, "gamemode survival"));
         server(1, p -> { p.setInvulnerable(true); });
