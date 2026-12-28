@@ -219,6 +219,25 @@ public class JrSmoke {
         });
     }
 
+    private static void tie(int delay, int ax, int az, int bx, int bz) {
+        server(delay, p -> System.out.println("SHOT STATE tie " + ax + "," + az + "-" + bx + "," + bz + " " + Weave.tie(p.serverLevel(), new BlockPos(ax, 150, az), new BlockPos(bx, 150, bz))));
+    }
+
+    private static void weave(int delay, String label) {
+        server(delay, p -> {
+            var l = p.serverLevel();
+            var s = new StringBuilder("SHOT STATE " + label);
+            for (var q : BlockPos.betweenClosed(20, 150, 14, 34, 150, 30))
+                if (l.getBlockEntity(q) instanceof Machines.Part part)
+                    s.append(" | ").append(l.getBlockState(q).getBlock().getDescriptionId().replace("block.jamesrealm.", "")).append(' ').append(q.getX()).append(',').append(q.getZ())
+                            .append(" m=").append(part.magic).append(" st=").append(part.strain).append(' ').append(part.demand).append('/').append(part.supply).append(" links=").append(part.links.size())
+                            .append(part.held.isEmpty() ? "" : " held=" + part.held + part.held.getTagEnchantments().keySet().stream().map(h -> h.getRegisteredName()).toList());
+            if (l.getBlockEntity(new BlockPos(28, 150, 26)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c) s.append(" | chest=").append(c.getItem(0));
+            s.append(" | items=").append(l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(18, 149, 12, 40, 156, 34)).stream().map(e -> e.getItem().toString()).toList());
+            System.out.println(s);
+        });
+    }
+
     private static void build() {
         command(20, "gamerule doMobSpawning false");
         command(2, "gamerule doDaylightCycle false");
@@ -274,6 +293,111 @@ public class JrSmoke {
         command(2, "tp @s 11 153 19 215 25");
         look(2, 215, 25);
         shot(30, "a2_coil");
+        // ---- the weave ----
+        command(2, "kill @e[type=item]");
+        command(2, "fill 20 150 14 34 150 30 minecraft:air");
+        set(22, 150, 18, "jamesrealm:mana_well{charge:60000,aspect:0}");
+        set(22, 150, 22, "jamesrealm:mana_well{charge:60000,aspect:1}");
+        set(26, 150, 20, "jamesrealm:mana_prism");
+        set(30, 150, 18, "jamesrealm:arcane_hammer[facing=east]");
+        set(30, 150, 23, "jamesrealm:infusion_altar");
+        set(27, 150, 26, "jamesrealm:spirit_hands[facing=east]");
+        set(26, 150, 26, "minecraft:chest{Items:[{Slot:0b,id:\"minecraft:cobblestone\",count:5}]}");
+        set(28, 150, 26, "minecraft:chest");
+        tie(5, 22, 18, 26, 20);
+        tie(1, 22, 22, 26, 20);
+        tie(1, 26, 20, 30, 18);
+        tie(1, 26, 20, 30, 23);
+        tie(1, 26, 20, 27, 26);
+        server(2, p -> {
+            var pos = new BlockPos(30, 150, 23);
+            var part = (Machines.Part) p.serverLevel().getBlockEntity(pos);
+            part.held = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+            part.sync();
+        });
+        drop(20, 30.5, 150.6, 18.5, "minecraft:raw_iron", 4);
+        look(2, 180, 30);
+        command(2, "tp @s 26 154 33 180 24");
+        look(2, 180, 24);
+        shot(30, "w0_weave");
+        shot(10, "w1_weave");
+        command(2, "tp @s 33 153 28 140 30");
+        look(2, 140, 30);
+        shot(10, "w2_close");
+        then(100, () -> {});
+        weave(1, "weave");
+        // too little: a third heavy drinker on one well
+        set(22, 150, 22, "minecraft:air");
+        set(34, 150, 23, "jamesrealm:infusion_altar");
+        set(34, 150, 18, "jamesrealm:arcane_hammer");
+        tie(5, 30, 23, 34, 23);
+        tie(1, 30, 18, 34, 18);
+        weave(40, "overdrawn");
+        shot(2, "w3_over");
+        then(360, () -> {});
+        weave(1, "after_snap");
+        // too much
+        for (int i = 0; i < 4; i++) set(20, 150, 14 + i * 2, "jamesrealm:mana_well{charge:60000,aspect:0}");
+        for (int i = 0; i < 4; i++) tie(2, 20, 14 + i * 2, 22, 18);
+        weave(40, "overfed");
+        set(24, 150, 16, "jamesrealm:mana_lantern");
+        set(24, 150, 14, "jamesrealm:mana_lantern");
+        tie(5, 22, 18, 24, 16);
+        tie(1, 22, 18, 24, 14);
+        weave(40, "lanterns");
+        // a leak's moth, and a unicorn
+        command(2, "summon jamesrealm:mana_moth 26 152 20");
+        weave(30, "moth");
+        command(2, "summon jamesrealm:unicorn 18 150 30 {NoAI:1b,Rotation:[45f,0f]}");
+        command(2, "tp @s 14 152 34 225 12");
+        look(2, 225, 12);
+        shot(30, "u0_unicorn");
+        server(2, p -> {
+            var u = p.serverLevel().getEntitiesOfClass(Unicorn.class, p.getBoundingBox().inflate(20)).get(0);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHEARS));
+            u.mobInteract(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+            System.out.println("SHOT STATE sheared " + p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, u.getBoundingBox().inflate(3)).stream().map(e -> e.getItem().toString()).toList());
+        });
+        // ---- the dome, well away from the rest ----
+        command(2, "tp @s 0 156 90 0 20");
+        command(40, "fill -40 149 50 40 149 130 minecraft:smooth_stone");
+        server(5, p -> {
+            var l = p.serverLevel();
+            for (int i = -6; i <= 6; i++) for (var q : new BlockPos[]{new BlockPos(i, 150, 84), new BlockPos(i, 150, 96), new BlockPos(-6, 150, 90 + i), new BlockPos(6, 150, 90 + i)})
+                l.setBlock(q, Machines.HAIR.get().defaultBlockState(), 3);
+        });
+        set(0, 150, 84, "jamesrealm:ward_stone");
+        set(0, 150, 90, "jamesrealm:mana_well{charge:60000,aspect:0}");
+        touch(10, new BlockPos(0, 150, 84));
+        tie(2, 0, 90, 0, 84);
+        command(2, "time set 14000");
+        command(2, "summon minecraft:zombie 10 150 92 {PersistenceRequired:1b}");
+        command(2, "summon minecraft:zombie 0 150 126 {PersistenceRequired:1b}");
+        then(100, () -> {});
+        server(2, p -> {
+            var l = p.serverLevel();
+            var zs = l.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, new net.minecraft.world.phys.AABB(-60, 140, 30, 60, 180, 150));
+            var part = (Machines.Part) l.getBlockEntity(new BlockPos(0, 150, 84));
+            System.out.println("SHOT STATE dome zombiesDist=" + zs.stream().map(z -> (int) Math.sqrt(z.distanceToSqr(.5, 150, 84.5))).toList() + " shield=" + part.shield + " magic=" + part.magic);
+        });
+        touch(1, new BlockPos(0, 150, 84));
+        command(2, "gamemode creative");
+        command(2, "tp @s 0 153 100 180 -5");
+        look(2, 180, -5);
+        shot(30, "d0_inside");
+        command(2, "tp @s 45 172 125 135 18");
+        look(2, 135, 18);
+        shot(30, "d1_outside");
+        command(2, "tp @s 4 153 95 160 40");
+        look(2, 160, 40);
+        shot(20, "d2_ring");
+        server(2, p -> {
+            var l = p.serverLevel();
+            for (String n : new String[]{"thread_spool", "mana_well", "mana_prism", "mana_lantern", "arcane_hammer", "spirit_hands", "infusion_altar", "ward_stone", "unicorn_hair"})
+                System.out.println("SHOT STATE recipe " + n + " " + l.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("jamesrealm", n)).isPresent());
+        });
+        command(2, "time set 6000");
+        command(2, "kill @e[type=minecraft:zombie]");
         // a flying build: a deck with a chest, a lantern, a torch and a machine on it
         command(2, "fill 6 154 24 12 154 30 minecraft:oak_planks");
         set(7, 155, 25, "minecraft:chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:7}]}");
