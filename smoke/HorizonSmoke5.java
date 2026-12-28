@@ -326,20 +326,20 @@ public class HorizonSmoke5 {
         waitFor(() -> Climb.holding);
         pos(1, "recaught");
         for (int i = 0; i < 3; i++) pos(30, "after" + i);
+        for (int k = 0; k < 2; k++) { // and once more, from higher
+            key(2, "up", true);
+            waitFor(() -> Climb.h > 150 || !Climb.holding);
+            key(1, "up", false);
+            waitFor(() -> !Climb.holding);
+            pos(1, "thrown" + k);
+            waitFor(() -> Climb.holding);
+            pos(1, "recaught" + k);
+        }
         command(5, "gamemode creative");
-        command(10, "horizon titan crown");
-        then(100, () -> {});
-        movie("c_grab", "grab", new int[]{20, 48, 70, 110, 135, 150});
-        movie("e_end", "end", new int[]{100, 350, 500});
-        command(5, "horizon titan inside");
-        then(160, () -> {});
-        command(1, "tp @s 2400.5 112 42.5 180 -6");
-        look(2, 180, -6);
-        shot(60, "d_inside_1");
-        command(5, "horizon titan husk");
+        command(10, "horizon titan inside");
         then(200, () -> {});
-        look(2, 0, -8);
-        shot(40, "f_husk_1");
+        look(2, 180, -4);
+        shot(60, "d_inside_door");
     }
 
     private static void wear0(ServerPlayer p, String m) {
