@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-@EventBusSubscriber(modid = JamesRealm.ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT)
 public class JrSmoke {
     private static boolean started;
     private static int wait, index, t;
