@@ -132,6 +132,44 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative");
+        command(2, "difficulty normal");
+        then(2, () -> Minecraft.getInstance().options.hideGui = true);
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        command(2, "horizon volcano door"); command(2, "gamemode spectator"); then(200, () -> {});
+        command(2, "tp @s 0.5 100 -84.5"); look(2, 0, -4); shot(60, "v_door");
+        command(2, "tp @s 0.5 72 2.5"); look(2, 0, 8); shot(120, "v_hall");
+        command(2, "tp @s 12.5 78 36.5"); look(2, 150, 20); shot(10, "v_hall2");
+        command(2, "tp @s -18.5 80 47.5"); look(2, -30, 22); shot(140, "v_shaft");
+        command(2, "tp @s 0.5 64 48.5"); look(2, 0, -5); shot(20, "v_shaft2");
+        command(2, "tp @s 22.5 82 100.5"); look(2, 150, 28); shot(20, "v_shaft3");
+        command(2, "tp @s 0.5 70 109.5"); look(2, 0, 25); shot(120, "v_cross");
+        command(2, "tp @s 14.5 76 140.5"); look(2, 30, 20); shot(120, "v_keep");
+        command(2, "tp @s 0.5 65 179.5"); look(2, 0, 10); shot(60, "v_rest");
+        command(2, "tp @s 0.5 75 200.5"); look(2, 0, 10); shot(120, "v_boss");
+        command(2, "horizon volcano"); then(4, () -> {}); command(2, "tp @s 150 118 -160"); look(2, 0, 12); shot(200, "v_out");
+        command(2, "horizon desert door"); command(2, "gamemode spectator"); then(200, () -> {});
+        command(2, "tp @s 0.5 100 -84.5"); look(2, 0, -4); shot(60, "d_door");
+        command(2, "tp @s 0.5 72 2.5"); look(2, 0, 8); shot(120, "d_hall");
+        command(2, "tp @s 12.5 78 36.5"); look(2, 150, 20); shot(10, "d_hall2");
+        command(2, "tp @s -18.5 80 47.5"); look(2, -30, 22); shot(140, "d_shaft");
+        command(2, "tp @s 0.5 64 48.5"); look(2, 0, -5); shot(20, "d_shaft2");
+        command(2, "tp @s 22.5 82 100.5"); look(2, 150, 28); shot(20, "d_shaft3");
+        command(2, "tp @s 0.5 70 109.5"); look(2, 0, 25); shot(120, "d_cross");
+        command(2, "tp @s 14.5 76 140.5"); look(2, 30, 20); shot(120, "d_keep");
+        command(2, "tp @s 0.5 65 179.5"); look(2, 0, 10); shot(60, "d_rest");
+        command(2, "tp @s 0.5 75 200.5"); look(2, 0, 10); shot(120, "d_boss");
+        command(2, "horizon desert"); then(4, () -> {}); command(2, "tp @s -160 118 -150"); look(2, 0, 12); shot(200, "d_out");
+        command(2, "gamemode creative"); command(2, "horizon forea dungeon"); then(100, () -> {}); command(2, "gamemode spectator");
+        command(2, "tp @s 150.5 72 -153.5"); look(2, 0, 20); shot(60, "x_room1");
+        command(2, "tp @s 138.5 74 -131.5"); look(2, -50, 25); shot(30, "x_room2");
+    }
+
+    private static net.minecraft.world.item.ItemStack stack(String id) {
+        return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id)));
+    }
+
+    private static void build() {
+        command(2, "gamemode creative");
         command(2, "time set day");
         command(2, "tp @s 0 201 0");
         server(2, sp -> {
