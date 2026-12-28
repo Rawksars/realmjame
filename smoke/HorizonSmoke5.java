@@ -400,100 +400,30 @@ public class HorizonSmoke5 {
 
     private static void build() {
         command(20, "gamerule doMobSpawning false");
-        command(2, "gamerule doDaylightCycle false");
-        command(2, "time set 6000");
-        command(2, "horizon auto off");
-        command(5, "gamemode creative");
+        command(2, "gamemode creative");
         command(20, "horizon skylaria");
         then(200, () -> {});
-        at(2, 0, 80, 150, 180, 30);
-        shot(100, "v0_over");
-        at(2, -130, 55, -20, -100, 22);
-        shot(60, "v1_side");
-        at(2, 0, 9, 4, 180, -22);
-        shot(60, "v2_goddess");
-        at(2, 12, 8, -12, 215, 8);
-        shot(40, "v3_market");
-        at(2, -34, 8, 8, 100, 8);
-        shot(40, "v4_grove");
-        at(2, 36, 7, 6, -95, 8);
-        shot(40, "v5_mine");
-        at(2, 0, 12, 36, 0, 22);
-        shot(40, "v6_yard");
-        at(2, -40, 14, 30, 45, 28);
-        shot(40, "v7_docks");
-        at(2, 4, 2, 51, 195, 5);
-        shot(40, "v8_folk");
-        note(1, "arrived");
-        // counters
-        server(5, p -> SkylariaLife.open(p, 1));
-        shot(20, "s0_smith");
-        then(2, () -> Minecraft.getInstance().setScreen(null));
-        server(2, p -> SkylariaLife.open(p, 5));
-        shot(20, "s1_delve");
-        then(2, () -> Minecraft.getInstance().setScreen(null));
-        server(2, p -> {
-            SkylariaLife.pay(p, 200);
-            SkylariaLife.deal(p, 1, 0);
-            SkylariaLife.deal(p, 4, 0);
-            p.giveExperienceLevels(13);
-            for (int i = 0; i < 6; i++) SkylariaLife.bless(p);
-        });
-        note(30, "bought");
-        // work
-        command(5, "gamemode survival");
-        at(2, -58, 2, -10, 90, 0);
-        dig(20, -58, 3, -12, "log");
-        dig(2, -50, 0, 0, "path");
-        note(200, "worked");
-        dig(1, -58, 3, -12, "regrown");
-        // bout
-        at(2, 0, 2, 50, 0, 10);
-        server(20, p -> { p.setInvulnerable(true); SkylariaLife.deal(p, 6, 0); });
-        shot(30, "b0_bout");
-        server(2, p -> { for (var e : p.serverLevel().getEntities().getAll()) if (e instanceof net.minecraft.world.entity.Mob m && m.getPersistentData().getBoolean("lh_sprite"))
-            m.hurt(p.damageSources().playerAttack(p), 9999); });
-        note(30, "bout");
-        // the pier and the fish
-        command(2, "gamemode creative");
-        at(5, -84.5, 2, 84.5, 45, 8);
-        server(5, p -> { p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(SkyGear.ROD.get())); p.getInventory().selected = 0; });
-        server(20, p -> SkylariaLife.cast(p));
-        for (int k = 0; k < 12; k++) {
-            int n = k;
-            server(18, p -> {
-                var fish = p.serverLevel().getEntitiesOfClass(SkyFish.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(50));
-                if (!fish.isEmpty()) { System.out.println("SHOT STATE fish " + n + " kind=" + fish.get(0).kind() + " d=" + (int) fish.get(0).position().distanceTo(p.position()));
-                    if (fish.get(0).position().distanceTo(p.position()) < 10) SkylariaLife.cast(p); }
+        command(2, "tp @s " + (SkylariaMap.X - 84.5) + " " + (SkylariaMap.Y + 2) + " " + (SkylariaMap.Z + 84.5));
+        look(2, 45, 8);
+        server(40, p -> { p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(SkyGear.ROD.get())); p.getInventory().selected = 0; SkylariaLife.cast(p); });
+        for (int k = 0; k < 300; k++) {
+            server(2, p -> {
+                try {
+                    var f = SkylariaLife.class.getDeclaredField("lines");
+                    f.setAccessible(true);
+                    var line = ((java.util.Map<?, ?>) f.get(null)).get(p.getUUID());
+                    if (line == null) return;
+                    var b = line.getClass().getDeclaredField("bite");
+                    b.setAccessible(true);
+                    long bite = b.getLong(line);
+                    if (bite > 0 && p.serverLevel().getGameTime() >= bite + 2) {
+                        SkylariaLife.cast(p);
+                        System.out.println("SHOT STATE reeled inv=" + p.getInventory().items.stream().filter(q -> !q.isEmpty()).map(q -> q.getCount() + "x" + q.getItem()).toList() + " xp=" + p.experienceLevel);
+                    }
+                } catch (Exception x) { System.out.println("SHOT FAIL " + x); }
             });
-            shot(1, "f" + k + "_fish");
         }
-        note(1, "fished");
-        server(2, p -> {
-            var at = p.blockPosition().below();
-            var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
-            for (var item : new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.DIAMOND_PICKAXE, SkyGear.NOVICE_PICK.get(), SkyGear.PICKAXE.get()}) {
-                p.getInventory().setItem(8, new ItemStack(item)); p.getInventory().selected = 8;
-                System.out.println("SHOT STATE speed " + item + " " + p.getDigSpeed(stone, at));
-            }
-            p.getInventory().selected = 0;
-        });
-        // the sail
-        at(5, 0, 70, 130, 180, 15);
-        server(2, p -> { cmd(p, "gamemode survival"); p.setInvulnerable(true); p.getInventory().setItem(0, new ItemStack(SkyGear.GLIDER.get())); p.getInventory().selected = 0; });
-        see(2, CameraType.THIRD_PERSON_BACK);
-        shot(30, "g0_glide");
-        note(40, "glide");
-        see(2, CameraType.FIRST_PERSON);
-        // by night, and from where you began
-        command(2, "gamemode creative");
-        command(2, "time set 18000");
-        at(10, 30, 30, 90, 160, 18);
-        shot(60, "n0_night");
-        command(5, "time set 6000");
-        command(2, "horizon titan sky");
-        look(2, -36, -6);
-        shot(80, "n1_beacon");
+        shot(5, "c0_catch");
     }
 
     private static int waiting = -1;
