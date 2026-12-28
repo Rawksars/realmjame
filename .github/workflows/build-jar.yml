@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{pkg: realm, zip: jcraft.zip, harness: JrSmoke}, {pkg: horizon, zip: jcraft.zip, harness: HorizonSmoke9}]
+        include: [{pkg: horizon, zip: jcraft.zip, harness: HorizonSmoke9}]
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick

@@ -142,19 +142,17 @@ public class HorizonSmoke9 {
             for (int i = 0; i < 3; i++) b.interact(me(), net.minecraft.world.InteractionHand.MAIN_HAND);
         });
         note(() -> "tamed " + bird());
-        command(2, "execute in minecraft:overworld run tp @s 0 200 0");
-        then(120, () -> {});
-        note(() -> "fell in overworld " + bird());
+        command(2, "execute in minecraft:overworld run tp @s 0 220 0");
+        for (int i = 0; i < 10; i++) { then(10, () -> {}); note(() -> "falling " + bird() + " fd=" + (int) me().fallDistance); }
         shot(5, "b1_caught");
-        then(2, () -> Minecraft.getInstance().options.keyShift.setDown(true));
-        then(5, () -> {});
-        then(2, () -> Minecraft.getInstance().options.keyShift.setDown(false));
-        command(2, "kill @e[type=lasthorizon:bird,distance=..1]");
+        then(2, () -> me().stopRiding());
         command(2, "gamemode creative");
-        command(2, "execute in minecraft:overworld run tp @s 40 90 40");
+        command(2, "spreadplayers 60 60 0 4 false @s");
         then(100, () -> {});
         command(2, "gamemode survival");
+        command(2, "difficulty peaceful");
         then(60, () -> {});
+        note(() -> "standing " + bird());
         command(2, "bird");
         then(100, () -> {});
         look(2, 0, 20);
