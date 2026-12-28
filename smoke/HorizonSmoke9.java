@@ -136,7 +136,7 @@ public class HorizonSmoke9 {
         then(2, () -> com.james.horizon.FxTest.songs());
         for (String n : new String[]{"volcano", "desert"}) {
             command(2, "gamemode survival"); command(2, "effect give @s minecraft:resistance 999 4 true"); command(2, "effect give @s minecraft:regeneration 999 4 true");
-            command(2, "horizon " + n + " boss"); then(160, () -> {}); look(2, 0, 0);
+            command(2, "horizon " + n + " boss"); then(40, () -> {}); command(2, "tp @s 0.5 61 203.5"); then(110, () -> {}); look(2, 0, 0);
             shot(2, n + "_a"); then(50, () -> {}); shot(2, n + "_b");
             server(2, sp -> com.james.horizon.FxTest.nova(sp)); shot(8, n + "_flare");
             then(60, () -> {}); shot(2, n + "_c");
