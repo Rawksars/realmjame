@@ -132,17 +132,20 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(20, "gamemode creative");
+        then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = false; });
+        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(2, "difficulty peaceful");
+        command(2, "effect give @s minecraft:resistance infinite 5 true");
         command(5, "gamerule doMobSpawning false");
         command(5, "tp @s 3000 101 3009 180 0");
         server(120, com.james.realm.MagTest::floor);
-        server(100, p -> note("A " + com.james.realm.MagTest.say(p)));
+        server(100, p -> System.out.println("SHOT TRIAL " + "A " + com.james.realm.MagTest.say(p)));
         command(5, "tp @s 3009 103 3009 135 8");
         shot(220, "m-reactor-out");
         command(5, "tp @s 3000 101 3006 180 5");
         shot(40, "m-reactor-dock");
         command(5, "tp @s 3001.6 102 3002.2 145 -18");
         shot(40, "m-reactor-in");
-        command(5, "tp @s 3006.5 102 3020 125 14");
+        command(5, "tp @s 3006.5 103 3021 125 14");
         shot(60, "m-strands");
         command(5, "tp @s 3001.8 100 3017 145 -5");
         shot(40, "m-strand-near");
@@ -152,20 +155,20 @@ public class HorizonSmoke9 {
         command(5, "tp @s 3041 103 2996 60 -5");
         shot(50, "m-wild-side");
         server(5, p -> com.james.realm.MagTest.lash(p));
-        command(5, "tp @s 3006.5 102 3020 125 14");
+        command(5, "tp @s 3006.5 103 3021 125 14");
         shot(60, "m-lash");
-        server(5, p -> note("B " + com.james.realm.MagTest.say(p)));
+        server(5, p -> System.out.println("SHOT TRIAL " + "B " + com.james.realm.MagTest.say(p)));
         server(5, com.james.realm.MagTest::line);
-        server(400, p -> note("C " + com.james.realm.MagTest.lined(p) + " " + com.james.realm.MagTest.say(p)));
+        server(400, p -> System.out.println("SHOT TRIAL " + "C " + com.james.realm.MagTest.lined(p) + " " + com.james.realm.MagTest.say(p)));
         server(5, p -> { com.james.realm.MagTest.take(p, 1); com.james.realm.MagTest.hold(p, 18); });
         command(5, "tp @s 3006 102 3008 143 -4");
         shot(70, "m-reactor-loose");
         server(5, p -> com.james.realm.MagTest.hold(p, 1));
         shot(50, "m-reactor-melt");
-        server(300, p -> note("D " + com.james.realm.MagTest.say(p)));
+        server(300, p -> System.out.println("SHOT TRIAL " + "D " + com.james.realm.MagTest.say(p)));
         server(5, com.james.realm.MagTest::smash);
         shot(40, "m-reactor-ghost");
-        server(5, p -> note("E " + com.james.realm.MagTest.say(p)));
+        server(5, p -> System.out.println("SHOT TRIAL " + "E " + com.james.realm.MagTest.say(p)));
         server(5, p -> com.james.realm.MagTest.ask(p, true));
         command(5, "tp @s 3034 101 3014 180 -14");
         shot(60, "m-wild-mad");
