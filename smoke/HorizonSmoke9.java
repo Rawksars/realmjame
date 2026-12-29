@@ -134,8 +134,7 @@ public class HorizonSmoke9 {
         command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
         command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(2, "time set 13200"); command(2, "gamerule doMobSpawning false");
         command(5, "tp @s 3000 104 3000"); then(100, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true);
-        server(30, com.james.realm.MagTest.go("peak_world_engine", 3300, 3000)); command(2, "tp @s 3290.5 101 2944.5"); look(2, 180, -14); shot(1400, "w-oracle"); server(2, com.james.realm.MagTest::say); command(2, "tp @s 3300 120 2990"); look(2, 180, 22); shot(20, "w-in"); server(5, com.james.realm.MagTest::undo);
-        server(100, com.james.realm.MagTest.go("peak_reactor_sanctum", 3100, 3000)); command(2, "tp @s 3100.5 128 2998"); look(2, 180, 32); shot(300, "s"); server(5, com.james.realm.MagTest::say);
+        server(30, com.james.realm.MagTest.go("peak_world_engine", 3300, 3000)); command(2, "tp @s 3290.5 101 2944.5"); look(2, 180, -14); shot(2600, "w-oracle"); server(2, com.james.realm.MagTest::say); command(2, "tp @s 3300 126 2996"); look(2, 180, 30); shot(20, "w-in"); command(2, "tp @s 3304 102 2938.5"); look(2, 150, 14); shot(20, "w-bench");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
