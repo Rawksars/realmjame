@@ -132,12 +132,12 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); o.hideGui = true; });
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.DESERT, 300, 110, -1022, 20); }); then(180, () -> {}); look(2, 25, 8); shot(40, "s_arrive");
-        command(2, "tp @s 300 94 -1013"); server(2, sp -> com.james.horizon.EmberTest.zoo(sp)); look(2, 0, 4); shot(40, "s_zoo");
-        command(2, "tp @s 180 108 -866"); then(120, () -> {}); look(2, 5, 18); shot(40, "s_oasis"); command(2, "tp @s 159 94.2 -825.5"); look(2, 0, 4); shot(50, "s_tin");
-        command(2, "tp @s 222 104 -890"); then(60, () -> {}); look(2, -32, 14); shot(40, "s_giant"); command(2, "tp @s 60 118 -720"); then(100, () -> {}); look(2, 15, 12); shot(40, "s_city");
-        command(2, "tp @s 44 93 -660"); then(60, () -> {}); look(2, 12, 0); shot(30, "s_city2"); command(2, "tp @s -120 96 -540"); then(100, () -> {}); look(2, 20, 2); server(2, sp -> com.james.horizon.EmberTest.whale(sp)); shot(38, "s_whale");
-        command(2, "tp @s -132 104 -405"); then(100, () -> {}); look(2, -30, 0); shot(40, "s_mesa"); command(2, "tp @s -28 100 -186"); then(100, () -> {}); look(2, -15, 6); shot(40, "s_end");
+        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.DESERT, 299, 95, -1012, 0); }); then(160, () -> {}); server(2, sp -> com.james.horizon.EmberTest.bots(sp)); command(2, "tp @s 299.5 94.3 -1010"); look(2, 0, 18); shot(40, "t_bots");
+        command(2, "tp @s 299.5 94.3 -1004"); look(2, 0, 18); shot(20, "t_bots2");
+        server(2, sp -> com.james.horizon.EmberTest.top(sp, 212, -878)); then(120, () -> {}); look(2, -68, -4); shot(20, "t_giant"); server(2, sp -> com.james.horizon.EmberTest.top(sp, -78, -548)); then(120, () -> {}); look(2, 15, -14); shot(20, "t_hand");
+        server(2, sp -> com.james.horizon.EmberTest.top(sp, -22, -170)); then(120, () -> {}); look(2, -10, 2); shot(20, "t_end"); then(2, () -> com.james.horizon.EmberTest.storm((int) (2900 - net.minecraft.client.Minecraft.getInstance().level.getGameTime() % 3400))); shot(40, "t_storm"); then(2, () -> com.james.horizon.EmberTest.storm(0));
+        command(2, "gamemode survival"); command(2, "tp @s 1 94 -78"); then(100, () -> {}); look(2, 0, 10); shot(2, "h_0"); command(2, "tp @s 1 94 -72"); shot(32, "h_1"); shot(34, "h_2"); shot(24, "h_3"); shot(26, "h_4"); shot(20, "h_5"); shot(26, "h_6"); shot(40, "h_7"); then(60, () -> {}); server(2, sp -> { com.james.horizon.EmberTest.say(sp, "swallowed"); com.james.horizon.EmberTest.healed(sp); }); look(2, 0, 0); shot(20, "h_8"); look(2, 180, 0); shot(20, "h_9");
+        command(2, "gamerule doMobSpawning true"); command(2, "effect give @s minecraft:resistance infinite 4 true"); server(2, sp -> com.james.horizon.EmberTest.top(sp, 60, -720)); then(500, () -> {}); server(2, sp -> com.james.horizon.EmberTest.say(sp, "dunes")); shot(2, "t_play");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
