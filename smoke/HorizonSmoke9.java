@@ -132,9 +132,8 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); o.hideGui = true; });
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.DESERT, 5, 97, -98, 0); }); then(160, () -> {}); look(2, 0, 4); shot(40, "u_nothing"); command(2, "tp @s 0 100 -45"); look(2, 0, 30); shot(60, "u_above");
-        command(2, "gamemode survival"); command(2, "tp @s 1 94 -68"); then(260, () -> {}); look(2, 180, -10); shot(10, "u_in"); server(2, sp -> com.james.horizon.EmberTest.say(sp, "in"));
-        server(2, sp -> com.james.horizon.Trials.command(sp, true, 6)); then(200, () -> {}); look(2, 0, -20); shot(2, "u_arena");
+        server(2, sp -> com.james.horizon.Trials.command(sp, true, 6)); then(500, () -> {}); look(2, 0, -20); shot(10, "a_up"); look(2, 0, 5); shot(20, "a_fwd");
+        command(2, "effect give @s minecraft:resistance infinite 4 true"); command(2, "gamemode survival"); command(2, "tp @s 0.5 61 206.5"); then(160, () -> {}); shot(2, "a_boss"); server(2, sp -> com.james.horizon.EmberTest.say(sp, "boss"));
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
