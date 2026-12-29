@@ -132,13 +132,12 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); o.hideGui = true; });
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, 60, 122, -300, 20); }); then(260, () -> {});
-        look(2, 21, -9); then(30, () -> com.james.horizon.EmberTest.blast(500)); command(1, "tick rate 6"); then(3, () -> com.james.horizon.EmberTest.roll("a_volcano")); then(95, () -> com.james.horizon.EmberTest.cut()); command(1, "tick rate 20");
-        command(2, "tp @s -6 92 -160"); then(100, () -> {}); command(2, "gamemode survival"); command(2, "effect give @s minecraft:resistance infinite 4 true"); look(2, -154, 0); see(2, CameraType.THIRD_PERSON_FRONT); then(30, () -> {});
-        command(1, "tick rate 6"); server(2, sp -> com.james.horizon.EmberTest.chase(sp)); then(4, () -> { com.james.horizon.EmberTest.roll("b_chase"); var o = net.minecraft.client.Minecraft.getInstance().options; o.keyUp.setDown(true); o.keySprint.setDown(true); }); then(80, () -> { com.james.horizon.EmberTest.cut(); var o = net.minecraft.client.Minecraft.getInstance().options; o.keyUp.setDown(false); o.keySprint.setDown(false); }); command(1, "tick rate 20"); see(2, CameraType.FIRST_PERSON);
-        command(2, "tp @s -260 94 -985"); then(160, () -> {}); look(2, 0, -4); server(2, sp -> com.james.horizon.EmberTest.beast(sp)); then(40, () -> {}); command(1, "tick rate 6"); then(2, () -> com.james.horizon.EmberTest.roll("c_beast")); then(150, () -> com.james.horizon.EmberTest.cut()); command(1, "tick rate 20"); command(2, "kill @e[type=lasthorizon:slagback]");
-        command(2, "gamemode creative"); command(2, "tp @s 20.5 94 -337"); then(200, () -> {}); look(2, 0, 4); then(20, () -> {}); command(1, "tick rate 6"); then(2, () -> com.james.horizon.EmberTest.roll("d_brumm")); then(60, () -> com.james.horizon.EmberTest.cut()); command(1, "tick rate 20");
-        command(2, "tp @s 0 92 -60"); then(200, () -> {}); look(2, 0, 0); command(1, "tick rate 6"); server(2, sp -> com.james.horizon.EmberTest.light(sp)); then(2, () -> com.james.horizon.EmberTest.roll("e_door")); then(206, () -> com.james.horizon.EmberTest.cut()); command(1, "tick rate 20"); then(60, () -> {}); shot(2, "end");
+        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.DESERT, 300, 110, -1022, 20); }); then(180, () -> {}); look(2, 25, 8); shot(40, "s_arrive");
+        command(2, "tp @s 300 94 -1013"); server(2, sp -> com.james.horizon.EmberTest.zoo(sp)); look(2, 0, 4); shot(40, "s_zoo");
+        command(2, "tp @s 180 108 -866"); then(120, () -> {}); look(2, 5, 18); shot(40, "s_oasis"); command(2, "tp @s 159 94.2 -825.5"); look(2, 0, 4); shot(50, "s_tin");
+        command(2, "tp @s 222 104 -890"); then(60, () -> {}); look(2, -32, 14); shot(40, "s_giant"); command(2, "tp @s 60 118 -720"); then(100, () -> {}); look(2, 15, 12); shot(40, "s_city");
+        command(2, "tp @s 44 93 -660"); then(60, () -> {}); look(2, 12, 0); shot(30, "s_city2"); command(2, "tp @s -120 96 -540"); then(100, () -> {}); look(2, 20, 2); server(2, sp -> com.james.horizon.EmberTest.whale(sp)); shot(38, "s_whale");
+        command(2, "tp @s -132 104 -405"); then(100, () -> {}); look(2, -30, 0); shot(40, "s_mesa"); command(2, "tp @s -28 100 -186"); then(100, () -> {}); look(2, -15, 6); shot(40, "s_end");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }

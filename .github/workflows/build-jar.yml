@@ -14,14 +14,14 @@ jobs:
         include: [{pkg: horizon, zip: jcraft.zip, harness: HorizonSmoke9}]
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick ffmpeg
+      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 imagemagick
       - run: |
           unzip -o ${{ matrix.zip }} -d work
           cp smoke/${{ matrix.harness }}.java work/src/main/java/com/james/${{ matrix.pkg }}/
           mkdir -p work/run
           if [ -f smoke/extra.jar ]; then mkdir -p work/run/mods; cp smoke/extra.jar work/run/mods/; fi
-          printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:12\nsimulationDistance:5\nmaxFps:60\ntutorialStep:none\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n' > work/run/options.txt
-          printf '\nneoForge { runs { client { client()\n programArguments.addAll("--width", "720", "--height", "1280") } } }\n' >> work/build.gradle
+          printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:12\nsimulationDistance:5\nmaxFps:30\ntutorialStep:none\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n' > work/run/options.txt
+          printf '\nneoForge { runs { client { client()\n programArguments.addAll("--width", "1280", "--height", "720") } } }\n' >> work/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -30,21 +30,12 @@ jobs:
         with:
           gradle-version: '8.14'
       - run: |
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 1500 xvfb-run -a -s "-screen 0 720x1280x24" gradle runClient --no-daemon > log.txt 2>&1 || true
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 800 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClient --no-daemon > log.txt 2>&1 || true
           grep -E "SHOT|at com.james|error:|symbol" log.txt | head -150
         working-directory: work
       - if: always()
         run: |
           d=shots/${{ matrix.pkg }}; mkdir -p $d
-          for c in work/run/film/*/; do n=$(basename $c); python3 - "$c" <<'P'
-          import sys,os
-          c=sys.argv[1]; f=sorted(x for x in os.listdir(c) if x.endswith('.png')); t=[int(x[:-4]) for x in f]
-          with open(c+'l.txt','w') as o:
-              for i,x in enumerate(f):
-                  o.write(f"file '{x}'\nduration {max(.001,((t[i+1] if i+1<len(t) else t[i]+40)-t[i])/1000)}\n")
-          print('SHOT FILM',c,len(f),t[-1] if t else 0)
-          P
-          ffmpeg -y -loglevel error -f concat -safe 0 -i $c/l.txt -vf fps=30 -c:v libx264 -crf 17 -pix_fmt yuv420p $d/$n.mp4 || true; done
           shopt -s nullglob; for f in work/run/screenshots/*.png; do convert "$f" -quality 85 "$d/$(basename "${f%.png}").jpg"; done
           grep -E "SHOT|Exception|ERROR|error:|warning: \[|symbol|at com.james|Caused|BUILD|\.java:[0-9]" work/log.txt | head -400 > $d/log.txt
           cat work/run/crash-reports/*.txt 2>/dev/null | head -90 >> $d/log.txt || true
