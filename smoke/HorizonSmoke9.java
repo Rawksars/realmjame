@@ -133,19 +133,37 @@ public class HorizonSmoke9 {
     private static void build() {
         command(20, "gamemode creative");
         then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
-        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(2, "difficulty peaceful"); command(5, "gamerule doMobSpawning false");
-        command(5, "tp @s 3000 101 3009");
+        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(5, "gamerule doMobSpawning false");
+        command(5, "tp @s 3006 102 3009");
         server(120, com.james.realm.MagTest::floor);
-        server(100, p -> System.out.println("SHOT TRIAL A " + com.james.realm.MagTest.say(p)));
-        command(5, "time set 3000");
-        server(5, p -> { for (String r : new String[]{"canister_empty", "canister_dock", "canister_regulator"}) System.out.println("SHOT TRIAL recipe " + r + " " + p.server.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.parse("jamesrealm:" + r)).isPresent()); });
-        command(5, "tp @s 3038 103 3010"); look(3, 158, -6);
-        server(5, p -> com.james.realm.MagTest.ask(p, false));
-        shot(100, "m-wild-day");
-        command(5, "tp @s 3035 101 3010"); look(3, 180, -25); shot(40, "m-wild-near");
-        server(5, com.james.realm.MagTest::half);
-        command(5, "tp @s 3009 104 3010"); look(3, 142, 10);
-        shot(40, "m-ghost");
+        command(5, "tp @s 3003 102 3007.5"); look(3, 180, 32);
+        shot(60, "r-line");
+        shot(23, "r-line2");
+        command(5, "tp @s 3001.5 100 3001.8"); look(3, 180, 45);
+        shot(30, "r-smelt");
+        command(5, "tp @s 3008.5 101 3007"); look(3, 180, 20);
+        shot(20, "r-leap");
+        command(5, "tp @s 3012.5 101 3012.4"); look(3, 180, 45);
+        shot(20, "r-make");
+        then(1, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = false; });
+        command(5, "tp @s 3004.5 100 3006.3"); look(3, 180, 48);
+        shot(20, "r-hud");
+        command(5, "tp @s 3029.5 100 3016.2"); look(3, 180, 42);
+        shot(20, "r-hud-bad");
+        then(1, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
+        command(5, "tp @s 3006 103 3019"); look(3, 160, 25);
+        server(200, com.james.realm.MagTest::tell);
+        shot(10, "r-farm");
+        server(5, com.james.realm.MagTest::lever);
+        server(500, com.james.realm.MagTest::tell);
+        then(1, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = false; });
+        server(5, com.james.realm.MagTest::slates);
+        then(20, () -> { var mc = net.minecraft.client.Minecraft.getInstance(); mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND); });
+        shot(20, "r-slate");
+        then(5, com.james.realm.MagTest::draw);
+        shot(25, "r-drawn");
+        then(5, com.james.realm.MagTest::send);
+        server(20, com.james.realm.MagTest::hand);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
