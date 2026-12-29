@@ -131,11 +131,17 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "time set 13500"); command(2, "gamerule sendCommandFeedback false");
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
-        command(2, "tp @s 0 206 190"); then(60, () -> {});
-        server(2, sp -> com.james.realm.MagTest.wild(sp)); then(60, () -> {});
-        command(2, "tp @s 0 206 180"); look(2, 0, -8); shot(40, "x_1"); command(10, "jr wild 7"); shot(40, "x_7"); command(2, "tp @s 9 202 189"); look(2, 40, -20); shot(30, "x_7b"); command(2, "jr wild haywire"); shot(60, "x_mad");
+        command(2, "gamemode survival"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "time set 6000"); command(2, "effect give @s minecraft:resistance infinite 5 true");
+        command(2, "loot give @s loot minecraft:chests/end_city_treasure"); command(2, "loot give @s loot minecraft:chests/end_city_treasure"); command(2, "loot give @s loot minecraft:chests/bastion_treasure"); command(2, "give @s lasthorizon:caldera_fang");
+        server(30, sp -> { for (var s : sp.getInventory().items) if (!s.isEmpty()) System.out.println("SHOT TRIAL item " + s.getHoverName().getString()); });
+        command(2, "clear @s"); command(2, "give @s jamesrealm:rough_ruby_gemstone"); command(2, "give @s jamesrealm:flawed_jade_gemstone"); command(2, "give @s jamesrealm:fine_sapphire_gemstone"); command(2, "give @s jamesrealm:flawless_topaz_gemstone"); command(2, "give @s jamesrealm:perfect_ruby_gemstone"); shot(20, "q_gems");
+        command(2, "clear @s"); command(2, "give @s lasthorizon:sunpiercer"); command(2, "give @s arrow 5"); shot(30, "q_bow0");
+        then(2, () -> net.minecraft.client.Minecraft.getInstance().options.keyUse.setDown(true)); shot(30, "q_bow1");
+        then(2, () -> net.minecraft.client.Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT)); shot(10, "q_bow2");
+        then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.keyUse.setDown(false); net.minecraft.client.Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); });
+        command(2, "gamemode creative"); server(2, sp -> { com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, 3.5, 62, 97.5, 150); sp.getAbilities().flying = true; sp.onUpdateAbilities(); }); then(120, () -> {});
+        look(2, 165, -25); shot(20, "q_ladder"); command(2, "tp @s 12 72 70 330 10"); look(2, -30, 15); shot(30, "q_ladder2");
+        server(5, sp -> { var l = sp.serverLevel(); System.out.println("SHOT TRIAL far ladder gone " + l.getBlockState(new net.minecraft.core.BlockPos(0, 64, 96)) + " new " + l.getBlockState(new net.minecraft.core.BlockPos(0, 70, 85)) + " bell " + l.getBlockState(new net.minecraft.core.BlockPos(0, 76, 82))); });
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
