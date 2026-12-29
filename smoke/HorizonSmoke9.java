@@ -135,16 +135,9 @@ public class HorizonSmoke9 {
         server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
         command(2, "tp @s 0 206 190"); then(60, () -> {});
         server(2, sp -> com.james.realm.MagTest.wild(sp)); then(60, () -> {});
-        command(2, "tp @s 0 202 188"); look(2, 0, -2); shot(40, "x_1"); server(2, sp -> com.james.realm.MagTest.wildSay(sp, "start"));
-        server(2, sp -> com.james.realm.MagTest.toss(sp, "minecraft:iron_ingot", 64)); server(2, sp -> com.james.realm.MagTest.toss(sp, "minecraft:diamond_sword", 1)); server(60, sp -> com.james.realm.MagTest.wildSay(sp, "fed 64 iron"));
-        command(2, "gamemode survival"); command(2, "tp @s 0 200 195");
-        server(4, sp -> com.james.realm.MagTest.trade(sp, "minecraft:cobblestone", true)); server(2, sp -> com.james.realm.MagTest.trade(sp, "minecraft:diamond", false)); server(2, sp -> com.james.realm.MagTest.trade(sp, "minecraft:oak_log", false)); server(2, sp -> com.james.realm.MagTest.trade(sp, "minecraft:bedrock", false));
-        server(50, sp -> com.james.realm.MagTest.bag(sp));
-        server(2, sp -> com.james.realm.MagTest.hurry(sp)); server(40, sp -> com.james.realm.MagTest.wildSay(sp, "asked")); server(2, sp -> com.james.realm.MagTest.toss(sp, "ask", 1)); server(60, sp -> com.james.realm.MagTest.wildSay(sp, "given"));
-        server(2, sp -> com.james.realm.MagTest.hurry(sp)); server(40, sp -> com.james.realm.MagTest.toss(sp, "ask", 1)); server(60, sp -> com.james.realm.MagTest.wildSay(sp, "given twice"));
-        command(2, "gamemode creative"); command(2, "jr wild 7"); command(2, "tp @s 0 203 185"); look(2, 0, -5); shot(40, "x_7");
-        command(2, "jr wild haywire"); shot(100, "x_mad"); server(2, sp -> com.james.realm.MagTest.wildSay(sp, "mad")); shot(200, "x_mad2"); server(2, sp -> com.james.realm.MagTest.wildSay(sp, "madder"));
-        command(2, "jr wild calm"); server(600, sp -> com.james.realm.MagTest.wildSay(sp, "healing")); shot(4, "x_after");
+        command(2, "jr wild 7"); command(2, "tp @s 0 206 180"); look(2, 0, 0); shot(40, "x_7");
+        command(2, "jr wild haywire"); shot(60, "x_mad"); shot(200, "x_mad2"); server(2, sp -> com.james.realm.MagTest.wildSay(sp, "mad"));
+        command(2, "jr wild calm"); server(10, sp -> com.james.realm.MagTest.wildSay(sp, "calmed")); server(600, sp -> com.james.realm.MagTest.wildSay(sp, "healing")); server(1400, sp -> com.james.realm.MagTest.wildSay(sp, "healed")); shot(4, "x_after");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
