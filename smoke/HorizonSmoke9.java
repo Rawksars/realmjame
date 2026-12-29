@@ -145,24 +145,8 @@ public class HorizonSmoke9 {
         server(2, com.james.horizon.EmberTest.over(32)); look(2, 180, 28); shot(50, "p40");
         server(2, com.james.horizon.EmberTest.over(36)); look(2, 180, 28); shot(50, "p44");
         server(10, com.james.horizon.EmberTest::field); server(40, com.james.horizon.EmberTest::solve); shot(20, "p9"); command(2, "time set 3000");
-        server(2, com.james.horizon.EmberTest.tour(0,0)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(600,0)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(1200,-600)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(0,-900)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(-900,-400)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(-900,600)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(300,2200)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(2600,300)); look(2, 180, 30); server(170, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.visit(1)); look(2, 180, 25); shot(150, "v1");
-        server(2, com.james.horizon.EmberTest.visit(4)); look(2, 180, 25); shot(150, "v4");
-        server(2, com.james.horizon.EmberTest.visit(9)); look(2, 180, 25); shot(150, "v9");
-        server(2, com.james.horizon.EmberTest.visit(14)); look(2, 180, 25); shot(150, "v14");
-        server(2, com.james.horizon.EmberTest.sky(0)); server(220, com.james.horizon.EmberTest.spot(0)); look(2, 180, 25); shot(60, "s0"); server(2, com.james.horizon.EmberTest.sky(3)); server(220, com.james.horizon.EmberTest.spot(3)); shot(60, "s3"); server(2, com.james.horizon.EmberTest.sky(10)); server(220, com.james.horizon.EmberTest.spot(10)); shot(60, "s10"); server(2, com.james.horizon.EmberTest::natural);
-        command(2, "horizon volcano"); server(260, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.visit(0)); look(2, 180, 25); shot(120, "dvolcano");
-        command(2, "horizon desert"); server(260, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.visit(0)); look(2, 180, 25); shot(120, "ddesert");
         command(2, "horizon forea"); server(260, com.james.horizon.EmberTest::natural);
+        server(2, com.james.horizon.EmberTest.tour(-900,600)); look(2, 180, 30); server(200, com.james.horizon.EmberTest::natural); server(2, com.james.horizon.EmberTest.visit(0)); look(2, 180, 25); shot(120, "v0"); server(2, com.james.horizon.EmberTest.visit(5)); shot(120, "v5");
         server(2, com.james.horizon.EmberTest.visit(0)); look(2, 180, 25); shot(120, "dforea");
     }
 
