@@ -131,33 +131,10 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; net.minecraft.client.Minecraft.getInstance().options.gamma().set(1.0); net.minecraft.client.Minecraft.getInstance().options.renderDistance().set(10); });
-        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule doDaylightCycle false"); command(2, "time set 3000");
-        server(2, com.james.horizon.EmberTest::wild);
-        server(2, com.james.horizon.EmberTest.at(0, 0, 34, 66)); look(2, 180, 26); shot(220, "i0");
-        server(2, com.james.horizon.EmberTest.at(1, 0, 34, 66)); look(2, 180, 26); shot(220, "i1");
-        server(2, com.james.horizon.EmberTest.at(2, 0, 34, 66)); look(2, 180, 26); shot(220, "i2");
-        server(2, com.james.horizon.EmberTest.at(3, 0, 34, 66)); look(2, 180, 26); shot(220, "i3");
-        server(2, com.james.horizon.EmberTest.at(4, 0, 34, 66)); look(2, 180, 26); shot(220, "i4");
-        server(2, com.james.horizon.EmberTest.at(5, 0, 34, 66)); look(2, 180, 26); shot(220, "i5");
-        server(2, com.james.horizon.EmberTest.at(6, 0, 34, 66)); look(2, 180, 26); shot(220, "i6");
-        server(2, com.james.horizon.EmberTest.at(7, 0, 34, 66)); look(2, 180, 26); shot(220, "i7");
-        server(2, com.james.horizon.EmberTest.at(8, 0, 34, 66)); look(2, 180, 26); shot(220, "i8");
-        server(2, com.james.horizon.EmberTest.at(9, 0, 34, 66)); look(2, 180, 26); shot(220, "i9");
-        server(2, com.james.horizon.EmberTest.at(10, 0, 34, 66)); look(2, 180, 26); shot(220, "i10");
-        server(2, com.james.horizon.EmberTest.at(11, 0, 34, 66)); look(2, 180, 26); shot(220, "i11");
-        server(2, com.james.horizon.EmberTest.at(0, 20, 8, 20)); look(2, 135, 12); shot(90, "j0");
-        server(2, com.james.horizon.EmberTest.at(6, 20, 8, 20)); look(2, 135, 12); shot(90, "j6");
-        server(2, com.james.horizon.EmberTest.at(7, 20, 8, 20)); look(2, 135, 12); shot(90, "j7");
-        server(2, com.james.horizon.EmberTest.at(8, 20, 8, 20)); look(2, 135, 12); shot(90, "j8");
-        server(2, com.james.horizon.EmberTest.at(11, 20, 8, 20)); look(2, 135, 12); shot(90, "j11");
-        server(2, com.james.horizon.EmberTest.home(3)); look(2, 180, 24); shot(220, "h0");
-        server(2, com.james.horizon.EmberTest.home(9)); look(2, 180, 24); shot(220, "h1");
-        server(2, com.james.horizon.EmberTest.home(20)); look(2, 180, 24); shot(220, "h2");
-        server(2, com.james.horizon.EmberTest.home(33)); look(2, 180, 24); shot(220, "h3");
-        server(2, com.james.horizon.EmberTest.home(5)); look(2, 180, 24); shot(220, "h4");
-        server(2, com.james.horizon.EmberTest.home(14)); look(2, 180, 24); shot(220, "h5");
-        server(2, com.james.horizon.EmberTest.at(9, 14, 3, 21)); look(2, 180, 12); shot(200, "c0"); server(2, com.james.horizon.EmberTest.at(11, -8, 2, 24)); look(2, 180, 15); shot(200, "c1"); server(2, com.james.horizon.EmberTest::foxes); look(2, 0, 10); shot(60, "c2"); shot(30,"c3"); then(2, () -> net.minecraft.client.Minecraft.getInstance().options.hideGui = false); server(2, com.james.horizon.EmberTest.at(0, 4, 2, 8)); look(2, 180, 6); shot(200, "c4");
+        command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; net.minecraft.client.Minecraft.getInstance().options.renderDistance().set(10); });
+        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false"); command(2, "time set 3000");
+        server(2, com.james.horizon.EmberTest.home(9)); look(2, 180, 24); server(200, com.james.horizon.EmberTest::bare); shot(5, "r0"); shot(30, "r1"); server(260, com.james.horizon.EmberTest::redone); shot(2, "r2"); server(2, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.face(2, 1)); look(2, 180, -5); then(2, () -> net.minecraft.client.Minecraft.getInstance().options.hideGui = false); shot(200, "r3");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
