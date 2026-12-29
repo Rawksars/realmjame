@@ -132,33 +132,9 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; net.minecraft.client.Minecraft.getInstance().options.gamma().set(1.0); });
-        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule doImmediateRespawn true"); command(2, "gamerule keepInventory true");
-        command(5, "horizon volcano boss"); server(200, com.james.horizon.EmberTest::boss); server(60, com.james.horizon.EmberTest::gaze); shot(3, "vb0");
-        server(2, com.james.horizon.EmberTest.act(9)); server(50, com.james.horizon.EmberTest::gaze); shot(3, "vb9");
-        server(2, com.james.horizon.EmberTest.act(10)); server(36, com.james.horizon.EmberTest::gaze); shot(3, "vb10");
-        server(2, com.james.horizon.EmberTest::say);
-        command(5, "horizon desert boss"); server(200, com.james.horizon.EmberTest::boss); server(60, com.james.horizon.EmberTest::gaze); shot(3, "db0");
-        server(2, com.james.horizon.EmberTest.act(11)); server(28, com.james.horizon.EmberTest::gaze); shot(3, "db11");
-        server(2, com.james.horizon.EmberTest.act(12)); server(32, com.james.horizon.EmberTest::gaze); shot(3, "db12");
-        server(2, com.james.horizon.EmberTest.act(13)); server(30, com.james.horizon.EmberTest::gaze); shot(3, "db13");
-        server(2, com.james.horizon.EmberTest::say);
-        command(5, "gamemode creative"); command(2, "horizon temple keeper"); server(160, com.james.horizon.EmberTest::keeper); server(40, com.james.horizon.EmberTest::gaze);
-        server(2, com.james.horizon.EmberTest.act(0)); server(30, com.james.horizon.EmberTest::gaze); shot(3, "dk0");
-        server(2, com.james.horizon.EmberTest.act(2)); server(30, com.james.horizon.EmberTest::gaze); shot(3, "dk2");
-        server(2, com.james.horizon.EmberTest.act(3)); server(40, com.james.horizon.EmberTest::gaze); shot(3, "dk3");
-        server(2, com.james.horizon.EmberTest.act(5)); server(30, com.james.horizon.EmberTest::gaze); shot(3, "dk5");
-        server(2, com.james.horizon.EmberTest.act(1)); server(20, com.james.horizon.EmberTest::gaze); shot(3, "dk1");
-        server(2, com.james.horizon.EmberTest::say);
-        command(5, "gamemode creative"); command(2, "horizon forea dungeon"); command(100, "horizon temple keeper"); server(200, com.james.horizon.EmberTest::keeper); server(40, com.james.horizon.EmberTest::gaze);
-        server(2, com.james.horizon.EmberTest.act(0)); server(30, com.james.horizon.EmberTest::gaze); shot(3, "fk0");
-        server(2, com.james.horizon.EmberTest.act(4)); server(36, com.james.horizon.EmberTest::gaze); shot(3, "fk4");
-        server(2, com.james.horizon.EmberTest.act(2)); server(30, com.james.horizon.EmberTest::gaze); shot(3, "fk2");
-        server(2, com.james.horizon.EmberTest.act(1)); server(20, com.james.horizon.EmberTest::gaze); shot(3, "fk1");
-        server(2, com.james.horizon.EmberTest::say);
-        server(5, com.james.horizon.EmberTest::boss); server(200, com.james.horizon.EmberTest::gaze); shot(3,"fb0");
-        server(2, com.james.horizon.EmberTest.act(15)); server(50, com.james.horizon.EmberTest::gaze); shot(3, "fb15");
-        server(2, com.james.horizon.EmberTest.act(16)); server(40, com.james.horizon.EmberTest::gaze); shot(3, "fb16");
-        server(2, com.james.horizon.EmberTest::say);
+        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false");
+        command(2, "horizon forea dungeon"); command(100, "horizon temple keeper"); server(200, com.james.horizon.EmberTest::keeper); server(36, com.james.horizon.EmberTest::gaze); shot(3, "q1"); server(6, com.james.horizon.EmberTest.act(4)); server(30, com.james.horizon.EmberTest::gaze); shot(3, "q2"); server(2, com.james.horizon.EmberTest::lamp); server(50, com.james.horizon.EmberTest::gaze); shot(3, "q3"); server(2, com.james.horizon.EmberTest::say);
+        command(2, "gamemode creative"); command(2, "horizon volcano hall"); command(200, "horizon temple keeper"); server(200, com.james.horizon.EmberTest::keeper); server(36, com.james.horizon.EmberTest::gaze); shot(3, "b1"); server(2, com.james.horizon.EmberTest.act(2)); server(18, com.james.horizon.EmberTest::gaze); shot(3, "b2"); server(8, com.james.horizon.EmberTest::bat); server(20, com.james.horizon.EmberTest::gaze); shot(2, "b3"); server(2, com.james.horizon.EmberTest::say);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
