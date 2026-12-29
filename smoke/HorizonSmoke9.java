@@ -132,18 +132,15 @@ public class HorizonSmoke9 {
 
     private static void build() {
         command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); o.hideGui = true; });
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, -260, 112, -985, 0); }); then(160, () -> {});
-        look(2, -14, 4); shot(60, "v_arrive");
-        command(2, "tp @s -120 112 -800"); then(120, () -> {}); look(2, 0, 25); shot(40, "v_village1");
-        command(2, "tp @s -112 95 -742"); look(2, 160, 0); shot(60, "v_folk1");
-        command(2, "tp @s 20 110 -372"); then(120, () -> {}); look(2, 0, 22); shot(40, "v_village2");
-        command(2, "tp @s 24 95 -344"); look(2, 15, 2); shot(60, "v_smith");
-        command(2, "tp @s 60 125 -290"); then(60, () -> {}); look(2, 25, -8); shot(60, "v_volcano");
-        command(2, "tp @s 4 97 -285"); then(60, () -> {}); look(2, 0, -8); shot(40, "v_gorge");
-        command(2, "tp @s 14 95 -190"); then(60, () -> {}); look(2, 20, -10); shot(40, "v_gorge2");
-        command(2, "tp @s 0 95 -78"); then(60, () -> {}); look(2, 0, -8); shot(40, "v_door");
-        command(2, "tp @s -190 108 -540"); then(120, () -> {}); look(2, 15, 18); shot(40, "v_lake");
-        command(2, "tp @s 245 108 -500"); then(120, () -> {}); look(2, 0, 18); shot(60, "v_geyser");
+        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, 22, 95, -361, 0); }); then(180, () -> {});
+        server(2, sp -> com.james.horizon.EmberTest.zoo(sp)); look(2, 0, 4); shot(40, "w_zoo"); command(2, "tp @s 36 97 -354"); look(2, -8, 5); shot(20, "w_slag");
+        command(2, "tp @s 20 94.2 -338"); look(2, 0, 2); shot(40, "w_brumm"); command(2, "tp @s 31 94.2 -340"); look(2, -50, 2); shot(30, "w_folk");
+        server(2, sp -> com.james.horizon.EmberTest.quest(sp));
+        command(2, "tp @s -120 125 -815"); then(120, () -> {}); look(2, 0, 10); shot(40, "w_far");
+        command(2, "tp @s 5 93 -178"); then(100, () -> {}); look(2, -10, -8); server(2, sp -> com.james.horizon.EmberTest.rocks(sp)); shot(18, "w_roll"); shot(16, "w_roll2");
+        command(2, "tp @s -216 92 -492"); then(120, () -> {}); look(2, 0, -4); server(2, sp -> com.james.horizon.EmberTest.leap(sp)); shot(36, "w_leap");
+        command(2, "tp @s 0 92 -60"); then(140, () -> {}); look(2, 0, 0); server(2, sp -> com.james.horizon.EmberTest.light(sp));
+        shot(24, "d_0"); shot(34, "d_1"); shot(40, "d_2"); shot(24, "d_3"); shot(8, "d_4"); shot(20, "d_5"); shot(44, "d_6"); then(40, () -> {}); server(2, sp -> com.james.horizon.EmberTest.door(sp)); look(2, 0, 0); shot(10, "d_7");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
