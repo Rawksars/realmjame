@@ -131,23 +131,28 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(20, "gamemode creative");
-        then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
-        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(5, "gamerule doMobSpawning false");
-        command(5, "tp @s 3012 154 3020"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true; });
-        server(120, com.james.realm.MagTest::build);
-        server(150, com.james.realm.MagTest::tell);
-        server(5, com.james.realm.MagTest::cut);
-        server(60, com.james.realm.MagTest::tell);
-        command(5, "tp @s 3008 157 3042"); look(3, -150, 25);
-        server(10, com.james.realm.MagTest::fly);
-        shot(90, "k-fly");
-        server(5, com.james.realm.MagTest::flown);
-        command(5, "tp @s 3028 156 3042"); look(3, -150, 20);
-        shot(130, "k-drill");
-        server(5, com.james.realm.MagTest::flown);
-        server(200, com.james.realm.MagTest::flown);
-        command(5, "tp @s 3028 155 3024"); look(3, -40, 20); shot(20, "k-bored");
+        command(20, "gamemode survival"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "difficulty peaceful"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(10); o.hideGui = true; });
+        command(2, "effect give @s minecraft:night_vision infinite 0 true");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 3.5)); look(2, 0, 12); shot(320, "f-nave");
+        server(5, com.james.horizon.EmberTest::ride);
+        then(10, () -> net.minecraft.client.Minecraft.getInstance().options.keyUp.setDown(true));
+        look(2, 45, 14); shot(26, "f-roll");
+        server(14, p -> com.james.horizon.EmberTest.at(p, "rolling"));
+        then(20, () -> net.minecraft.client.Minecraft.getInstance().options.keyUp.setDown(false));
+        see(2, net.minecraft.client.CameraType.THIRD_PERSON_BACK); shot(10, "f-third"); see(2, net.minecraft.client.CameraType.FIRST_PERSON);
+        then(5, () -> net.minecraft.client.Minecraft.getInstance().options.keyShift.setDown(true)); then(6, () -> net.minecraft.client.Minecraft.getInstance().options.keyShift.setDown(false));
+        server(10, p -> com.james.horizon.EmberTest.at(p, "off"));
+        command(5, "gamemode creative");
+        server(5, com.james.horizon.EmberTest::valves);
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 5.5)); look(2, 0, 16); shot(40, "f-bridge");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 62, 47.5)); look(2, 0, 6); shot(160, "f-lake");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, 24, 72, 92)); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true); look(2, 140, 24); shot(40, "f-lake2");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 109)); look(2, 0, -14); shot(80, "f-ramp");
+        command(5, "gamemode survival");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, 11.5, 62, 111)); server(120, com.james.horizon.EmberTest::rocks); look(2, 40, -8); shot(10, "f-ramp2");
+        server(5, com.james.horizon.EmberTest::gag);
+        command(5, "gamemode creative");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 140.5)); look(2, 0, -8); shot(60, "f-keep");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
