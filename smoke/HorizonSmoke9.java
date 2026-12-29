@@ -140,12 +140,12 @@ public class HorizonSmoke9 {
         command(5, "time set 3000");
         command(5, "tp @s 3007 103 3009"); look(3, 142, 4);
         shot(220, "m-reactor-out");
-        command(5, "tp @s 3000.5 100 3006.2"); look(3, 180, 10);
+        command(5, "tp @s 3000.5 102 3007.5"); look(3, 180, 0);
         shot(40, "m-reactor-front");
         then(1, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = false; });
         command(5, "tp @s 3000.5 101 3005.4"); look(3, 180, 32);
         shot(40, "m-dock-hud");
-        command(5, "tp @s 3012.5 100 3016"); look(3, 180, 42);
+        command(5, "tp @s 3012.5 100 3015.4"); look(3, 180, 45);
         shot(40, "m-hammer-hud");
         then(1, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
         command(5, "tp @s 3003 101 3019"); look(3, 150, 10);
@@ -153,6 +153,7 @@ public class HorizonSmoke9 {
         command(5, "tp @s 3038 103 3010"); look(3, 158, -6);
         server(5, p -> com.james.realm.MagTest.ask(p, false));
         shot(100, "m-wild-day");
+        command(5, "tp @s 3035 101 3010"); look(3, 180, -25); shot(40, "m-wild-near");
         server(5, com.james.realm.MagTest::half);
         command(5, "tp @s 3009 104 3010"); look(3, 142, 10);
         shot(40, "m-ghost");
