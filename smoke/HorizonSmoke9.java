@@ -134,9 +134,8 @@ public class HorizonSmoke9 {
         command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
         command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(2, "time set 13200"); command(2, "gamerule doMobSpawning false");
         command(5, "tp @s 3000 104 3000"); then(100, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true);
-        server(30, com.james.realm.MagTest.go("hard_casing_forge", 3000, 3000)); command(2, "tp @s 3000.5 106 3001"); look(2, 180, 30); shot(500, "hard_casing_forge"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("hard_sky_freight", 3090, 3000)); command(2, "tp @s 3090.5 116 3001"); look(2, 180, 30); shot(900, "hard_sky_freight"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("peak_world_engine", 3300, 3000)); command(2, "tp @s 3300.5 150 2998"); look(2, 180, 38); shot(300, "w-far"); command(2, "tp @s 3310 103 2951.5"); look(2, 145, 10); shot(40, "w-forge"); command(2, "tp @s 3290.5 101 2944.5"); look(2, 180, -10); shot(60, "w-oracle"); command(2, "tp @s 3300 104 2975"); look(2, 180, 5); shot(20, "w-in"); server(400, com.james.realm.MagTest::say); command(2, "tp @s 3300.5 190 2946"); look(2, 180, 89); shot(40, "w-top"); server(5, com.james.realm.MagTest::undo); shot(40, "w-undo");
+        server(30, com.james.realm.MagTest.go("peak_world_engine", 3300, 3000)); command(2, "tp @s 3290.5 101 2944.5"); look(2, 180, -14); shot(1400, "w-oracle"); server(2, com.james.realm.MagTest::say); command(2, "tp @s 3300 120 2990"); look(2, 180, 22); shot(20, "w-in"); server(5, com.james.realm.MagTest::undo);
+        server(100, com.james.realm.MagTest.go("peak_reactor_sanctum", 3100, 3000)); command(2, "tp @s 3100.5 128 2998"); look(2, 180, 32); shot(300, "s"); server(5, com.james.realm.MagTest::say);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
