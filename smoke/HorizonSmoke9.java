@@ -131,14 +131,11 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "difficulty peaceful"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(10); o.hideGui = true; });
-        command(2, "effect give @s minecraft:night_vision infinite 0 true");
-        server(5, sp -> com.james.horizon.EmberTest.in(sp, .5, 1, com.james.horizon.ForeaGen.ROOM1 - 7.5)); look(2, 0, 34); then(320, () -> {});
-        server(5, sp -> com.james.horizon.EmberTest.in(sp, -5.5, 2, com.james.horizon.ForeaGen.ROOM1 - 7.8)); look(2, -10, 20); shot(20, "g-wheel");
-        server(5, com.james.horizon.EmberTest::wake); server(5, com.james.horizon.EmberTest::open2);
-        server(5, sp -> com.james.horizon.EmberTest.in(sp, .5, 1, com.james.horizon.ForeaGen.GATE3 - 9.5)); look(2, 0, -8); shot(120, "g-eye"); server(5, com.james.horizon.EmberTest::eye);
-
-        server(5, sp -> com.james.horizon.EmberTest.in(sp, 2.5, 1, com.james.horizon.ForeaGen.GATE3 - 5.5)); look(2, 25, -4); shot(30, "g-close");
+        command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
+        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(5, "gamerule doMobSpawning false");
+        command(5, "tp @s 3003 104 3005"); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true);
+        server(120, com.james.realm.MagTest::build); look(3, 180, 42); shot(130, "x-factory");
+        server(300, com.james.realm.MagTest::tell); server(700, com.james.realm.MagTest::tell);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
