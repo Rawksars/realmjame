@@ -131,11 +131,44 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "difficulty peaceful"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(10); o.hideGui = true; });
-        server(2, sp -> { com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, 8.5, 61, 140.5, 0); }); then(280, () -> {}); server(2, sp -> com.james.horizon.EmberTest.give(sp, 1)); look(2, -65, -24); then(10, () -> {}); shot(2, "m_plug"); server(2, sp -> com.james.horizon.EmberTest.use(sp)); then(70, () -> {}); server(2, sp -> com.james.horizon.EmberTest.walls(sp, "one"));
-        command(2, "tp @s -8.5 61 170.5"); look(2, 116, -24); then(20, () -> {}); shot(2, "m_second"); server(2, sp -> com.james.horizon.EmberTest.use(sp)); then(70, () -> {}); command(2, "tp @s 1.5 61 184.5"); look(2, 90, -28); then(20, () -> {}); server(2, sp -> com.james.horizon.EmberTest.use(sp)); then(70, () -> {}); look(2, 0, 0); shot(10, "m_open"); server(2, sp -> com.james.horizon.EmberTest.walls(sp, "three"));
-        server(2, sp -> com.james.horizon.Titan.move(sp, com.james.horizon.Forea.FOREA, 150.5, 61, -100.5, 0)); then(280, () -> {}); server(2, sp -> { sp.getInventory().clearContent(); com.james.horizon.EmberTest.give(sp, 0); }); look(2, -90, 12); then(10, () -> {}); command(2, "summon minecraft:item 155.5 61.5 -100.5 {Item:{id:\"minecraft:diamond\",count:3},PickupDelay:200}"); then(4, () -> {}); server(2, sp -> com.james.horizon.EmberTest.use(sp)); then(16, () -> {}); server(2, sp -> { for (var q : sp.serverLevel().getAllEntities()) System.out.println("SHOT TRIAL e " + q.getType().toShortString() + " " + q.blockPosition()); }); then(270, () -> {}); server(2, sp -> System.out.println("SHOT TRIAL carried " + sp.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND)));
-        look(2, 0, 0); command(2, "clear @s"); server(2, sp -> { sp.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("lasthorizon:blast_satchel")))); sp.getInventory().setItem(1, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("lasthorizon:gale_jar")))); sp.getInventory().setItem(2, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("lasthorizon:lantern_moth")))); }); then(2, () -> net.minecraft.client.Minecraft.getInstance().options.hideGui = false); look(2, -120, 0); shot(30, "m_hand"); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getInventory().selected = 1); shot(20, "m_hand2"); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getInventory().selected = 2); shot(20, "m_hand3");
+        command(20, "gamemode creative");
+        command(5, "gamerule doMobSpawning false");
+        command(5, "tp @s 3000 101 3009 180 0");
+        server(120, com.james.realm.MagTest::floor);
+        server(100, p -> note("A " + com.james.realm.MagTest.say(p)));
+        command(5, "tp @s 3009 103 3009 135 8");
+        shot(220, "m-reactor-out");
+        command(5, "tp @s 3000 101 3006 180 5");
+        shot(40, "m-reactor-dock");
+        command(5, "tp @s 3001.6 102 3002.2 145 -18");
+        shot(40, "m-reactor-in");
+        command(5, "tp @s 3006.5 102 3020 125 14");
+        shot(60, "m-strands");
+        command(5, "tp @s 3001.8 100 3017 145 -5");
+        shot(40, "m-strand-near");
+        command(5, "tp @s 3034 101 3012 180 -14");
+        server(5, p -> com.james.realm.MagTest.ask(p, false));
+        shot(100, "m-wild-ask");
+        command(5, "tp @s 3041 103 2996 60 -5");
+        shot(50, "m-wild-side");
+        server(5, p -> com.james.realm.MagTest.lash(p));
+        command(5, "tp @s 3006.5 102 3020 125 14");
+        shot(60, "m-lash");
+        server(5, p -> note("B " + com.james.realm.MagTest.say(p)));
+        server(5, com.james.realm.MagTest::line);
+        server(400, p -> note("C " + com.james.realm.MagTest.lined(p) + " " + com.james.realm.MagTest.say(p)));
+        server(5, p -> { com.james.realm.MagTest.take(p, 1); com.james.realm.MagTest.hold(p, 18); });
+        command(5, "tp @s 3006 102 3008 143 -4");
+        shot(70, "m-reactor-loose");
+        server(5, p -> com.james.realm.MagTest.hold(p, 1));
+        shot(50, "m-reactor-melt");
+        server(300, p -> note("D " + com.james.realm.MagTest.say(p)));
+        server(5, com.james.realm.MagTest::smash);
+        shot(40, "m-reactor-ghost");
+        server(5, p -> note("E " + com.james.realm.MagTest.say(p)));
+        server(5, p -> com.james.realm.MagTest.ask(p, true));
+        command(5, "tp @s 3034 101 3014 180 -14");
+        shot(60, "m-wild-mad");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
