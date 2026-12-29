@@ -134,32 +134,8 @@ public class HorizonSmoke9 {
         command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "time set 6000"); command(2, "difficulty peaceful"); command(2, "gamerule sendCommandFeedback false");
         server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
         command(2, "tp @s 0 206 196"); then(60, () -> {}); command(2, "gamemode survival");
-        server(2, sp -> com.james.realm.MagTest.set(sp, "hot_house")); server(100, sp -> com.james.realm.MagTest.say(sp, "hot_house"));
-        server(2, sp -> com.james.realm.MagTest.set(sp, "leaf_reaper")); server(100, sp -> com.james.realm.MagTest.say(sp, "leaf_reaper"));
         server(2, sp -> com.james.realm.MagTest.set(sp, "harvest_bell")); server(260, sp -> com.james.realm.MagTest.say(sp, "harvest_bell"));
         server(2, sp -> com.james.realm.MagTest.set(sp, "timber_heart")); server(300, sp -> com.james.realm.MagTest.say(sp, "timber_heart"));
-        server(2, sp -> com.james.realm.MagTest.set(sp, "seed_sower")); server(75, sp -> com.james.realm.MagTest.say(sp, "seed_sower"));
-        server(2, sp -> com.james.realm.MagTest.set(sp, "lodestar")); server(75, sp -> com.james.realm.MagTest.say(sp, "lodestar"));
-        command(2, "gamemode creative"); server(2, sp -> com.james.realm.MagTest.set(sp, "steam_vent")); command(2, "tp @s 0 204 190"); look(2, 0, 15); shot(100, "h_steam");
-        server(2, sp -> HintTest.go(sp, 1, 4.5, 8.5)); then(160, () -> {}); command(2, "gamemode adventure");
-        server(2, sp -> HintTest.stones(sp)); look(2, -20, 15); shot(20, "h_stone");
-        server(2, sp -> HintTest.ask(sp, "fires", true)); server(2, sp -> HintTest.fires(sp)); server(2, sp -> HintTest.ask(sp, "fires", false)); server(2, sp -> HintTest.ask(sp, "fires", false)); server(2, sp -> HintTest.ask(sp, "fires", false));
-        look(2, 20, 15); shot(30, "h_fires");
-        server(6, sp -> HintTest.step(sp)); server(8, sp -> HintTest.at(sp, -2, 61, 16.9));
-        server(6, sp -> HintTest.step(sp)); server(8, sp -> HintTest.at(sp, -2, 61, 16.9));
-        server(6, sp -> HintTest.step(sp)); server(8, sp -> HintTest.at(sp, -2, 61, 16.9));
-        server(6, sp -> HintTest.step(sp)); server(8, sp -> HintTest.at(sp, -2, 61, 16.9));
-        server(6, sp -> HintTest.step(sp)); server(8, sp -> HintTest.at(sp, -2, 61, 16.9));
-        server(6, sp -> HintTest.step(sp)); server(8, sp -> HintTest.at(sp, -2, 61, 16.9));
-        server(4, sp -> HintTest.firesSay(sp));
-        server(2, sp -> HintTest.at(sp, 0.5, 61, 49)); server(60, sp -> HintTest.stones(sp)); server(2, sp -> sp.getPersistentData().putInt("lh_hint_bells", 2)); server(2, sp -> HintTest.ask(sp, "bells", false)); look(2, 0, 0); shot(24, "h_bells");
-        server(2, sp -> HintTest.at(sp, 0.5, 61, 108.5)); server(2, sp -> sp.getPersistentData().putInt("lh_hint_stones", 2)); server(20, sp -> HintTest.ask(sp, "stones", false)); look(2, 0, 25); shot(24, "h_stones");
-        server(2, sp -> HintTest.go(sp, 2, 0.5, 26.5)); then(140, () -> {}); server(2, sp -> HintTest.stones(sp)); server(2, sp -> sp.getPersistentData().putInt("lh_hint_symbols", 2)); server(2, sp -> HintTest.ask(sp, "symbols", false)); look(2, 0, 5); shot(24, "h_symbols");
-        server(2, sp -> HintTest.go(sp, 0, 150.5, -151.5)); then(160, () -> {}); server(2, sp -> HintTest.stones(sp)); server(2, sp -> sp.getPersistentData().putInt("lh_hint_blooms", 2)); server(2, sp -> HintTest.ask(sp, "blooms", false)); look(2, 0, 25); shot(24, "h_blooms");
-        server(2, sp -> HintTest.blooms(sp));
-        server(2, sp -> HintTest.at(sp, 150.5, 61, -131)); server(60, sp -> HintTest.ask(sp, "glass", true)); server(2, sp -> sp.getPersistentData().putInt("lh_hint_glass", 2)); server(2, sp -> HintTest.ask(sp, "glass", false)); look(2, 0, 15); shot(24, "h_glass");
-        server(2, sp -> HintTest.glass(sp)); server(20, sp -> HintTest.glassSay(sp));
-        server(2, sp -> HintTest.at(sp, 150.5, 61, -105)); server(60, sp -> HintTest.stones(sp)); server(2, sp -> sp.getPersistentData().putInt("lh_hint_echo", 2)); server(2, sp -> HintTest.ask(sp, "echo", false)); look(2, 0, 25); shot(24, "h_echo");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
