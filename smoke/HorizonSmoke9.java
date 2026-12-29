@@ -131,28 +131,20 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(20, "gamemode survival"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "difficulty peaceful"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(10); o.hideGui = true; });
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "difficulty peaceful"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(10); o.hideGui = true; });
         command(2, "effect give @s minecraft:night_vision infinite 0 true");
-        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 3.5)); look(2, 0, 12); shot(320, "f-nave");
-        server(5, com.james.horizon.EmberTest::ride);
-        then(10, () -> net.minecraft.client.Minecraft.getInstance().options.keyUp.setDown(true));
-        look(2, 45, 14); shot(26, "f-roll");
-        server(14, p -> com.james.horizon.EmberTest.at(p, "rolling"));
-        then(20, () -> net.minecraft.client.Minecraft.getInstance().options.keyUp.setDown(false));
-        see(2, net.minecraft.client.CameraType.THIRD_PERSON_BACK); shot(10, "f-third"); see(2, net.minecraft.client.CameraType.FIRST_PERSON);
-        then(5, () -> net.minecraft.client.Minecraft.getInstance().options.keyShift.setDown(true)); then(6, () -> net.minecraft.client.Minecraft.getInstance().options.keyShift.setDown(false));
-        server(10, p -> com.james.horizon.EmberTest.at(p, "off"));
-        command(5, "gamemode creative");
-        server(5, com.james.horizon.EmberTest::valves);
-        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 5.5)); look(2, 0, 16); shot(40, "f-bridge");
-        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 62, 47.5)); look(2, 0, 6); shot(160, "f-lake");
-        server(5, sp -> com.james.horizon.EmberTest.go(sp, 24, 72, 92)); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true); look(2, 140, 24); shot(40, "f-lake2");
-        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 109)); look(2, 0, -14); shot(80, "f-ramp");
-        command(5, "gamemode survival");
-        server(5, sp -> com.james.horizon.EmberTest.go(sp, 11.5, 62, 111)); server(120, com.james.horizon.EmberTest::rocks); look(2, 40, -8); shot(10, "f-ramp2");
-        server(5, com.james.horizon.EmberTest::gag);
-        command(5, "gamemode creative");
-        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 140.5)); look(2, 0, -8); shot(60, "f-keep");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 2.5)); look(2, -4, 8); shot(320, "d-now");
+        server(5, p -> com.james.horizon.EmberTest.hit(p, 0)); shot(30, "d-then");
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 14.5)); look(2, 0, 10); shot(30, "d-gap");
+        server(15, p -> com.james.horizon.EmberTest.hit(p, 1)); shot(30, "d-gap-then");
+        server(15, p -> com.james.horizon.EmberTest.hit(p, 1));
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 26.5)); look(2, 0, 4); shot(20, "d-machine");
+        server(15, p -> com.james.horizon.EmberTest.hit(p, 2)); shot(20, "d-machine-then"); server(60, com.james.horizon.EmberTest::gate);
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 62, 48.5)); look(2, 0, 10); shot(160, "d-abyss");
+        server(5, com.james.horizon.EmberTest::beside); server(5, com.james.horizon.EmberTest::push); server(100, com.james.horizon.EmberTest::ride); server(5, com.james.horizon.EmberTest::beside); shot(8, "d-cart");
+        server(150, com.james.horizon.EmberTest::beside); server(5, sp -> com.james.horizon.EmberTest.go(sp, 13, 68, 62)); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true); look(2, 40, 26); shot(8, "d-bubble"); server(2, com.james.horizon.EmberTest::ride);
+        server(5, com.james.horizon.EmberTest::beside); server(120, com.james.horizon.EmberTest::beside); server(120, com.james.horizon.EmberTest::beside); server(120, com.james.horizon.EmberTest::beside); server(120, com.james.horizon.EmberTest::beside); server(100, com.james.horizon.EmberTest::ride);
+        server(5, sp -> com.james.horizon.EmberTest.go(sp, .5, 61, 109)); look(2, 0, 8); server(100, p -> com.james.horizon.EmberTest.sail(p, 0)); server(2, p -> com.james.horizon.EmberTest.sail(p, 1)); shot(20, "d-sails");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
