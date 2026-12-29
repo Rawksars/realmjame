@@ -131,15 +131,14 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); o.hideGui = true; });
-        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, -260, 94, -981, 0); }); then(180, () -> {});
-        server(2, sp -> com.james.horizon.EmberTest.zoo(sp)); look(2, 0, 0); shot(40, "w_zoo"); command(2, "tp @s -270 96 -980"); look(2, -40, 2); shot(20, "w_slag"); command(2, "kill @e[type=!player]");
-        command(2, "tp @s -120 94 -742"); then(140, () -> {}); command(2, "tp @s -117 94.2 -746"); look(2, 150, 4); shot(20, "w_toma"); command(2, "tp @s -116 94.2 -754"); look(2, -70, 4); shot(20, "w_folk");
-        command(2, "tp @s 14 92 -205"); then(120, () -> {}); look(2, 25, 0); server(2, sp -> com.james.horizon.EmberTest.rocks(sp)); shot(16, "w_roll"); shot(14, "w_roll2"); shot(14, "w_roll3");
-        command(2, "gamemode survival"); command(2, "gamerule doMobSpawning true"); command(2, "effect give @s minecraft:regeneration infinite 4 true"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "gorge0")); then(500, () -> {}); server(2, sp -> com.james.horizon.EmberTest.count(sp, "gorge1")); shot(2, "x_gorge");
-        command(2, "tp @s -215 88 -520"); then(100, () -> {}); command(2, "effect give @s minecraft:fire_resistance infinite 0 true"); look(2, 0, 0); then(140, () -> {}); shot(2, "x_lake1"); then(120, () -> {}); shot(2, "x_lake2"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "lake")); then(160, () -> {}); shot(2, "x_lake3"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "lake2"));
+        command(2, "gamemode survival"); command(2, "gamerule fallDamage false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); });
+        command(2, "effect give @s minecraft:resistance infinite 4 true"); command(2, "effect give @s minecraft:fire_resistance infinite 0 true");
+        server(2, sp -> com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, -215, 88, -530, 0)); then(200, () -> {}); look(2, 0, 0); shot(2, "x_lake1"); then(110, () -> {}); shot(2, "x_lake2"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "lake")); then(150, () -> {}); shot(2, "x_lake3"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "lake2")); then(100, () -> {}); shot(2, "x_lake4");
         command(2, "kill @e[type=lasthorizon:slagback]"); then(30, () -> {}); server(2, sp -> { for (var e : sp.serverLevel().getAllEntities()) if (e instanceof net.minecraft.world.entity.item.ItemEntity i) System.out.println("SHOT TRIAL drop " + i.getItem()); });
-        command(2, "tp @s 245 92 -470"); then(300, () -> {}); look(2, 0, 0); shot(2, "x_gey"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "geyser"));
+        command(2, "tp @s 245 93 -470"); then(260, () -> {}); look(2, 0, 0); shot(2, "x_gey"); then(40, () -> {}); shot(2, "x_gey2"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "geyser"));
+        command(2, "tp @s 60 93 -600"); then(400, () -> {}); look(2, -40, 0); shot(2, "x_road"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "road"));
+        command(2, "tp @s 20 94 -300"); then(120, () -> {}); server(2, sp -> System.out.println("SHOT TRIAL respawn " + sp.getRespawnPosition()));
+        command(2, "clear @s"); server(2, sp -> com.james.horizon.Trials.command(sp, false, 6)); then(80, () -> {}); look(2, 0, -45); shot(2, "x_arena");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
