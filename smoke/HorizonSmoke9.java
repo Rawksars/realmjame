@@ -136,14 +136,6 @@ public class HorizonSmoke9 {
         command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(5, "gamerule doMobSpawning false");
         command(5, "tp @s 3012 154 3020"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true; });
         server(120, com.james.realm.MagTest::build);
-        command(5, "tp @s 3005 152 3006.3"); look(3, 180, 33); shot(100, "k-1");
-        command(5, "tp @s 3018 152 3006.3"); look(3, 180, 33); shot(40, "k-2");
-        command(5, "tp @s 3005 152 3014.3"); look(3, 180, 33); shot(40, "k-3");
-        command(5, "tp @s 3018 152 3014.3"); look(3, 180, 33); shot(40, "k-4");
-        command(5, "tp @s 3005 152 3021"); look(3, 180, 33); shot(40, "k-5");
-        command(5, "tp @s 3018 152 3021"); look(3, 180, 33); shot(40, "k-6");
-        command(5, "tp @s 3036 153 3008"); look(3, 180, 28); shot(60, "k-net");
-        command(5, "tp @s 3040 152.5 3017"); look(3, 180, 22); shot(60, "k-tap");
         server(150, com.james.realm.MagTest::tell);
         server(5, com.james.realm.MagTest::cut);
         server(60, com.james.realm.MagTest::tell);
@@ -155,6 +147,7 @@ public class HorizonSmoke9 {
         shot(130, "k-drill");
         server(5, com.james.realm.MagTest::flown);
         server(200, com.james.realm.MagTest::flown);
+        command(5, "tp @s 3028 155 3024"); look(3, -40, 20); shot(20, "k-bored");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
