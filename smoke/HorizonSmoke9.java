@@ -133,15 +133,25 @@ public class HorizonSmoke9 {
     private static void build() {
         command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; net.minecraft.client.Minecraft.getInstance().options.gamma().set(1.0); });
         command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule doImmediateRespawn true"); command(2, "gamerule keepInventory true");
-        command(5, "horizon volcano hall"); server(200, com.james.horizon.EmberTest.out(0)); server(200, com.james.horizon.EmberTest.out(4)); server(160, com.james.horizon.EmberTest.out(6)); server(120, com.james.horizon.EmberTest::say);
-        server(3, com.james.horizon.EmberTest.in(0)); look(2, 90, 14); shot(24, "v0");
-        server(3, com.james.horizon.EmberTest.in(1)); look(2, -90, 14); shot(24, "v1");
-        server(3, com.james.horizon.EmberTest.in(2)); look(2, 90, 14); shot(24, "v2");
-        server(3, com.james.horizon.EmberTest.in(3)); look(2, -90, 14); shot(24, "v3");
-        server(3, com.james.horizon.EmberTest.in(4)); look(2, 90, 14); shot(24, "v4");
-        server(3, com.james.horizon.EmberTest.in(5)); look(2, -90, 14); shot(24, "v5");
-        server(3, com.james.horizon.EmberTest.in(6)); look(2, -90, 14); shot(24, "v6");
-        server(5, com.james.horizon.EmberTest::stones); server(30, com.james.horizon.EmberTest::lamps); server(20, com.james.horizon.EmberTest::loot); server(5, com.james.horizon.EmberTest::say); server(5, com.james.horizon.EmberTest::unlock); server(5, com.james.horizon.EmberTest::fight); look(2, -90, 0); shot(60, "vk1"); shot(60, "vk2"); shot(60, "vk3"); server(2, com.james.horizon.EmberTest::say); server(5, com.james.horizon.EmberTest::slay); server(100, com.james.horizon.EmberTest::take); server(5, com.james.horizon.EmberTest::marks); server(10, com.james.horizon.EmberTest::loot); server(5, com.james.horizon.EmberTest::map); shot(20, "vmap"); then(2, () -> net.minecraft.client.Minecraft.getInstance().setScreen(null)); server(2, com.james.horizon.EmberTest::great); server(5, com.james.horizon.EmberTest::say);
+        command(5, "horizon desert hall"); server(200, com.james.horizon.EmberTest.out(0)); server(200, com.james.horizon.EmberTest.out(4)); server(160, com.james.horizon.EmberTest.out(6)); server(120, com.james.horizon.EmberTest::say);
+        server(3, com.james.horizon.EmberTest.in(0)); look(2, 90, 14); shot(24, "d0");
+        server(3, com.james.horizon.EmberTest.in(1)); look(2, -90, 14); shot(24, "d1");
+        server(3, com.james.horizon.EmberTest.in(2)); look(2, 90, 14); shot(24, "d2");
+        server(3, com.james.horizon.EmberTest.in(3)); look(2, -90, 14); shot(24, "d3");
+        server(3, com.james.horizon.EmberTest.in(4)); look(2, 90, 14); shot(24, "d4");
+        server(3, com.james.horizon.EmberTest.in(5)); look(2, -90, 14); shot(24, "d5");
+        server(3, com.james.horizon.EmberTest.in(6)); look(2, -90, 14); shot(24, "d6");
+        server(5, com.james.horizon.EmberTest::stones); server(30, com.james.horizon.EmberTest::lamps); server(20, com.james.horizon.EmberTest::loot); server(5, com.james.horizon.EmberTest::say); server(5, com.james.horizon.EmberTest::unlock); server(5, com.james.horizon.EmberTest::fight); look(2, -90, 0); shot(60, "dk1"); shot(60, "dk2"); shot(60, "dk3"); server(2, com.james.horizon.EmberTest::say); server(5, com.james.horizon.EmberTest::slay); server(100, com.james.horizon.EmberTest::take); server(5, com.james.horizon.EmberTest::marks); server(10, com.james.horizon.EmberTest::loot); server(5, com.james.horizon.EmberTest::map); shot(20, "dmap"); then(2, () -> net.minecraft.client.Minecraft.getInstance().setScreen(null)); server(2, com.james.horizon.EmberTest::great); server(5, com.james.horizon.EmberTest::say);
+        command(20, "gamemode creative");
+        command(5, "horizon forea dungeon"); server(200, com.james.horizon.EmberTest.out(0)); server(200, com.james.horizon.EmberTest.out(4)); server(160, com.james.horizon.EmberTest.out(6)); server(120, com.james.horizon.EmberTest::say);
+        server(3, com.james.horizon.EmberTest.in(0)); look(2, 90, 14); shot(24, "f0");
+        server(3, com.james.horizon.EmberTest.in(1)); look(2, -90, 14); shot(24, "f1");
+        server(3, com.james.horizon.EmberTest.in(2)); look(2, 90, 14); shot(24, "f2");
+        server(3, com.james.horizon.EmberTest.in(3)); look(2, -90, 14); shot(24, "f3");
+        server(3, com.james.horizon.EmberTest.in(4)); look(2, 90, 14); shot(24, "f4");
+        server(3, com.james.horizon.EmberTest.in(5)); look(2, -90, 14); shot(24, "f5");
+        server(3, com.james.horizon.EmberTest.in(6)); look(2, -90, 14); shot(24, "f6");
+        server(5, com.james.horizon.EmberTest::stones); server(30, com.james.horizon.EmberTest::lamps); server(20, com.james.horizon.EmberTest::loot); server(5, com.james.horizon.EmberTest::say); server(5, com.james.horizon.EmberTest::unlock); server(5, com.james.horizon.EmberTest::fight); look(2, -90, 0); shot(60, "fk1"); shot(60, "fk2"); shot(60, "fk3"); server(2, com.james.horizon.EmberTest::say); server(5, com.james.horizon.EmberTest::slay); server(100, com.james.horizon.EmberTest::take); server(5, com.james.horizon.EmberTest::marks); server(10, com.james.horizon.EmberTest::loot); server(5, com.james.horizon.EmberTest::map); shot(20, "fmap"); then(2, () -> net.minecraft.client.Minecraft.getInstance().setScreen(null)); server(2, com.james.horizon.EmberTest::great); server(5, com.james.horizon.EmberTest::say);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
