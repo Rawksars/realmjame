@@ -131,11 +131,15 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
-        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(5, "gamerule doMobSpawning false");
-        command(5, "tp @s 3003 104 3005"); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true);
-        server(120, com.james.realm.MagTest::build); look(3, 180, 42); shot(130, "x-factory");
-        server(300, com.james.realm.MagTest::tell); server(700, com.james.realm.MagTest::tell);
+        command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = false; });
+        command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule doImmediateRespawn true");
+        command(5, "tp @s 3000 101 2901"); server(100, com.james.horizon.EmberTest::stage); look(10, 180, 12); shot(50, "a-items");
+        look(2, 180, -4); server(4, com.james.horizon.EmberTest::out); shot(16, "a-moth1"); look(20, 200, 10); shot(24, "a-moth2"); look(4, 180, -14); shot(16, "a-moth3"); server(30, com.james.horizon.EmberTest::say); server(4, com.james.horizon.EmberTest::out); shot(20, "a-eyes"); server(4, com.james.horizon.EmberTest::out); look(2, 170, 20); shot(24, "a-back");
+        command(5, "tp @s 3000 108 3000"); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true);
+        server(120, com.james.realm.MagTest::one); look(2, 180, 25); then(2, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true); shot(50, "b-rise"); shot(70, "b-penta"); command(2, "tp @s 3000.5 101 3003.5"); look(4, 180, -50); shot(30, "b-under"); command(2, "tp @s 2974.5 112 3014.5"); look(4, 180, 40); shot(40, "b-square"); command(2, "tp @s 3027 114 3030"); look(4, 180, 40); shot(40, "b-tri");
+        server(5, com.james.realm.MagTest::two); look(2, 180, 32); shot(150, "b-huge");
+        server(5, com.james.realm.MagTest::three); look(2, 180, -14); shot(160, "c-oracle"); look(2, 160, -8); shot(20, "c-oracle2"); server(2, com.james.realm.MagTest::ask);
+        server(5, com.james.realm.MagTest::ward); look(2, 0, 5); server(120, com.james.realm.MagTest::foes); shot(60, "d-ward"); server(200, com.james.realm.MagTest::after);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
