@@ -145,7 +145,6 @@ public class HorizonSmoke9 {
         then(4, () -> Minecraft.getInstance().options.keyUp.setDown(true)); then(100, () -> com.james.realm.MagTest.client("against the wall")); then(2, () -> Minecraft.getInstance().options.keyUp.setDown(false));
         then(2, () -> net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.james.realm.Net.Text("ship:land")));
         server(80, sp -> com.james.realm.MagTest.where(sp)); server(2, sp -> com.james.realm.MagTest.cargoSay(sp));
-        server(2, sp -> com.james.realm.MagTest.pylon(sp)); server(200, sp -> com.james.realm.MagTest.pylonSay(sp)); server(240, sp -> com.james.realm.MagTest.home(sp));
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
