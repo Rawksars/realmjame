@@ -133,21 +133,19 @@ public class HorizonSmoke9 {
     private static void build() {
         command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; net.minecraft.client.Minecraft.getInstance().options.renderDistance().set(12); });
         command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doMobSpawning false"); command(2, "time set 3000"); command(2, "gamerule doDaylightCycle false");
-        server(2, com.james.horizon.EmberTest::field); server(200, com.james.horizon.EmberTest::ground); server(20, com.james.horizon.EmberTest::build);
-        server(2, com.james.horizon.EmberTest.over(0)); look(2, 180, 28); shot(50, "p00");
-        server(2, com.james.horizon.EmberTest.over(4)); look(2, 180, 28); shot(50, "p04");
-        server(2, com.james.horizon.EmberTest.over(8)); look(2, 180, 28); shot(50, "p10");
-        server(2, com.james.horizon.EmberTest.over(12)); look(2, 180, 28); shot(50, "p14");
-        server(2, com.james.horizon.EmberTest.over(16)); look(2, 180, 28); shot(50, "p20");
-        server(2, com.james.horizon.EmberTest.over(20)); look(2, 180, 28); shot(50, "p24");
-        server(2, com.james.horizon.EmberTest.over(24)); look(2, 180, 28); shot(50, "p30");
-        server(2, com.james.horizon.EmberTest.over(28)); look(2, 180, 28); shot(50, "p34");
-        server(2, com.james.horizon.EmberTest.over(32)); look(2, 180, 28); shot(50, "p40");
-        server(2, com.james.horizon.EmberTest.over(36)); look(2, 180, 28); shot(50, "p44");
-        server(10, com.james.horizon.EmberTest::field); server(40, com.james.horizon.EmberTest::solve); shot(20, "p9"); command(2, "time set 3000");
-        command(2, "horizon forea"); server(260, com.james.horizon.EmberTest::natural);
-        server(2, com.james.horizon.EmberTest.tour(-900,600)); look(2, 180, 30); server(200, com.james.horizon.EmberTest::natural); server(2, com.james.horizon.EmberTest.visit(0)); look(2, 180, 25); shot(120, "v0"); server(2, com.james.horizon.EmberTest.visit(5)); shot(120, "v5");
-        server(2, com.james.horizon.EmberTest.visit(0)); look(2, 180, 25); shot(120, "dforea");
+        command(2, "tp @s 0 90 600"); server(420, com.james.horizon.EmberTest::head); look(2, 180, 8); shot(60, "m0"); then(2, () -> net.minecraft.client.Minecraft.getInstance().options.hideGui = false); server(2, com.james.horizon.EmberTest::incage); shot(40, "m1"); server(2, com.james.horizon.EmberTest::down); then(2, () -> net.minecraft.client.Minecraft.getInstance().setScreen(null)); shot(200, "m2"); server(2, com.james.horizon.EmberTest::men); server(2, com.james.horizon.EmberTest::pay); server(2, com.james.horizon.EmberTest::bell); then(2, () -> net.minecraft.client.Minecraft.getInstance().setScreen(null)); then(2, () -> net.minecraft.client.Minecraft.getInstance().options.hideGui = true);
+        server(100, com.james.horizon.EmberTest::men); server(2, com.james.horizon.EmberTest.at(0, 27, 24, 24)); look(2, 135, 40); shot(80, "m3");
+        server(2, com.james.horizon.EmberTest.at(0, .5, 24, 34)); look(2, 180, 12); shot(110, "a0"); server(2, com.james.horizon.EmberTest.mark(0, 5)); look(2, 180, 14); shot(110, "b0"); server(2, com.james.horizon.EmberTest.mark(0, 14)); shot(100, "c0"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(1, .5, 24, 34)); look(2, 180, 12); shot(110, "a1"); server(2, com.james.horizon.EmberTest.mark(1, 5)); look(2, 180, 14); shot(110, "b1"); server(2, com.james.horizon.EmberTest.mark(1, 14)); shot(100, "c1"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(2, .5, 24, 34)); look(2, 180, 12); shot(110, "a2"); server(2, com.james.horizon.EmberTest.mark(2, 5)); look(2, 180, 14); shot(110, "b2"); server(2, com.james.horizon.EmberTest.mark(2, 14)); shot(100, "c2"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(3, .5, 24, 34)); look(2, 180, 12); shot(110, "a3"); server(2, com.james.horizon.EmberTest.mark(3, 5)); look(2, 180, 14); shot(110, "b3"); server(2, com.james.horizon.EmberTest.mark(3, 14)); shot(100, "c3"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(4, .5, 24, 34)); look(2, 180, 12); shot(110, "a4"); server(2, com.james.horizon.EmberTest.mark(4, 5)); look(2, 180, 14); shot(110, "b4"); server(2, com.james.horizon.EmberTest.mark(4, 14)); shot(100, "c4"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(5, .5, 24, 34)); look(2, 180, 12); shot(110, "a5"); server(2, com.james.horizon.EmberTest.mark(5, 5)); look(2, 180, 14); shot(110, "b5"); server(2, com.james.horizon.EmberTest.mark(5, 14)); shot(100, "c5"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(6, .5, 24, 34)); look(2, 180, 12); shot(110, "a6"); server(2, com.james.horizon.EmberTest.mark(6, 5)); look(2, 180, 14); shot(110, "b6"); server(2, com.james.horizon.EmberTest.mark(6, 14)); shot(100, "c6"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(7, .5, 24, 34)); look(2, 180, 12); shot(110, "a7"); server(2, com.james.horizon.EmberTest.mark(7, 5)); look(2, 180, 14); shot(110, "b7"); server(2, com.james.horizon.EmberTest.mark(7, 14)); shot(100, "c7"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(8, .5, 24, 34)); look(2, 180, 12); shot(110, "a8"); server(2, com.james.horizon.EmberTest.mark(8, 5)); look(2, 180, 14); shot(110, "b8"); server(2, com.james.horizon.EmberTest.mark(8, 14)); shot(100, "c8"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(9, .5, 24, 34)); look(2, 180, 12); shot(110, "a9"); server(2, com.james.horizon.EmberTest.mark(9, 5)); look(2, 180, 14); shot(110, "b9"); server(2, com.james.horizon.EmberTest.mark(9, 14)); shot(100, "c9"); server(60, com.james.horizon.EmberTest::census);
+        server(2, com.james.horizon.EmberTest.at(9, 10.5, 14, 18)); look(2, 150, 0); shot(100, "k0"); server(100, com.james.horizon.EmberTest::king); server(20, com.james.horizon.EmberTest::slay); shot(30, "k1");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
