@@ -131,10 +131,34 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode creative"); then(40, () -> {});
-        then(2, () -> com.james.realm.UiTest.guide(22, 0)); shot(20, "gf0");
-        then(2, () -> com.james.realm.UiTest.guide(22, 20)); shot(20, "gf1");
-        then(2, () -> System.out.println("SHOT TRIAL entries " + com.james.realm.UiTest.entries()));
+        command(2, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule fallDamage false"); command(2, "time set 6000"); command(2, "weather clear");
+        server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
+        command(2, "tp @s 30 214 -8"); then(60, () -> {});
+        server(2, sp -> com.james.realm.MagTest.barrier(sp)); then(60, () -> {});
+        server(2, sp -> com.james.realm.MagTest.barrierSay(sp));
+        look(2, 55, 25); shot(20, "b_l");
+        command(2, "tp @s 4 201 4"); look(2, -45, -10); shot(20, "b_in");
+        server(2, sp -> com.james.realm.MagTest.make(sp, "nexus", 30, -18));
+        server(2, sp -> com.james.realm.MagTest.red(sp));
+        server(2, sp -> com.james.realm.MagTest.make(sp, "runes", 50, -10));
+        server(2, sp -> com.james.realm.MagTest.make(sp, "hammer", 50, 5));
+        server(2, sp -> com.james.realm.MagTest.make(sp, "altar", 34, 32));
+        server(2, sp -> com.james.realm.MagTest.make(sp, "ship", 40, 20));
+        command(2, "tp @s 44 203 -3"); look(2, -150, 15);
+        server(30, sp -> com.james.realm.MagTest.chests(sp)); shot(24, "r_1"); shot(6, "r_2"); shot(9, "r_3"); shot(40, "r_4");
+        server(2, sp -> com.james.realm.MagTest.chestsSay(sp)); server(2, sp -> com.james.realm.MagTest.redSay(sp));
+        command(2, "tp @s 24 204 -4"); look(2, 180, 20); shot(20, "n_red");
+        command(2, "tp @s 36.5 204 30"); look(2, -150, 15); shot(20, "s_before");
+        command(2, "gamemode survival"); command(2, "tp @s 40.5 201 21.5"); look(4, 180, 5);
+        server(4, sp -> com.james.realm.MagTest.fly(sp)); server(10, sp -> com.james.realm.MagTest.where(sp)); then(2, () -> com.james.realm.MagTest.client("still"));
+        then(2, () -> Minecraft.getInstance().options.keyJump.setDown(true)); then(60, () -> com.james.realm.MagTest.client("rising"));
+        then(2, () -> Minecraft.getInstance().options.keyJump.setDown(false)); then(2, () -> Minecraft.getInstance().options.keyUp.setDown(true));
+        then(30, () -> com.james.realm.MagTest.client("ahead")); shot(4, "s_fly"); then(2, () -> com.james.realm.MagTest.client("ahead2"));
+        then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK)); shot(6, "s_third"); then(2, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        then(20, () -> Minecraft.getInstance().options.keyUp.setDown(false)); server(30, sp -> com.james.realm.MagTest.where(sp));
+        then(2, () -> net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.james.realm.Net.Text("ship:land")));
+        server(60, sp -> com.james.realm.MagTest.where(sp)); shot(4, "s_after");
+        command(2, "tp @s 34 205 24"); look(2, 0, 25); shot(20, "k_altar"); command(2, "tp @s 50 205 -1"); look(2, 0, 25); shot(20, "k_hammer");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
