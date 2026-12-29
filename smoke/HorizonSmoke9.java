@@ -131,14 +131,12 @@ public class HorizonSmoke9 {
     }
 
     private static void build() {
-        command(2, "gamemode survival"); command(2, "gamerule fallDamage false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); });
+        command(2, "gamemode survival"); command(2, "gamerule fallDamage false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { var o = net.minecraft.client.Minecraft.getInstance().options; o.renderDistance().set(12); o.hideGui = true; });
         command(2, "effect give @s minecraft:resistance infinite 4 true"); command(2, "effect give @s minecraft:fire_resistance infinite 0 true");
-        server(2, sp -> com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, -215, 88, -530, 0)); then(200, () -> {}); look(2, 0, 0); shot(2, "x_lake1"); then(110, () -> {}); shot(2, "x_lake2"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "lake")); then(150, () -> {}); shot(2, "x_lake3"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "lake2")); then(100, () -> {}); shot(2, "x_lake4");
-        command(2, "kill @e[type=lasthorizon:slagback]"); then(30, () -> {}); server(2, sp -> { for (var e : sp.serverLevel().getAllEntities()) if (e instanceof net.minecraft.world.entity.item.ItemEntity i) System.out.println("SHOT TRIAL drop " + i.getItem()); });
-        command(2, "tp @s 245 93 -470"); then(260, () -> {}); look(2, 0, 0); shot(2, "x_gey"); then(40, () -> {}); shot(2, "x_gey2"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "geyser"));
-        command(2, "tp @s 60 93 -600"); then(400, () -> {}); look(2, -40, 0); shot(2, "x_road"); server(2, sp -> com.james.horizon.EmberTest.count(sp, "road"));
-        command(2, "tp @s 20 94 -300"); then(120, () -> {}); server(2, sp -> System.out.println("SHOT TRIAL respawn " + sp.getRespawnPosition()));
-        command(2, "clear @s"); server(2, sp -> com.james.horizon.Trials.command(sp, false, 6)); then(80, () -> {}); look(2, 0, -45); shot(2, "x_arena");
+        server(2, sp -> com.james.horizon.Titan.move(sp, com.james.horizon.Trials.VOLCANO, -215, 90, -544, 0)); then(120, () -> {}); command(2, "kill @e[type=lasthorizon:flarewing]"); look(2, 0, 0); shot(2, "x_lake1"); then(50, () -> {}); shot(2, "x_lake2"); server(2, sp -> { for (var e : sp.serverLevel().getAllEntities()) if (e.getType().toShortString().equals("slagback")) System.out.println("SHOT TRIAL slag " + e.blockPosition() + " me " + sp.blockPosition()); }); then(100, () -> {}); shot(2, "x_lake3"); then(100, () -> {}); shot(2, "x_lake4"); server(2, sp -> { for (var e : sp.serverLevel().getAllEntities()) if (e.getType().toShortString().equals("slagback")) System.out.println("SHOT TRIAL slag " + e.blockPosition() + " me " + sp.blockPosition()); });
+        command(2, "gamemode creative"); server(2, sp -> com.james.horizon.Trials.command(sp, false, 6)); then(260, () -> {}); look(2, 0, -50); shot(2, "x_arena"); look(2, 0, 0); shot(2, "x_arena2");
+        server(2, sp -> { var l = sp.serverLevel(); System.out.println("SHOT TRIAL roof " + l.getBlockState(new net.minecraft.core.BlockPos(0, 169, 220)) + l.getBlockState(new net.minecraft.core.BlockPos(0, 160, 220)) + l.getBlockState(new net.minecraft.core.BlockPos(0, 190, 220))); });
+        server(2, sp -> com.james.horizon.Trials.command(sp, false, 1)); then(120, () -> {}); shot(2, "x_hall");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
