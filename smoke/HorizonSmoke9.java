@@ -135,9 +135,7 @@ public class HorizonSmoke9 {
         server(2, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
         command(2, "tp @s 0 206 190"); then(60, () -> {});
         server(2, sp -> com.james.realm.MagTest.wild(sp)); then(60, () -> {});
-        command(2, "jr wild 7"); command(2, "tp @s 0 206 180"); look(2, 0, 0); shot(40, "x_7");
-        command(2, "jr wild haywire"); shot(60, "x_mad"); shot(200, "x_mad2"); server(2, sp -> com.james.realm.MagTest.wildSay(sp, "mad"));
-        command(2, "jr wild calm"); server(10, sp -> com.james.realm.MagTest.wildSay(sp, "calmed")); server(600, sp -> com.james.realm.MagTest.wildSay(sp, "healing")); server(1400, sp -> com.james.realm.MagTest.wildSay(sp, "healed")); shot(4, "x_after");
+        command(2, "tp @s 0 206 180"); look(2, 0, -8); shot(40, "x_1"); command(10, "jr wild 7"); shot(40, "x_7"); command(2, "tp @s 9 202 189"); look(2, 40, -20); shot(30, "x_7b"); command(2, "jr wild haywire"); shot(60, "x_mad");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
