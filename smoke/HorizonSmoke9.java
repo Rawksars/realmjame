@@ -134,14 +134,10 @@ public class HorizonSmoke9 {
         command(20, "gamemode creative"); then(2, () -> { net.minecraft.client.Minecraft.getInstance().options.hideGui = true; });
         command(2, "gamerule sendCommandFeedback false"); command(2, "gamerule doDaylightCycle false"); command(2, "time set 13200"); command(2, "gamerule doMobSpawning false");
         command(5, "tp @s 3000 104 3000"); then(100, () -> net.minecraft.client.Minecraft.getInstance().player.getAbilities().flying = true);
-        server(30, com.james.realm.MagTest.go("easy_smelter", 3000, 3000)); command(2, "tp @s 3000.5 104 3001"); look(2, 180, 30); shot(500, "easy_smelter"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("easy_farm", 3040, 3000)); command(2, "tp @s 3040.5 104 3001"); look(2, 180, 30); shot(500, "easy_farm"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("easy_miner", 3080, 3000)); command(2, "tp @s 3080.5 104 3001"); look(2, 180, 30); shot(500, "easy_miner"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("easy_turret", 3120, 3000)); command(2, "tp @s 3120.5 104 3001"); look(2, 180, 30); shot(500, "easy_turret"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("medium_ore_factory", 3160, 3000)); command(2, "tp @s 3160.5 104 3001"); look(2, 180, 30); shot(500, "medium_ore_factory"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("medium_tool_maker", 3200, 3000)); command(2, "tp @s 3200.5 104 3001"); look(2, 180, 30); shot(500, "medium_tool_maker"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("medium_bakery", 3240, 3000)); command(2, "tp @s 3240.5 104 3001"); look(2, 180, 30); shot(500, "medium_bakery"); server(2, com.james.realm.MagTest::say);
-        server(30, com.james.realm.MagTest.go("medium_crystal_garden", 3280, 3000)); command(2, "tp @s 3280.5 104 3001"); look(2, 180, 30); shot(500, "medium_crystal_garden"); server(2, com.james.realm.MagTest::say);
+        server(30, com.james.realm.MagTest.go("hard_casing_forge", 3000, 3000)); command(2, "tp @s 3000.5 112 3001"); look(2, 180, 32); shot(900, "hard_casing_forge"); server(2, com.james.realm.MagTest::say);
+        server(30, com.james.realm.MagTest.go("hard_sky_freight", 3090, 3000)); command(2, "tp @s 3090.5 116 3001"); look(2, 180, 32); shot(900, "hard_sky_freight"); server(2, com.james.realm.MagTest::say);
+        server(30, com.james.realm.MagTest.go("hard_fortress", 3180, 3000)); command(2, "tp @s 3180.5 112 3001"); look(2, 180, 32); shot(300, "hard_fortress"); server(2, com.james.realm.MagTest::say);
+        server(30, com.james.realm.MagTest.go("hard_living_reactor", 3270, 3000)); command(2, "tp @s 3270.5 112 3001"); look(2, 180, 32); shot(1500, "hard_living_reactor"); server(2, com.james.realm.MagTest::say);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
