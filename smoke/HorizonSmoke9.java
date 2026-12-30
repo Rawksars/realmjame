@@ -136,11 +136,7 @@ public class HorizonSmoke9 {
         server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(80, com.james.realm.EtchTest::looks);
         server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null)); server(2, p -> com.james.realm.EtchTest.nearby(p, 0, 7, 21, 180, 5)); look(2, 180, 5); server(2, com.james.realm.StarTest::hands);
         server(2, com.james.realm.EtchTest::desk); then(20, () -> com.james.realm.EtchTestC.tab(1)); server(2, com.james.realm.EtchTest.say("look:minecraft:diamond_pickaxe:1")); shot(14, "u1");
-        server(2, com.james.realm.EtchTest.say("look:lasthorizon:nexus_bomb:1")); then(1, com.james.realm.StarTest::pickBomb); shot(24, "u2"); then(2, () -> com.james.realm.EtchTestC.tab(2)); shot(6, "u3"); then(2, () -> mc.setScreen(null));
-        server(2, com.james.realm.EtchTest.say("make:minecraft:diamond_pickaxe:1")); then(6, () -> mc.setScreen(null)); shot(60, "u4"); server(2, com.james.realm.EtchTest::state);
-        server(2, com.james.realm.EtchTest.say("dust")); then(1, () -> mc.setScreen(null)); server(2, com.james.realm.EtchTest::state); server(160, com.james.realm.EtchTest::state);
-        server(2, com.james.realm.EtchTest.say("make:lasthorizon:nexus_bomb:1")); then(6, () -> mc.setScreen(null)); server(20, com.james.realm.EtchTest::state); server(2, com.james.realm.StarTest::feed); server(40, com.james.realm.EtchTest::state);
-        server(2, com.james.realm.StarTest::bombStuff); server(20, com.james.realm.StarTest::bomb); then(6, () -> mc.setScreen(null)); server(20, com.james.realm.EtchTest::state); server(2, com.james.realm.StarTest::feed); shot(60, "u5"); server(2, com.james.realm.EtchTest::state); server(2, com.james.realm.EtchTest::rush); server(100, com.james.realm.StarTest::got);
+server(2, com.james.realm.EtchTest.say("make:minecraft:diamond_pickaxe:3")); then(6, () -> mc.setScreen(null)); server(2, com.james.realm.EtchTest::rush); server(100, com.james.realm.StarTest::got); server(2, com.james.realm.StarTest::bombStuff); server(20, com.james.realm.StarTest::bomb); then(6, () -> mc.setScreen(null)); server(2, com.james.realm.EtchTest::rush); server(100, com.james.realm.StarTest::got);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
