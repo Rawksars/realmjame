@@ -133,11 +133,9 @@ public class HorizonSmoke9 {
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
         command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear");
-        server(40, com.james.realm.EtchTest::build); server(2, p -> p.teleportTo(p.serverLevel(), com.james.realm.EtchTest.o().getX() + .5, com.james.realm.EtchTest.o().getY(), com.james.realm.EtchTest.o().getZ() + 5.5, 180, -8)); look(2, 180, -8); shot(60, "e2");
-        server(2, p -> p.teleportTo(p.serverLevel(), com.james.realm.EtchTest.o().getX() - .8, com.james.realm.EtchTest.o().getY() + .3, com.james.realm.EtchTest.o().getZ() + 2.6, 180, 0)); look(2, 170, -30); shot(10, "q0");
-        server(2, p -> p.teleportTo(p.serverLevel(), com.james.realm.EtchTest.o().getX() - 6.5, com.james.realm.EtchTest.o().getY(), com.james.realm.EtchTest.o().getZ() + 3, 180, 0)); look(2, 180, -25); shot(10, "s0"); shot(12, "s1");
-        server(2, p -> p.teleportTo(p.serverLevel(), com.james.realm.EtchTest.o().getX() + 7, com.james.realm.EtchTest.o().getY(), com.james.realm.EtchTest.o().getZ() + 5, 180, 0));
-        server(200, com.james.realm.EtchTest::later); server(400, com.james.realm.EtchTest::end); server(4, com.james.realm.EtchTest::check);
+        server(40, com.james.realm.EtchTest::build); server(20, com.james.realm.EtchTest::saved);
+        command(2, "tp @s ~200 ~ ~"); command(100, "jr build peak_reactor_sanctum"); then(200, () -> mc.options.hideGui = true); server(2, com.james.realm.EtchTest::find);
+        server(2, p -> com.james.realm.EtchTest.stand(p, 0, 9)); look(2, 180, -22); shot(60, "o0"); server(2, p -> com.james.realm.EtchTest.stand(p, 3, 8.6)); look(2, 180, -22); shot(20, "o1"); server(2, p -> com.james.realm.EtchTest.stand(p, -3, 8.6)); look(2, 180, -22); shot(20, "o2"); server(2, p -> com.james.realm.EtchTest.stand(p, -9, -1)); look(2, 270, -22); shot(70, "o3");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
