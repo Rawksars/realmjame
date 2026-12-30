@@ -132,15 +132,15 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 140 ~");
-        server(20, com.james.realm.StarTest::price); server(2, com.james.realm.StarTest::walls); server(20, com.james.realm.StarTest::mounts); shot(40, "w0");
-        server(2, com.james.realm.StarTest::hands); shot(20, "h0"); then(2, () -> mc.options.keyAttack.setDown(true)); then(1, () -> net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey())); then(1, () -> mc.options.keyAttack.setDown(false)); shot(2, "h1");
-        then(2, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT)); shot(10, "h2"); then(2, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK)); shot(10, "h3"); then(1, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        command(2, "gamemode survival"); server(2, com.james.realm.StarTest::foe); server(4, com.james.realm.StarTest::use); server(20, com.james.realm.StarTest::hp); server(40, com.james.realm.StarTest::slam); server(40, com.james.realm.StarTest::hp);
-        command(2, "gamemode creative"); command(2, "horizon space"); then(60, () -> mc.options.hideGui = true); look(2, 180, -5); shot(20, "p0"); look(2, 40, 10); shot(10, "p1"); look(2, 280, -30); shot(10, "p2"); look(2, 120, 45); shot(10, "p3"); then(1, () -> mc.options.hideGui = false); look(2, 60, -10);
-        server(4, com.james.realm.StarTest::star); shot(9, "s0"); server(3, com.james.realm.StarTest::go);
-        for (int i = 0; i < 70; i++) { server(1, com.james.realm.StarTest::aiming); if (i == 34) shot(1, "s1"); }
-        server(1, com.james.realm.StarTest::now); shot(10, "s2"); shot(20, "s3"); shot(12, "s4"); shot(6, "s5"); shot(12, "s6"); server(40, com.james.realm.StarTest::now);
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 140 ~"); then(5, () -> mc.gui.getChat().clearMessages(true));
+        server(2, com.james.realm.StarTest::walls); look(2, 180, -8); shot(40, "w0");
+        server(2, com.james.realm.StarTest::hands); shot(20, "h0"); then(1, () -> mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND)); shot(2, "h1"); then(20, () -> mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND)); shot(3, "h4");
+        then(20, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT)); look(2, 0, 0); shot(10, "h2"); then(2, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK)); look(1, 180, 0); then(2, () -> mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND)); shot(3, "h3"); then(1, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        command(2, "horizon space"); then(60, () -> mc.gui.getChat().clearMessages(true)); look(2, 60, -10);
+        for (int n = 0; n < 2; n++) { final int m = n;
+        server(4, com.james.realm.StarTest::star); shot(9, "s0" + m); server(3, com.james.realm.StarTest::go);
+        for (int i = 0; i < 76; i++) { then(1, com.james.realm.StarTest::seen); if (i == 14 || i == 40) shot(1, "s" + (i == 14 ? "1" : "2") + m); }
+        server(1, com.james.realm.StarTest::now); shot(8, "s3" + m); shot(16, "s4" + m); shot(10, "s5" + m); shot(14, "s6" + m); server(60, com.james.realm.StarTest::now); }
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
