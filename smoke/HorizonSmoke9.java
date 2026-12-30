@@ -132,10 +132,12 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear");
-        server(40, com.james.realm.EtchTest::build); server(20, com.james.realm.EtchTest::saved);
-        command(2, "tp @s ~200 ~ ~"); command(100, "jr build peak_reactor_sanctum"); then(200, () -> mc.options.hideGui = true); server(2, com.james.realm.EtchTest::find);
-        server(2, p -> com.james.realm.EtchTest.stand(p, 0, 9)); look(2, 180, -22); shot(60, "o0"); server(2, p -> com.james.realm.EtchTest.stand(p, 3, 8.6)); look(2, 180, -22); shot(20, "o1"); server(2, p -> com.james.realm.EtchTest.stand(p, -3, 8.6)); look(2, 180, -22); shot(20, "o2"); server(2, p -> com.james.realm.EtchTest.stand(p, -9, -1)); look(2, 270, -22); shot(70, "o3");
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
+        server(40, com.james.realm.EtchTest::flat); server(2, p -> p.teleportTo(p.serverLevel(), p.getX() + .5, p.getY(), p.getZ() + 9, 180, 0)); then(2, () -> mc.options.hideGui = true);
+        for (int i = 0; i < 38; i++) { final int k = i; server(2, com.james.realm.EtchTest::nextField); look(1, 180, 12); if (k % 6 == 0) shot(64, "f" + k); else then(64, () -> {}); }
+        server(2, com.james.realm.EtchTest::old); server(10, com.james.realm.EtchTest::olds);
+        String[] ids = {"easy_smelter", "easy_farm", "easy_miner", "easy_turret", "medium_ore_factory", "medium_tool_maker", "medium_bakery", "medium_crystal_garden", "hard_casing_forge"};
+        for (String id : ids) { server(4, com.james.realm.EtchTest.jr(id)); shot(300, id); server(100, com.james.realm.EtchTest.count(id)); }
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
