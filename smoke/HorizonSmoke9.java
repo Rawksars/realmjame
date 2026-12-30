@@ -132,11 +132,24 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
-        server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(80, com.james.realm.EtchTest::looks);
-        server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null)); server(2, p -> com.james.realm.EtchTest.nearby(p, 0, 7, 21, 180, 5)); look(2, 180, 5); server(2, com.james.realm.StarTest::hands);
-        server(2, com.james.realm.EtchTest::desk); then(20, () -> com.james.realm.EtchTestC.tab(1)); server(2, com.james.realm.EtchTest.say("look:minecraft:diamond_pickaxe:1")); shot(14, "u1");
-server(2, com.james.realm.EtchTest.say("make:minecraft:diamond_pickaxe:3")); then(6, () -> mc.setScreen(null)); server(2, com.james.realm.EtchTest::rush); server(100, com.james.realm.StarTest::got); server(2, com.james.realm.StarTest::bombStuff); server(20, com.james.realm.StarTest::bomb); then(6, () -> mc.setScreen(null)); server(2, com.james.realm.EtchTest::rush); server(100, com.james.realm.StarTest::got);
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(12); });
+        command(2, "horizon space");
+        command(20, "tp @s 1000 300 -600"); look(2, 230, 0); shot(30, "x0"); command(2, "tp @s -1100 100 -900"); look(2, 138, 4); shot(30, "x1"); command(2, "tp @s 150 480 1450"); look(2, -20, -10); shot(30, "x2"); command(2, "tp @s 0 128 0"); look(2, 240, -10); shot(20, "x3");
+        command(2, "horizon planet prisma"); command(20, "tp @s 0 178 0"); then(170, () -> mc.gui.getChat().clearMessages(true));
+        look(2, 0, 0); shot(16, "p0");
+        look(2, 120, 5); shot(16, "p1");
+        look(2, 240, -15); shot(16, "p2");
+        command(2, "tp @s 90 150 60"); look(2, 200, 0); shot(90, "p3");
+        command(2, "horizon planet volthar"); command(20, "tp @s 0 178 0"); then(170, () -> mc.gui.getChat().clearMessages(true));
+        look(2, 0, 5); shot(16, "v0");
+        look(2, 120, 15); shot(16, "v1");
+        look(2, 240, -15); shot(16, "v2");
+        command(2, "tp @s 60 150 50"); look(2, 200, 0); shot(90, "v3");
+        command(2, "horizon planet aurelis"); command(20, "tp @s 0 178 0"); then(170, () -> mc.gui.getChat().clearMessages(true));
+        look(2, 60, 0); shot(16, "a0");
+        look(2, 150, 5); shot(16, "a1");
+        look(2, 250, -20); shot(16, "a2");
+        command(2, "tp @s 120 130 90"); look(2, 200, 0); shot(90, "a3");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
