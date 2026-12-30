@@ -132,14 +132,12 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 3000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
-        server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(80, com.james.realm.EtchTest::looks); server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null));
-        server(2, com.james.realm.StarTest::shipStuff); server(2, com.james.realm.StarTest::build); then(6, () -> { mc.setScreen(null); mc.gui.getChat().clearMessages(true); mc.options.hideGui = true; });
-        server(2, com.james.realm.StarTest.watch(.6, 26, 9)); look(2, 124, 14); server(2, com.james.realm.StarTest.part(.12)); shot(60, "c0"); server(2, com.james.realm.StarTest.part(.5)); shot(70, "c1"); server(2, com.james.realm.StarTest.watch(2.2, 17, 6)); look(2, -144, 14); server(2, com.james.realm.StarTest.part(.8)); shot(70, "c2");
-        then(1, () -> mc.options.hideGui = false); command(2, "horizon space"); command(20, "tp @s -1500 40 -1080"); server(4, com.james.realm.StarTest::ship); server(4, com.james.realm.StarTest::board); look(1, 180, 0); then(4, () -> { mc.options.keyUp.setDown(true); }); server(60, com.james.realm.StarTest::flew); shot(60, "e0"); then(1, () -> { mc.options.keyUp.setDown(true); }); look(1, 200, 20); shot(60, "e1"); server(2, com.james.realm.StarTest::flew); 
-        look(1, 200, -80); then(1, () -> { mc.options.keyUp.setDown(true); mc.options.keySprint.setDown(true); }); server(100, com.james.realm.StarTest::flew); 
-        command(2, "execute in lasthorizon:space run tp @s 0 60 0"); server(20, com.james.realm.StarTest::ship); server(4, com.james.realm.StarTest::board); look(1, 10, 80); then(1, () -> { mc.options.keyUp.setDown(true); mc.options.keySprint.setDown(true); }); server(80, com.james.realm.StarTest::flew); 
-        then(1, () -> { mc.options.keyUp.setDown(false); mc.options.keySprint.setDown(false); mc.options.keyShift.setDown(true); }); server(30, com.james.realm.StarTest::flew); then(1, () -> mc.options.keyShift.setDown(false)); server(100, com.james.realm.StarTest::flew);
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 6000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear");
+        command(2, "horizon start 1000"); then(2, () -> mc.options.hideGui = true); command(2, "horizon space"); command(2, "horizon goto 15"); command(10, "tp @s 300 250 500"); then(30, () -> com.james.realm.StarTest.toward(-900, -400, -700)); shot(30, "s0");
+        command(2, "horizon goto 55"); shot(60, "s1"); command(2, "horizon goto 85"); shot(60, "s2"); command(2, "tp @s 700 -300 900"); then(10, () -> com.james.realm.StarTest.toward(-540, -640, -330)); shot(20, "s3"); server(2, com.james.realm.StarTest::war);
+        command(2, "horizon goto 70"); server(20, p -> com.james.horizon.Director.annihilate(p.server, false)); shot(50, "t0"); shot(80, "t1"); shot(30, "t2"); shot(40, "t3"); shot(80, "t4"); shot(170, "t5"); then(60, () -> {});
+        command(2, "horizon goto 70"); server(20, p -> com.james.horizon.Director.annihilate(p.server, true)); shot(120, "u0"); shot(130, "u1"); shot(150, "u2"); then(100, () -> {});
+        command(2, "horizon goto 95"); command(2, "horizon fuse"); shot(100, "f0"); shot(90, "f1"); shot(70, "f2"); shot(60, "f3"); then(130, () -> {}); command(1, "tp @s 200 60 260"); then(10, () -> com.james.realm.StarTest.toward(0, -160, 60)); shot(10, "f4"); shot(200, "f5"); server(2, com.james.realm.StarTest::war);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
