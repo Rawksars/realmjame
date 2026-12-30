@@ -132,13 +132,12 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); then(5, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(10); });
-        command(2, "wonder sword"); look(2, 135, 12); shot(560, "w_sword");
-        command(2, "wonder hand"); look(2, 135, 12); shot(560, "w_hand");
-        command(2, "wonder bridge"); look(2, 135, 12); shot(560, "w_bridge");
-        command(2, "wonder stones"); look(2, 135, 12); shot(560, "w_stones");
-        command(2, "wonder stacks"); look(2, 135, 12); shot(560, "w_stacks");
-        command(2, "wonder grove"); look(2, 135, 12); shot(560, "w_grove");
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); then(5, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(7); });
+        command(2, "wonder undergarden"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_undergarden"); look(1, -60, 6); shot(12, "i_undergarden");
+        command(2, "wonder cathedral"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_cathedral"); look(1, -60, 6); shot(12, "i_cathedral");
+        command(2, "wonder lake"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_lake"); look(1, -60, 6); shot(12, "i_lake");
+        command(2, "wonder chasm"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_chasm"); look(1, -60, 6); shot(12, "i_chasm");
+        command(2, "wonder lostcity"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_lostcity"); look(1, -60, 6); shot(12, "i_lostcity");
         server(1, com.james.realm.StarTest::cost);    }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
