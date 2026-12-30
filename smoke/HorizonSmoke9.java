@@ -132,24 +132,18 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(12); });
-        command(2, "horizon space");
-        command(20, "tp @s 1000 300 -600"); look(2, 230, 0); shot(30, "x0"); command(2, "tp @s -1100 100 -900"); look(2, 138, 4); shot(30, "x1"); command(2, "tp @s 150 480 1450"); look(2, -20, -10); shot(30, "x2"); command(2, "tp @s 0 128 0"); look(2, 240, -10); shot(20, "x3");
-        command(2, "horizon planet prisma"); command(20, "tp @s 0 178 0"); then(170, () -> mc.gui.getChat().clearMessages(true));
-        look(2, 0, 0); shot(16, "p0");
-        look(2, 120, 5); shot(16, "p1");
-        look(2, 240, -15); shot(16, "p2");
-        command(2, "tp @s 90 150 60"); look(2, 200, 0); shot(90, "p3");
-        command(2, "horizon planet volthar"); command(20, "tp @s 0 178 0"); then(170, () -> mc.gui.getChat().clearMessages(true));
-        look(2, 0, 5); shot(16, "v0");
-        look(2, 120, 15); shot(16, "v1");
-        look(2, 240, -15); shot(16, "v2");
-        command(2, "tp @s 60 150 50"); look(2, 200, 0); shot(90, "v3");
-        command(2, "horizon planet aurelis"); command(20, "tp @s 0 178 0"); then(170, () -> mc.gui.getChat().clearMessages(true));
-        look(2, 60, 0); shot(16, "a0");
-        look(2, 150, 5); shot(16, "a1");
-        look(2, 250, -20); shot(16, "a2");
-        command(2, "tp @s 120 130 90"); look(2, 200, 0); shot(90, "a3");
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(9); mc.options.fov().set(85); });
+        server(2, com.james.realm.StarTest::time);
+        command(2, "horizon space"); command(20, "tp @s 1000 300 -600"); look(2, 230, 0); shot(10, "x0"); command(2, "tp @s -1100 100 -900"); look(2, 138, 4); shot(10, "x1"); command(2, "tp @s 150 480 1450"); look(2, -20, -10); shot(10, "x2");
+        command(2, "horizon planet prisma"); command(4, "tp @s 40 165 60"); look(2, 200, 5); then(260, () -> mc.gui.getChat().clearMessages(true));
+        look(2, 200, 5); shot(20, "p0");
+        look(2, 75, -12); shot(20, "p1");
+        command(2, "horizon planet volthar"); command(4, "tp @s 30 172 40"); look(2, 0, 12); then(260, () -> mc.gui.getChat().clearMessages(true));
+        look(2, 0, 12); shot(20, "v0");
+        look(2, 120, 0); shot(20, "v1");
+        command(2, "horizon planet aurelis"); command(4, "tp @s 70 120 60"); look(2, 150, 5); then(260, () -> mc.gui.getChat().clearMessages(true));
+        look(2, 150, 5); shot(20, "a0");
+        look(2, 60, -8); shot(20, "a1");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
