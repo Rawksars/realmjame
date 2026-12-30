@@ -132,15 +132,15 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 140 ~"); then(5, () -> mc.gui.getChat().clearMessages(true));
-        server(2, com.james.realm.StarTest::walls); look(2, 180, -8); shot(40, "w0");
-        server(2, com.james.realm.StarTest::hands); shot(20, "h0"); then(1, () -> mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND)); shot(2, "h1"); then(20, () -> mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND)); shot(3, "h4");
-        then(20, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT)); look(2, 0, 0); shot(10, "h2"); then(2, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK)); look(1, 180, 0); then(2, () -> mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND)); shot(3, "h3"); then(1, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        command(2, "horizon space"); then(60, () -> mc.gui.getChat().clearMessages(true)); look(2, 60, -10);
-        for (int n = 0; n < 2; n++) { final int m = n;
-        server(4, com.james.realm.StarTest::star); shot(9, "s0" + m); server(3, com.james.realm.StarTest::go);
-        for (int i = 0; i < 76; i++) { then(1, com.james.realm.StarTest::seen); if (i == 14 || i == 40) shot(1, "s" + (i == 14 ? "1" : "2") + m); }
-        server(1, com.james.realm.StarTest::now); shot(8, "s3" + m); shot(16, "s4" + m); shot(10, "s5" + m); shot(14, "s6" + m); server(60, com.james.realm.StarTest::now); }
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
+        server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(80, com.james.realm.EtchTest::looks);
+        server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null)); server(2, p -> com.james.realm.EtchTest.nearby(p, 0, 7, 21, 180, 5)); look(2, 180, 5); server(2, com.james.realm.StarTest::hands);
+        server(2, com.james.realm.EtchTest::desk); then(20, () -> com.james.realm.EtchTestC.tab(1)); server(2, com.james.realm.EtchTest.say("look:minecraft:diamond_pickaxe:1")); shot(14, "u1");
+        server(2, com.james.realm.EtchTest.say("look:lasthorizon:nexus_bomb:1")); then(1, com.james.realm.StarTest::pickBomb); shot(24, "u2"); then(2, () -> com.james.realm.EtchTestC.tab(2)); shot(6, "u3"); then(2, () -> mc.setScreen(null));
+        server(2, com.james.realm.EtchTest.say("make:minecraft:diamond_pickaxe:1")); then(6, () -> mc.setScreen(null)); shot(60, "u4"); server(2, com.james.realm.EtchTest::state);
+        server(2, com.james.realm.EtchTest.say("dust")); then(1, () -> mc.setScreen(null)); server(2, com.james.realm.EtchTest::state); server(160, com.james.realm.EtchTest::state);
+        server(2, com.james.realm.EtchTest.say("make:lasthorizon:nexus_bomb:1")); then(6, () -> mc.setScreen(null)); server(20, com.james.realm.EtchTest::state); server(2, com.james.realm.StarTest::feed); server(40, com.james.realm.EtchTest::state);
+        server(2, com.james.realm.StarTest::bombStuff); server(20, com.james.realm.StarTest::bomb); then(6, () -> mc.setScreen(null)); server(20, com.james.realm.EtchTest::state); server(2, com.james.realm.StarTest::feed); shot(60, "u5"); server(2, com.james.realm.EtchTest::state); server(2, com.james.realm.EtchTest::rush); server(100, com.james.realm.StarTest::got);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
