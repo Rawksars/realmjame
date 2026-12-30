@@ -133,11 +133,12 @@ public class HorizonSmoke9 {
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
         command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
-        server(40, com.james.realm.EtchTest::flat); server(2, p -> p.teleportTo(p.serverLevel(), p.getX() + .5, p.getY(), p.getZ() + 9, 180, 0)); then(2, () -> mc.options.hideGui = true);
-        for (int i = 0; i < 38; i++) { final int k = i; server(2, com.james.realm.EtchTest::nextField); look(1, 180, 12); if (k % 6 == 0) shot(64, "f" + k); else then(64, () -> {}); }
-        server(2, com.james.realm.EtchTest::old); server(10, com.james.realm.EtchTest::olds);
-        String[] ids = {"easy_smelter", "easy_farm", "easy_miner", "easy_turret", "medium_ore_factory", "medium_tool_maker", "medium_bakery", "medium_crystal_garden", "hard_casing_forge"};
-        for (String id : ids) { server(4, com.james.realm.EtchTest.jr(id)); shot(300, id); server(100, com.james.realm.EtchTest.count(id)); }
+        server(40, com.james.realm.EtchTest::flat); server(2, p -> p.teleportTo(p.serverLevel(), p.getX() + .5, p.getY(), p.getZ() + 6, 180, 0)); server(2, com.james.realm.EtchTest::few); then(2, () -> mc.options.hideGui = true);
+        for (int i = 0; i < 5; i++) { server(2, com.james.realm.EtchTest::nextField); look(1, 180, 0); then(76, () -> {}); }
+        server(2, com.james.realm.EtchTest::nextField); shot(70, "p0"); then(2, () -> mc.options.hideGui = false); server(2, com.james.realm.EtchTest::report);
+        server(2, com.james.realm.EtchTest::pull); look(1, 180, 0); shot(16, "p1"); look(1, 150, 5); shot(10, "p2"); server(2, com.james.realm.EtchTest::healed); server(2, com.james.realm.EtchTest::tied); shot(60, "p3"); look(1, 214, 0); server(60, com.james.realm.EtchTest::after); shot(4, "p4"); then(2, () -> mc.options.hideGui = true);
+        String[] ids = {"hard_sky_freight", "hard_fortress", "hard_living_reactor", "peak_world_engine"};
+        for (String id : ids) { server(4, com.james.realm.EtchTest.jr(id)); shot(id.startsWith("peak") ? 500 : 420, id); server(200, com.james.realm.EtchTest.count(id)); }
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
