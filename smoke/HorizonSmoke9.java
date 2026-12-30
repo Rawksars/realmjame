@@ -132,13 +132,19 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 3000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
-        server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(80, com.james.realm.EtchTest::looks); server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null));
-        server(2, com.james.realm.StarTest::shipStuff); server(2, com.james.realm.StarTest::build); then(6, () -> { mc.setScreen(null); mc.gui.getChat().clearMessages(true); });
-        server(2, com.james.realm.StarTest.watch(.6, 24, 7)); server(2, com.james.realm.StarTest.part(.6)); look(2, 124, 10); then(40, () -> com.james.realm.StarTest.hands()); shot(20, "c1"); for (int i = 0; i < 3; i++) { then(8, () -> com.james.realm.StarTest.solve(false)); shot(3, "h" + i); then(12, () -> com.james.realm.StarTest.solve(true)); }
-        then(5, () -> { mc.setScreen(null); mc.options.hideGui = true; }); command(2, "tp @s ~ 160 ~"); command(2, "fill ~-20 159 ~-30 ~20 159 ~12 minecraft:grass_block"); server(2, com.james.realm.StarTest.hulk("COLOSSUS", 15)); look(2, 180, -24); shot(20, "b0"); then(1, () -> mc.options.hideGui = false); server(5, com.james.realm.StarTest::mount); look(2, 180, 14); shot(20, "e0"); server(1, com.james.realm.StarTest.hulkDo("a")); shot(9, "e1"); shot(6, "e2"); server(20, com.james.realm.StarTest.hulkDo("b")); shot(28, "e3"); then(60, () -> mc.options.keyUp.setDown(true)); shot(16, "e4"); then(1, () -> mc.options.keyUp.setDown(false));
-        command(1, "tp @s ~ ~ ~26"); then(1, () -> mc.options.hideGui = true); server(2, com.james.realm.StarTest.hulk("MECH", 6)); look(2, 180, -12); shot(20, "a0");
-    }
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); then(5, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(12); });
+        command(2, "wonder pillars"); look(2, 135, 14); shot(190, "w_pillars");
+        command(2, "wonder arch"); look(2, 135, 14); shot(190, "w_arch");
+        command(2, "wonder drifting"); look(2, 135, 14); shot(190, "w_drifting");
+        command(2, "wonder worldtree"); look(2, 135, 14); shot(190, "w_worldtree");
+        command(2, "wonder king"); look(2, 135, 14); shot(190, "w_king");
+        command(2, "wonder sword"); look(2, 135, 14); shot(190, "w_sword");
+        command(2, "wonder hand"); look(2, 135, 14); shot(190, "w_hand");
+        command(2, "wonder bridge"); look(2, 135, 14); shot(190, "w_bridge");
+        command(2, "wonder stones"); look(2, 135, 14); shot(190, "w_stones");
+        command(2, "wonder stacks"); look(2, 135, 14); shot(190, "w_stacks");
+        command(2, "wonder grove"); look(2, 135, 14); shot(190, "w_grove");
+            }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
