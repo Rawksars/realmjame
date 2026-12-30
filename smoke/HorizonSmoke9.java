@@ -132,12 +132,12 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 6000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear");
-        then(2, () -> mc.options.hideGui = true); command(2, "horizon space"); command(20, "horizon start 1000"); command(2, "horizon goto 55"); command(10, "tp @s 822 500 -2363"); look(10, 37, 22); shot(60, "s0");
-        command(2, "horizon goto 88"); shot(70, "s1"); command(2, "tp @s 300 200 -900"); look(2, 50, 36); shot(20, "s2"); command(2, "tp @s 822 500 -2363"); look(2, 37, 24);
-        command(2, "horizon goto 70"); server(50, p -> com.james.horizon.Director.annihilate(p.server, false)); shot(50, "t0"); shot(80, "t1"); shot(30, "t2"); shot(50, "t3"); shot(80, "t4"); shot(150, "t5"); then(80, () -> {});
-        command(2, "horizon goto 70"); server(20, p -> com.james.horizon.Director.annihilate(p.server, true)); shot(120, "u0"); shot(120, "u1"); shot(110, "u2"); then(150, () -> {});
-        command(2, "horizon goto 95"); command(2, "horizon fuse"); shot(100, "f0"); shot(90, "f1"); shot(55, "f2"); shot(70, "f3"); then(130, () -> {}); command(1, "tp @s 0 128 0"); look(2, 0, 45); shot(10, "f4"); look(2, 60, 45); shot(10, "f5"); look(2, 300, 45); shot(10, "f6"); look(2, 180, 45); shot(10, "f7"); server(2, com.james.realm.StarTest::war);
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 6000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 150 ~"); then(5, () -> mc.gui.getChat().clearMessages(true));
+        server(2, com.james.realm.StarTest::gun); then(2, () -> mc.options.hideGui = true); command(2, "tp @s ~20 ~2 ~4"); look(2, 145, -12); shot(30, "g0"); command(2, "tp @s ~-34 ~4 ~-4"); look(2, -118, -8); shot(20, "g1");
+        command(2, "horizon start 1000"); command(2, "horizon goto 40"); then(330, () -> {}); server(1, com.james.realm.StarTest::full); then(1, () -> mc.options.hideGui = false); server(2, com.james.realm.StarTest::gunUse); shot(20, "g2"); then(1, () -> mc.setScreen(null)); shot(60, "g3");
+        server(2, com.james.realm.StarTest::fire); shot(45, "h0"); shot(50, "h1"); shot(45, "h2"); shot(28, "h3");
+        shot(40, "k0"); shot(50, "k1"); shot(50, "k2"); shot(40, "k3"); shot(50, "k4"); shot(60, "k5"); then(120, () -> {}); server(1, com.james.realm.StarTest::war); shot(10, "k6");
+        then(1, () -> mc.options.hideGui = true); command(2, "horizon space"); command(10, "tp @s 822 500 -2363"); look(2, 37, 24); command(2, "horizon goto 88"); shot(60, "s1"); command(2, "horizon goto 95"); command(2, "horizon fuse"); shot(130, "f0"); shot(60, "f1"); then(250, () -> {}); command(1, "tp @s 0 128 0"); look(2, 0, 45); shot(10, "f4"); look(2, 60, 45); shot(10, "f5"); look(2, 300, 45); shot(10, "f6"); look(2, 120, 45); shot(10, "f7");
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
