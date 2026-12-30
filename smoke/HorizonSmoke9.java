@@ -132,13 +132,10 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); then(5, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(7); });
-        command(2, "wonder chasm"); command(20, "tp @s ~ ~12 ~"); look(2, 0, 4); shot(330, "h_chasm"); look(1, 90, 20); shot(12, "i_chasm");
-        command(2, "wonder dragon"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_dragon"); look(1, -60, 6); shot(12, "i_dragon");
-        command(2, "wonder shroomhall"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_shroomhall"); look(1, -60, 6); shot(12, "i_shroomhall");
-        command(2, "wonder skyhall"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_skyhall"); look(1, -60, 6); shot(12, "i_skyhall");
-        command(2, "wonder clockwork"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_clockwork"); look(1, -60, 6); shot(12, "i_clockwork");
-        command(2, "wonder king"); then(200, () -> {}); command(1, "tp @s ~30 ~-20 ~30"); command(20, "horizon puzzle 3"); look(2, 20, 25); shot(60, "p0"); server(1, com.james.realm.StarTest::cost);    }
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 180 ~"); command(2, "fill ~-20 179 ~-20 ~20 179 ~12 minecraft:grass_block"); then(5, () -> { mc.gui.getChat().clearMessages(true); mc.options.renderDistance().set(9); });
+        server(3, com.james.realm.StarTest::crowd); look(2, 180, 4); shot(30, "a0"); command(1, "tp @s ~-5 ~ ~-2.5"); look(2, 180, 4); shot(12, "a1"); command(1, "tp @s ~7 ~ ~"); shot(12, "a2"); server(2, com.james.realm.StarTest::vtalk); shot(30, "a3"); server(2, com.james.realm.StarTest.vdo("ask")); shot(24, "a4"); server(2, com.james.realm.StarTest.vdo("yes")); shot(24, "a5"); then(2, () -> mc.setScreen(null)); shot(30, "a6");
+        command(2, "town plains"); look(2, 135, 24); server(420, com.james.realm.StarTest::town); shot(2, "b0"); command(2, "tp @s ~-30 ~-22 ~-30"); shot(40, "b1"); command(2, "town desert"); look(2, 135, 24); server(420, com.james.realm.StarTest::town); shot(2, "c0"); command(2, "town snow"); server(420, com.james.realm.StarTest::town); shot(2, "d0"); command(1, "horizon start 1000"); command(2, "horizon goto 75"); command(2, "tp @s ~-32 ~-22 ~-32"); shot(120, "d1"); shot(60, "d2");
+    }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
