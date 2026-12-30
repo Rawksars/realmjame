@@ -132,19 +132,13 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); then(5, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(12); });
-        command(2, "wonder pillars"); look(2, 135, 14); shot(190, "w_pillars");
-        command(2, "wonder arch"); look(2, 135, 14); shot(190, "w_arch");
-        command(2, "wonder drifting"); look(2, 135, 14); shot(190, "w_drifting");
-        command(2, "wonder worldtree"); look(2, 135, 14); shot(190, "w_worldtree");
-        command(2, "wonder king"); look(2, 135, 14); shot(190, "w_king");
-        command(2, "wonder sword"); look(2, 135, 14); shot(190, "w_sword");
-        command(2, "wonder hand"); look(2, 135, 14); shot(190, "w_hand");
-        command(2, "wonder bridge"); look(2, 135, 14); shot(190, "w_bridge");
-        command(2, "wonder stones"); look(2, 135, 14); shot(190, "w_stones");
-        command(2, "wonder stacks"); look(2, 135, 14); shot(190, "w_stacks");
-        command(2, "wonder grove"); look(2, 135, 14); shot(190, "w_grove");
-            }
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); then(5, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(10); });
+        command(2, "wonder pillars"); look(2, 135, 12); shot(560, "w_pillars");
+        command(2, "wonder worldtree"); look(2, 135, 12); shot(560, "w_worldtree");
+        command(2, "wonder king"); look(2, 135, 12); shot(560, "w_king");
+        command(2, "wonder arch"); look(2, 135, 12); shot(560, "w_arch");
+        command(2, "wonder drifting"); look(2, 135, 12); shot(560, "w_drifting");
+        server(1, com.james.realm.StarTest::cost);    }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
