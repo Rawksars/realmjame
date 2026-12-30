@@ -132,18 +132,11 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); then(2, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(9); mc.options.fov().set(85); });
-        server(2, com.james.realm.StarTest::time);
-        command(2, "horizon space"); command(20, "tp @s 1000 300 -600"); look(2, 230, 0); shot(10, "x0"); command(2, "tp @s -1100 100 -900"); look(2, 138, 4); shot(10, "x1"); command(2, "tp @s 150 480 1450"); look(2, -20, -10); shot(10, "x2");
-        command(2, "horizon planet prisma"); command(4, "tp @s 40 165 60"); look(2, 200, 5); then(260, () -> mc.gui.getChat().clearMessages(true));
-        look(2, 200, 5); shot(20, "p0");
-        look(2, 75, -12); shot(20, "p1");
-        command(2, "horizon planet volthar"); command(4, "tp @s 30 172 40"); look(2, 0, 12); then(260, () -> mc.gui.getChat().clearMessages(true));
-        look(2, 0, 12); shot(20, "v0");
-        look(2, 120, 0); shot(20, "v1");
-        command(2, "horizon planet aurelis"); command(4, "tp @s 70 120 60"); look(2, 150, 5); then(260, () -> mc.gui.getChat().clearMessages(true));
-        look(2, 150, 5); shot(20, "a0");
-        look(2, 60, -8); shot(20, "a1");
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 3000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 180 ~"); then(5, () -> mc.gui.getChat().clearMessages(true));
+        server(2, com.james.realm.StarTest::walls); server(4, com.james.realm.StarTest::ship); command(2, "tp @s ~9 ~3 ~-1"); look(2, 145, 12); then(1, () -> mc.options.hideGui = true); shot(40, "a0"); command(2, "tp @s ~-20 ~3 ~-18"); look(2, -65, 20); shot(20, "a1"); command(2, "tp @s ~6 ~6 ~20"); look(2, 215, 45); shot(20, "a2"); then(1, () -> mc.options.hideGui = false);
+        server(2, com.james.realm.StarTest::board); shot(30, "b0"); look(1, 90, -12); then(1, () -> { mc.options.keyUp.setDown(true); }); shot(30, "b1"); look(1, 140, -20); shot(12, "b2"); server(1, com.james.realm.StarTest::flew);
+        then(1, () -> mc.options.keySprint.setDown(true)); look(1, 140, -80); server(200, com.james.realm.StarTest::flew); shot(100, "b3"); server(2, com.james.realm.StarTest::flew); look(1, 175, -6); shot(50, "b4"); server(1, com.james.realm.StarTest::flew);
+        then(1, () -> { mc.options.keyUp.setDown(false); mc.options.keySprint.setDown(false); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); }); shot(40, "b5"); server(2, com.james.realm.StarTest::flew);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
