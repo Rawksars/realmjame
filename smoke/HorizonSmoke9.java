@@ -133,12 +133,12 @@ public class HorizonSmoke9 {
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
         command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 2500"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); then(5, () -> { mc.options.hideGui = true; mc.options.renderDistance().set(7); });
-        command(2, "wonder undergarden"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_undergarden"); look(1, -60, 6); shot(12, "i_undergarden");
-        command(2, "wonder cathedral"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_cathedral"); look(1, -60, 6); shot(12, "i_cathedral");
-        command(2, "wonder lake"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_lake"); look(1, -60, 6); shot(12, "i_lake");
-        command(2, "wonder chasm"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_chasm"); look(1, -60, 6); shot(12, "i_chasm");
-        command(2, "wonder lostcity"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_lostcity"); look(1, -60, 6); shot(12, "i_lostcity");
-        server(1, com.james.realm.StarTest::cost);    }
+        command(2, "wonder chasm"); command(20, "tp @s ~ ~12 ~"); look(2, 0, 4); shot(330, "h_chasm"); look(1, 90, 20); shot(12, "i_chasm");
+        command(2, "wonder dragon"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_dragon"); look(1, -60, 6); shot(12, "i_dragon");
+        command(2, "wonder shroomhall"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_shroomhall"); look(1, -60, 6); shot(12, "i_shroomhall");
+        command(2, "wonder skyhall"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_skyhall"); look(1, -60, 6); shot(12, "i_skyhall");
+        command(2, "wonder clockwork"); command(20, "tp @s ~-22 ~5 ~8"); look(2, -115, 4); shot(330, "h_clockwork"); look(1, -60, 6); shot(12, "i_clockwork");
+        command(2, "wonder king"); then(200, () -> {}); command(1, "tp @s ~30 ~-20 ~30"); command(20, "horizon puzzle 3"); look(2, 20, 25); shot(60, "p0"); server(1, com.james.realm.StarTest::cost);    }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
 
