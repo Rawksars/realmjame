@@ -132,14 +132,11 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 14000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
-        server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(80, com.james.realm.EtchTest::looks);
-        server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null)); server(2, p -> com.james.realm.EtchTest.nearby(p, 0, 0, 12, 180, 0)); look(2, 180, -8);
-        server(20, com.james.realm.EtchTest.say("rift:minecraft:the_nether")); then(6, () -> mc.setScreen(null)); shot(120, "r0"); server(2, com.james.realm.EtchTest::rush); shot(140, "r4"); shot(30, "r5"); shot(40, "r6"); shot(30, "r8");
-        server(60, com.james.realm.EtchTest::rift); server(60, com.james.realm.EtchTest::where); look(2, 90, 0); shot(30, "r7"); server(2, com.james.realm.EtchTest::where);
-        command(2, "execute in minecraft:overworld run tp @s 0 100 0"); server(40, com.james.realm.EtchTest::where);
-
-        server(20, com.james.realm.EtchTest::glove); shot(30, "k0"); server(2, com.james.realm.EtchTest::sleep);
+        command(20, "gamemode creative"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 5000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
+        server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(60, com.james.realm.EtchTest::meadow);
+        server(20, com.james.realm.EtchTest.mad(7, 28)); server(240, com.james.realm.EtchTest::mood); shot(2, "a0");
+        server(20, com.james.realm.EtchTest.mad(7, 2)); shot(200, "a1"); server(200, com.james.realm.EtchTest::mood); server(400, com.james.realm.EtchTest::mood); shot(300, "a2"); server(200, com.james.realm.EtchTest::mood);
+        server(20, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null)); server(10, com.james.realm.EtchTest.mad(4, 1)); server(400, com.james.realm.EtchTest::mood); shot(300, "a3"); server(300, com.james.realm.EtchTest::mood); command(2, "gamemode survival"); server(20, com.james.realm.EtchTest.mad(7, 1)); server(400, com.james.realm.EtchTest::mood); server(500, com.james.realm.EtchTest::mood);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
