@@ -132,13 +132,15 @@ public class HorizonSmoke9 {
 
     private static void build() {
         var mc = net.minecraft.client.Minecraft.getInstance();
-        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 13000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
+        command(20, "gamemode creative"); command(2, "gamerule doMobSpawning false"); command(2, "gamerule sendCommandFeedback false"); command(2, "time set 6000"); command(2, "gamerule doDaylightCycle false"); command(2, "weather clear"); command(2, "tp @s ~ 120 ~");
         server(40, com.james.realm.EtchTest::flat); server(4, com.james.realm.EtchTest::ult); server(80, com.james.realm.EtchTest::looks);
-        server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null)); server(2, p -> com.james.realm.EtchTest.nearby(p, 6, 0, 12, 150, 0)); look(2, 150, -10); shot(60, "u3");
-        server(2, com.james.realm.EtchTest.say("make:minecraft:diamond_pickaxe:1")); then(6, () -> mc.setScreen(null)); look(1, 153, -22); shot(90, "u6"); server(200, com.james.realm.EtchTest::rush); server(60, com.james.realm.EtchTest::state);
-        server(20, com.james.realm.EtchTest.say("rift:minecraft:the_nether")); then(6, () -> mc.setScreen(null)); shot(120, "r0"); server(2, com.james.realm.EtchTest::rush); shot(34, "r1"); shot(30, "r2"); shot(34, "r3"); shot(24, "r4"); shot(30, "r5"); shot(40, "r6");
-        server(80, com.james.realm.EtchTest::rift); server(60, com.james.realm.EtchTest::where); look(2, 90, 0); shot(30, "r7"); server(2, com.james.realm.EtchTest::where);
+        server(2, com.james.realm.EtchTest.say("wake")); then(10, () -> mc.setScreen(null)); server(2, p -> com.james.realm.EtchTest.nearby(p, 0, 5, 13, 180, 0)); look(2, 180, -8);
+        server(2, com.james.realm.EtchTest.say("make:minecraft:diamond_pickaxe:1")); then(6, () -> mc.setScreen(null)); look(1, 180, -8); server(100, com.james.realm.EtchTest::half); shot(30, "u6"); server(20, com.james.realm.EtchTest::rush); server(60, com.james.realm.EtchTest::state);
+        server(20, com.james.realm.EtchTest.say("rift:minecraft:the_nether")); then(6, () -> mc.setScreen(null)); shot(120, "r0"); server(2, com.james.realm.EtchTest::rush); shot(140, "r4"); shot(30, "r5"); shot(40, "r6"); shot(30, "r8");
+        server(60, com.james.realm.EtchTest::rift); server(60, com.james.realm.EtchTest::where); look(2, 90, 0); shot(30, "r7"); server(2, com.james.realm.EtchTest::where);
         command(2, "execute in minecraft:overworld run tp @s 0 100 0"); server(40, com.james.realm.EtchTest::where);
+
+        server(20, com.james.realm.EtchTest::glove); shot(30, "k0"); server(2, com.james.realm.EtchTest::sleep);
     }
 
     private static void key(int delay, boolean down) { then(delay, () -> Minecraft.getInstance().options.keyShift.setDown(down)); }
