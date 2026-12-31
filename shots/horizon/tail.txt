@@ -1,0 +1,477 @@
+emoval] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Towns.java:406: error: cannot find symbol
+                for (var e : mine.entrySet()) { BlockPos p = e.getKey(); if (e.getValue() == null) { Mines.treasure(l, p, c.random()); continue; } if (l.isOutsideBuildHeight(p)) continue; l.setBlock(p, e.getValue(), 2 | 16); if (e.getValue().is(Blocks.BARREL) && l.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity b) b.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, net.minecraft.resources.ResourceLocation.withDefaultNamespace("chests/village/village_" + new String[]{"plains_house", "desert_house", "savanna_house", "snowy_house", "taiga_house", "fisher", "temple"}[t.folk])), c.random().nextLong()); String say = t.signs.get(p); if (say != null && l.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SignBlockEntity b) { String[] w = say.split(" "); var tx = new net.minecraft.world.level.block.entity.SignText(); for (int i = 0, n = w.length > 3 ? 0 : 1; i < w.length && n < 4; i++, n++) tx = tx.setMessage(n, Component.literal(w[i])); b.setText(tx.setColor(DyeColor.WHITE).setHasGlowingText(true), true); b.setWaxed(true); } }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+  symbol:   variable DyeColor
+  location: class Made
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:255: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:255: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                           ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                   ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", bus = EventBusSubscriber.Bus.MOD)
+                                          ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", bus = EventBusSubscriber.Bus.MOD)
+                                                                  ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                           ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                   ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                           ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                   ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                           ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                   ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:39: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:39: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:181: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:181: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                           ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                   ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:140: error: variable q is already defined in method render(PoseStack,MultiBufferSource,int,Villager,float,float,float,float,float,float)
+                    if (act.equals("carry") && !v.isBaby()) { pose.pushPose(); pose.translate(-.28, .3, -.78); pose.scale(.56f, .56f, .56f); pose.translate(0, 1, 0); pose.mulPose(Axis.XP.rotationDegrees(180)); pose.translate(0, 0, -1); int q = People.bits(v, 14) % 4; Minecraft.getInstance().getBlockRenderer().renderSingleBlock(new net.minecraft.world.level.block.Block[]{net.minecraft.world.level.block.Blocks.BARREL, net.minecraft.world.level.block.Blocks.HAY_BLOCK, net.minecraft.world.level.block.Blocks.PUMPKIN, net.minecraft.world.level.block.Blocks.MELON}[q].defaultBlockState(), pose, b, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY); pose.popPose(); return; }
+                                                                                                                                                                                                                                                ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                           ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                   ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:728: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:728: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                           ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                   ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:438: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:438: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:172: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:172: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:655: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:655: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                               ^
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                       ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 errors
+76 warnings
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798720442973.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/realmjame/realmjame/work/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  Note: Recompile with -Xlint:deprecation for details.
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Towns.java:406: error: cannot find symbol
+                  for (var e : mine.entrySet()) { BlockPos p = e.getKey(); if (e.getValue() == null) { Mines.treasure(l, p, c.random()); continue; } if (l.isOutsideBuildHeight(p)) continue; l.setBlock(p, e.getValue(), 2 | 16); if (e.getValue().is(Blocks.BARREL) && l.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity b) b.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, net.minecraft.resources.ResourceLocation.withDefaultNamespace("chests/village/village_" + new String[]{"plains_house", "desert_house", "savanna_house", "snowy_house", "taiga_house", "fisher", "temple"}[t.folk])), c.random().nextLong()); String say = t.signs.get(p); if (say != null && l.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SignBlockEntity b) { String[] w = say.split(" "); var tx = new net.minecraft.world.level.block.entity.SignText(); for (int i = 0, n = w.length > 3 ? 0 : 1; i < w.length && n < 4; i++, n++) tx = tx.setMessage(n, Component.literal(w[i])); b.setText(tx.setColor(DyeColor.WHITE).setHasGlowingText(true), true); b.setWaxed(true); } }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^
+    symbol:   variable DyeColor
+    location: class Made
+  Note: Some input files use or override a deprecated API.
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Visuals.java:212: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Visuals.java:212: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Client.java:256: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Client.java:256: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/ArmoryClient.java:129: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/ArmoryClient.java:129: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StationClient.java:317: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StationClient.java:317: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:255: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:255: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                             ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                     ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", bus = EventBusSubscriber.Bus.MOD)
+                                            ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", bus = EventBusSubscriber.Bus.MOD)
+                                                                    ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                             ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                     ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                             ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                     ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                             ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                     ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:39: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:39: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:181: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:181: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                             ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                     ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                             ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                     ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:728: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:728: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                             ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                     ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:438: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:438: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:172: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:172: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:655: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:655: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+      @EventBusSubscriber(modid = "jcraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                         ^
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:140: error: variable q is already defined in method render(PoseStack,MultiBufferSource,int,Villager,float,float,float,float,float,float)
+                      if (act.equals("carry") && !v.isBaby()) { pose.pushPose(); pose.translate(-.28, .3, -.78); pose.scale(.56f, .56f, .56f); pose.translate(0, 1, 0); pose.mulPose(Axis.XP.rotationDegrees(180)); pose.translate(0, 0, -1); int q = People.bits(v, 14) % 4; Minecraft.getInstance().getBlockRenderer().renderSingleBlock(new net.minecraft.world.level.block.Block[]{net.minecraft.world.level.block.Blocks.BARREL, net.minecraft.world.level.block.Blocks.HAY_BLOCK, net.minecraft.world.level.block.Blocks.PUMPKIN, net.minecraft.world.level.block.Blocks.MELON}[q].defaultBlockState(), pose, b, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY); pose.popPose(); return; }
+                                                                                                                                                                                                                                                  ^
+  2 errors
+  76 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 24s
+2 actionable tasks: 2 executed
