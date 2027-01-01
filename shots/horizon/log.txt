@@ -1,0 +1,305 @@
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Visuals.java:212: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Visuals.java:212: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Client.java:256: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Client.java:256: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/ArmoryClient.java:129: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/ArmoryClient.java:129: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StationClient.java:317: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StationClient.java:317: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/AirClient.java:189: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/AirClient.java:189: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:127: error: cannot find symbol
+  symbol:   variable ORES
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:128: error: cannot find symbol
+  symbol:   variable VEIN
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:129: error: cannot find symbol
+  symbol:   variable GLITCH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:175: error: cannot find symbol
+  symbol:   variable ORES
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:176: error: cannot find symbol
+  symbol:   variable HEART_CRYSTAL
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:184: error: cannot find symbol
+  symbol:   variable HEART_CRYSTAL
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:200: error: cannot find symbol
+  symbol:   variable TECH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:202: error: cannot find symbol
+  symbol:   variable VEIN
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:205: error: cannot find symbol
+  symbol:   variable VEIN
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:205: error: cannot find symbol
+  symbol:   variable TECH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:210: error: cannot find symbol
+  symbol:   variable TECH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:212: error: cannot find symbol
+  symbol:   variable ORES
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:313: error: cannot find symbol
+  symbol:   variable ORES
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:314: error: cannot find symbol
+  symbol:   variable TECH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:131: error: cannot find symbol
+  symbol:   variable VEIN
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:223: error: cannot find symbol
+  symbol:   variable VEIN
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:234: error: cannot find symbol
+  symbol:   variable VEIN
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:242: error: cannot find symbol
+  symbol:   variable ORES
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:252: error: cannot find symbol
+  symbol:   variable FLESH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:255: error: cannot find symbol
+  symbol:   variable HEART_CRYSTAL
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:289: error: cannot find symbol
+  symbol:   variable FLESH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:347: error: cannot find symbol
+  symbol:   variable ORES
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:276: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:276: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Guide.java:290: error: no suitable method found for add(String,Block,String,String,String,String,String,String,String,String,String,String,String,String,String,String,String)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Guide.java:291: error: no suitable method found for add(String,Block,String,String,String,String,String,String,String,String,String)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Guide.java:376: error: cannot find symbol
+  symbol:   variable ALL
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:40: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:40: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:176: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:176: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/LastHorizon.java:118: error: cannot find symbol
+  symbol:   method register(IEventBus)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/LastHorizon.java:169: error: cannot find symbol
+  symbol:   method tab(BuildCreativeModeTabContentsEvent)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:191: error: cannot find symbol
+  symbol:   method armour(ItemStack)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:201: error: cannot find symbol
+  symbol:   method armour(ItemStack)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:213: error: cannot find symbol
+  symbol:   method armour(ItemStack)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:218: error: cannot find symbol
+  symbol:   method armour(ItemStack)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:219: error: cannot find symbol
+  symbol:   method armour(ItemStack)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:220: error: cannot find symbol
+  symbol:   method armour(ItemStack)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:229: error: cannot find symbol
+  symbol:   method armour(ItemStack)
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:729: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:729: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DeepClient.java:163: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DeepClient.java:163: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PerilClient.java:118: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PerilClient.java:118: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WellClient.java:61: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WellClient.java:61: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Healing.java:90: error: cannot find symbol
+  symbol:   variable FLESH
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:432: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:432: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:173: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:173: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:659: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:659: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+/home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Guide.java:290: error: no suitable method found for add(String,Block,String,String,String,String,String,String,String,String,String,String,String,String,String,String,String)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Guide.java:291: error: no suitable method found for add(String,Block,String,String,String,String,String,String,String,String,String)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:127: error: cannot find symbol
+    symbol:   variable ORES
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:128: error: cannot find symbol
+    symbol:   variable VEIN
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:129: error: cannot find symbol
+    symbol:   variable GLITCH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:175: error: cannot find symbol
+    symbol:   variable ORES
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:176: error: cannot find symbol
+    symbol:   variable HEART_CRYSTAL
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:184: error: cannot find symbol
+    symbol:   variable HEART_CRYSTAL
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:200: error: cannot find symbol
+    symbol:   variable TECH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:202: error: cannot find symbol
+    symbol:   variable VEIN
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:205: error: cannot find symbol
+    symbol:   variable VEIN
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:205: error: cannot find symbol
+    symbol:   variable TECH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:210: error: cannot find symbol
+    symbol:   variable TECH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:212: error: cannot find symbol
+    symbol:   variable ORES
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:313: error: cannot find symbol
+    symbol:   variable ORES
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptGen.java:314: error: cannot find symbol
+    symbol:   variable TECH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:131: error: cannot find symbol
+    symbol:   variable VEIN
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:223: error: cannot find symbol
+    symbol:   variable VEIN
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:234: error: cannot find symbol
+    symbol:   variable VEIN
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:242: error: cannot find symbol
+    symbol:   variable ORES
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:252: error: cannot find symbol
+    symbol:   variable FLESH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:255: error: cannot find symbol
+    symbol:   variable HEART_CRYSTAL
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:289: error: cannot find symbol
+    symbol:   variable FLESH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Realms.java:347: error: cannot find symbol
+    symbol:   variable ORES
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Guide.java:376: error: cannot find symbol
+    symbol:   variable ALL
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Healing.java:90: error: cannot find symbol
+    symbol:   variable FLESH
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Visuals.java:212: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Visuals.java:212: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Client.java:256: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Client.java:256: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/ArmoryClient.java:129: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/ArmoryClient.java:129: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StationClient.java:317: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StationClient.java:317: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarShipClient.java:202: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/AirClient.java:189: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/AirClient.java:189: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:276: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Moves.java:276: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/MachineClient.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/TrinketLayer.java:34: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/HulkClient.java:392: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Reactor.java:285: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StormClient.java:48: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/FxClient.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PetClient.java:187: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/BeastClient.java:25: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/CreatureClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:40: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/StarsClient.java:40: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/VaultLayer.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:176: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/Skyfall.java:176: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/DestroyerClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/WornClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/realm/PeopleClient.java:201: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SunClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkylariaClient.java:242: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PlanetClient.java:160: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CritterClient.java:151: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:729: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ForeaClient.java:729: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/TempleClient.java:143: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DeepClient.java:163: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DeepClient.java:163: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/DuneClient.java:458: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CorruptClient.java:319: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/MobClient.java:29: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PerilClient.java:118: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/PerilClient.java:118: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyEffects.java:45: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WellClient.java:61: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WellClient.java:61: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/BirdCall.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/StoryClient.java:459: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/EmberClient.java:717: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:432: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/CosmosClient.java:432: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:173: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/WingsClient.java:173: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:659: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/SkyView.java:659: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/ShadowClient.java:405: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/LastHorizon.java:118: error: cannot find symbol
+    symbol:   method register(IEventBus)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/LastHorizon.java:169: error: cannot find symbol
+    symbol:   method tab(BuildCreativeModeTabContentsEvent)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:191: error: cannot find symbol
+    symbol:   method armour(ItemStack)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:201: error: cannot find symbol
+    symbol:   method armour(ItemStack)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:213: error: cannot find symbol
+    symbol:   method armour(ItemStack)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:218: error: cannot find symbol
+    symbol:   method armour(ItemStack)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:219: error: cannot find symbol
+    symbol:   method armour(ItemStack)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:220: error: cannot find symbol
+    symbol:   method armour(ItemStack)
+  /home/runner/work/realmjame/realmjame/work/src/main/java/com/james/horizon/Gear.java:229: error: cannot find symbol
+    symbol:   method armour(ItemStack)
+BUILD FAILED in 19s
