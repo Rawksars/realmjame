@@ -1,0 +1,484 @@
+he.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar)
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at net.neoforged.devlaunch.Main.main(Main.java:55) [DevLaunch-1.0.1.jar:?] {}
+[13:20:54] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/jcraft, mod/neoforge
+[13:20:54] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
+[13:20:54] [Worker-Main-2/WARN] [minecraft/SoundManager]: File lasthorizon:sounds/incursion.ogg does not exist, cannot add it to event lasthorizon:music.incursion
+[13:20:54] [Worker-Main-2/WARN] [minecraft/SoundManager]: File lasthorizon:sounds/climb.ogg does not exist, cannot add it to event lasthorizon:music.climb
+[13:20:54] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-15.1.05.hex, loading
+[13:20:55] [Worker-Main-2/WARN] [minecraft/SpriteLoader]: Texture jamesrealm:item/rough_onyx_gemstone with size 8x8 limits mip level from 4 to 3
+[13:20:59] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:20:59] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[13:20:59] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:207) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:74) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:130) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:44) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:86) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:55) [DevLaunch-1.0.1.jar:?] {}
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:20:59] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[13:21:00] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:21:00] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[13:21:03] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 1638 recipes
+[13:21:03] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1399 advancements
+[13:21:04] [Render thread/WARN] [co.ja.re.Armory/]: nothing called jamesrealm:nail to sell
+[13:21:05] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.1
+[13:21:05] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:21:31] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:31] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:32] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:39] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:40] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:40] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:21:41] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[13:21:41] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[13:21:42] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[13:21:42] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[13:21:42] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+[13:21:43] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[13:21:44] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[13:21:44] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[13:21:45] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[13:21:45] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:21:45] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 81%
+[13:21:45] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 14774 ms
+[13:21:45] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 12, from 10
+[13:21:45] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[13:21:47] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:18a22fa4] logged in with entity id 10 at (-395.5, 69.0, -58.5)
+[13:21:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[13:21:48] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[13:21:54] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2329ms or 46 ticks behind
+[13:21:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: The difficulty has been set to Peaceful]
+[13:21:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Set the time to 2000]
+[13:21:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The difficulty has been set to Peaceful
+[13:21:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the time to 2000
+[13:21:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Set the weather to clear]
+[13:21:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Gamerule doDaylightCycle is now set to: false]
+[13:21:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Gamerule sendCommandFeedback is now set to: false]
+[13:21:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the weather to clear
+[13:21:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doDaylightCycle is now set to: false
+SHOT TRIAL village took 0 ms Far Willowby houses 30 open true at -675 71 -190 folk 0 blocks 34640
+SHOT TRIAL STUCK
+SHOT TRIAL == IO-Worker-8
+SHOT TRIAL .. -120 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -120 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -120 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -120 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -120 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -120 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -120 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -120 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -120 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -120 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -120 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == worldgen
+SHOT TRIAL .. 950 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 950 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+SHOT TRIAL .. 950 103 java.base@21.0.13.1/java.util.concurrent.CompletableFuture$Signaller.block(CompletableFuture.java:1864)
+SHOT TRIAL .. 950 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.compensatedBlock(ForkJoinPool.java:3740)
+SHOT TRIAL .. 950 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3723)
+SHOT TRIAL .. 950 106 java.base@21.0.13.1/java.util.concurrent.CompletableFuture.waitingGet(CompletableFuture.java:1898)
+SHOT TRIAL .. 950 107 java.base@21.0.13.1/java.util.concurrent.CompletableFuture.join(CompletableFuture.java:2117)
+SHOT TRIAL .. 950 108 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:138)
+SHOT TRIAL .. 950 109 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:202)
+SHOT TRIAL .. 950 110 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:134)
+SHOT TRIAL .. 950 111 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.getStructureGeneratingAt(ChunkGenerator.java:301)
+SHOT TRIAL .. 950 112 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.getNearestGeneratedStructure(ChunkGenerator.java:274)
+SHOT TRIAL .. 950 113 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.findNearestMapStructure(ChunkGenerator.java:186)
+SHOT TRIAL .. 950 114 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.findNearestMapStructure(ServerLevel.java:1320)
+SHOT TRIAL .. 950 115 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.VillagerTrades$TreasureMapForEmeralds.getOffer(VillagerTrades.java:1831)
+SHOT TRIAL .. 950 116 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.addOffersFromItemListings(AbstractVillager.java:238)
+SHOT TRIAL .. 950 117 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.Villager.updateTrades(Villager.java:875)
+SHOT TRIAL .. 950 118 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.getOffers(AbstractVillager.java:107)
+SHOT TRIAL .. 950 119 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.addAdditionalSaveData(AbstractVillager.java:165)
+SHOT TRIAL .. 950 120 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.Villager.addAdditionalSaveData(Villager.java:508)
+SHOT TRIAL .. 950 121 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.saveWithoutId(Entity.java:1723)
+SHOT TRIAL .. 950 122 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.saveAsPassenger(Entity.java:1651)
+SHOT TRIAL == IO-Worker-4
+SHOT TRIAL .. -124 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -124 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -124 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -124 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -124 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -124 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -124 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -124 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -124 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -124 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -124 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == Thread-15
+SHOT TRIAL .. 111 101 java.base@21.0.13.1/java.lang.Thread.dumpThreads(Native Method)
+SHOT TRIAL .. 111 102 java.base@21.0.13.1/java.lang.Thread.getAllStackTraces(Thread.java:2522)
+SHOT TRIAL .. 111 103 TRANSFORMER/jcraft@1.54.0/com.james.realm.SpaceTest.lambda$dump$10(SpaceTest.java:32)
+SHOT TRIAL .. 111 104 TRANSFORMER/jcraft@1.54.0/com.james.realm.SpaceTest$$Lambda/0x00007f8db16ebc70.run(Unknown Source)
+SHOT TRIAL .. 111 105 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. 111 106 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == Worker-Main-3
+SHOT TRIAL .. 118 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 118 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkUntil(LockSupport.java:449)
+SHOT TRIAL .. 118 103 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1891)
+SHOT TRIAL .. 118 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1809)
+SHOT TRIAL .. 118 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+SHOT TRIAL == IO-Worker-6
+SHOT TRIAL .. -122 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -122 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -122 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -122 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -122 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -122 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -122 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -122 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -122 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -122 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -122 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == IO-Worker-1
+SHOT TRIAL .. -127 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -127 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -127 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -127 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -127 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -127 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -127 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -127 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -127 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -127 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -127 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == IO-Worker-2
+SHOT TRIAL .. -126 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -126 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -126 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -126 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -126 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -126 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -126 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -126 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -126 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -126 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -126 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == Worker-Main-1
+SHOT TRIAL .. 116 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 116 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+SHOT TRIAL .. 116 103 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1893)
+SHOT TRIAL .. 116 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1809)
+SHOT TRIAL .. 116 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+SHOT TRIAL == Server thread
+SHOT TRIAL .. 103 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 103 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+SHOT TRIAL .. 103 103 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.waitForTasks(BlockableEventLoop.java:143)
+SHOT TRIAL .. 103 104 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:133)
+SHOT TRIAL .. 103 105 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:533)
+SHOT TRIAL .. 103 106 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:159)
+SHOT TRIAL .. 103 107 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.lambda$getChunk$0(ServerChunkCache.java:138)
+SHOT TRIAL .. 103 108 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$$Lambda/0x00007f8db17392a0.get(Unknown Source)
+SHOT TRIAL .. 103 109 java.base@21.0.13.1/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+SHOT TRIAL .. 103 110 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148)
+SHOT TRIAL .. 103 111 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:559)
+SHOT TRIAL .. 103 112 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122)
+SHOT TRIAL .. 103 113 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:568)
+SHOT TRIAL .. 103 114 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:132)
+SHOT TRIAL .. 103 115 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:533)
+SHOT TRIAL .. 103 116 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:159)
+SHOT TRIAL .. 103 117 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:202)
+SHOT TRIAL .. 103 118 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:134)
+SHOT TRIAL .. 103 119 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:196)
+SHOT TRIAL .. 103 120 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getBlockState(Level.java:382)
+SHOT TRIAL .. 103 121 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.lambda$isInWall$8(Entity.java:1909)
+SHOT TRIAL .. 103 122 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity$$Lambda/0x00007f8db1633cc8.test(Unknown Source)
+SHOT TRIAL STUCK
+SHOT TRIAL == IO-Worker-8
+SHOT TRIAL .. -120 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -120 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -120 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -120 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -120 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -120 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -120 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -120 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -120 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -120 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -120 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == worldgen
+SHOT TRIAL .. 950 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 950 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+SHOT TRIAL .. 950 103 java.base@21.0.13.1/java.util.concurrent.CompletableFuture$Signaller.block(CompletableFuture.java:1864)
+SHOT TRIAL .. 950 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.compensatedBlock(ForkJoinPool.java:3740)
+SHOT TRIAL .. 950 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3723)
+SHOT TRIAL .. 950 106 java.base@21.0.13.1/java.util.concurrent.CompletableFuture.waitingGet(CompletableFuture.java:1898)
+SHOT TRIAL .. 950 107 java.base@21.0.13.1/java.util.concurrent.CompletableFuture.join(CompletableFuture.java:2117)
+SHOT TRIAL .. 950 108 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:138)
+SHOT TRIAL .. 950 109 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:202)
+SHOT TRIAL .. 950 110 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:134)
+SHOT TRIAL .. 950 111 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.getStructureGeneratingAt(ChunkGenerator.java:301)
+SHOT TRIAL .. 950 112 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.getNearestGeneratedStructure(ChunkGenerator.java:274)
+SHOT TRIAL .. 950 113 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.findNearestMapStructure(ChunkGenerator.java:186)
+SHOT TRIAL .. 950 114 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.findNearestMapStructure(ServerLevel.java:1320)
+SHOT TRIAL .. 950 115 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.VillagerTrades$TreasureMapForEmeralds.getOffer(VillagerTrades.java:1831)
+SHOT TRIAL .. 950 116 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.addOffersFromItemListings(AbstractVillager.java:238)
+SHOT TRIAL .. 950 117 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.Villager.updateTrades(Villager.java:875)
+SHOT TRIAL .. 950 118 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.getOffers(AbstractVillager.java:107)
+SHOT TRIAL .. 950 119 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.addAdditionalSaveData(AbstractVillager.java:165)
+SHOT TRIAL .. 950 120 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.Villager.addAdditionalSaveData(Villager.java:508)
+SHOT TRIAL .. 950 121 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.saveWithoutId(Entity.java:1723)
+SHOT TRIAL .. 950 122 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.saveAsPassenger(Entity.java:1651)
+SHOT TRIAL == IO-Worker-4
+SHOT TRIAL .. -124 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -124 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -124 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -124 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -124 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -124 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -124 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -124 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -124 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -124 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -124 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == Thread-15
+SHOT TRIAL .. 111 101 java.base@21.0.13.1/java.lang.Thread.dumpThreads(Native Method)
+SHOT TRIAL .. 111 102 java.base@21.0.13.1/java.lang.Thread.getAllStackTraces(Thread.java:2522)
+SHOT TRIAL .. 111 103 TRANSFORMER/jcraft@1.54.0/com.james.realm.SpaceTest.lambda$dump$10(SpaceTest.java:32)
+SHOT TRIAL .. 111 104 TRANSFORMER/jcraft@1.54.0/com.james.realm.SpaceTest$$Lambda/0x00007f8db16ebc70.run(Unknown Source)
+SHOT TRIAL .. 111 105 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. 111 106 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == Worker-Main-3
+SHOT TRIAL .. 118 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 118 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkUntil(LockSupport.java:449)
+SHOT TRIAL .. 118 103 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1891)
+SHOT TRIAL .. 118 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1809)
+SHOT TRIAL .. 118 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+SHOT TRIAL == IO-Worker-6
+SHOT TRIAL .. -122 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -122 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -122 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -122 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -122 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -122 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -122 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -122 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -122 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -122 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -122 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == IO-Worker-1
+SHOT TRIAL .. -127 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -127 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -127 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -127 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -127 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -127 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -127 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -127 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -127 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -127 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -127 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == IO-Worker-2
+SHOT TRIAL .. -126 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -126 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -126 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -126 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -126 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -126 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -126 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -126 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -126 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -126 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -126 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == Worker-Main-1
+SHOT TRIAL .. 116 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 116 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+SHOT TRIAL .. 116 103 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1893)
+SHOT TRIAL .. 116 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1809)
+SHOT TRIAL .. 116 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+SHOT TRIAL == Server thread
+SHOT TRIAL .. 103 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 103 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+SHOT TRIAL .. 103 103 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.waitForTasks(BlockableEventLoop.java:143)
+SHOT TRIAL .. 103 104 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:133)
+SHOT TRIAL .. 103 105 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:533)
+SHOT TRIAL .. 103 106 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:159)
+SHOT TRIAL .. 103 107 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.lambda$getChunk$0(ServerChunkCache.java:138)
+SHOT TRIAL .. 103 108 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$$Lambda/0x00007f8db17392a0.get(Unknown Source)
+SHOT TRIAL .. 103 109 java.base@21.0.13.1/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+SHOT TRIAL .. 103 110 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148)
+SHOT TRIAL .. 103 111 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:559)
+SHOT TRIAL .. 103 112 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122)
+SHOT TRIAL .. 103 113 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:568)
+SHOT TRIAL .. 103 114 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:132)
+SHOT TRIAL .. 103 115 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:533)
+SHOT TRIAL .. 103 116 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:159)
+SHOT TRIAL .. 103 117 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:202)
+SHOT TRIAL .. 103 118 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:134)
+SHOT TRIAL .. 103 119 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:196)
+SHOT TRIAL .. 103 120 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getBlockState(Level.java:382)
+SHOT TRIAL .. 103 121 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.lambda$isInWall$8(Entity.java:1909)
+SHOT TRIAL .. 103 122 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity$$Lambda/0x00007f8db1633cc8.test(Unknown Source)
+SHOT TRIAL STUCK
+SHOT TRIAL == worldgen
+SHOT TRIAL .. 950 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 950 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+SHOT TRIAL .. 950 103 java.base@21.0.13.1/java.util.concurrent.CompletableFuture$Signaller.block(CompletableFuture.java:1864)
+SHOT TRIAL .. 950 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.compensatedBlock(ForkJoinPool.java:3740)
+SHOT TRIAL .. 950 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3723)
+SHOT TRIAL .. 950 106 java.base@21.0.13.1/java.util.concurrent.CompletableFuture.waitingGet(CompletableFuture.java:1898)
+SHOT TRIAL .. 950 107 java.base@21.0.13.1/java.util.concurrent.CompletableFuture.join(CompletableFuture.java:2117)
+SHOT TRIAL .. 950 108 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:138)
+SHOT TRIAL .. 950 109 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:202)
+SHOT TRIAL .. 950 110 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:134)
+SHOT TRIAL .. 950 111 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.getStructureGeneratingAt(ChunkGenerator.java:301)
+SHOT TRIAL .. 950 112 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.getNearestGeneratedStructure(ChunkGenerator.java:274)
+SHOT TRIAL .. 950 113 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.ChunkGenerator.findNearestMapStructure(ChunkGenerator.java:186)
+SHOT TRIAL .. 950 114 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.findNearestMapStructure(ServerLevel.java:1320)
+SHOT TRIAL .. 950 115 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.VillagerTrades$TreasureMapForEmeralds.getOffer(VillagerTrades.java:1831)
+SHOT TRIAL .. 950 116 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.addOffersFromItemListings(AbstractVillager.java:238)
+SHOT TRIAL .. 950 117 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.Villager.updateTrades(Villager.java:875)
+SHOT TRIAL .. 950 118 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.getOffers(AbstractVillager.java:107)
+SHOT TRIAL .. 950 119 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.AbstractVillager.addAdditionalSaveData(AbstractVillager.java:165)
+SHOT TRIAL .. 950 120 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.npc.Villager.addAdditionalSaveData(Villager.java:508)
+SHOT TRIAL .. 950 121 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.saveWithoutId(Entity.java:1723)
+SHOT TRIAL .. 950 122 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.saveAsPassenger(Entity.java:1651)
+SHOT TRIAL == IO-Worker-6
+SHOT TRIAL .. -122 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. -122 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:410)
+SHOT TRIAL .. -122 103 java.base@21.0.13.1/java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:452)
+SHOT TRIAL .. -122 104 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+SHOT TRIAL .. -122 105 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+SHOT TRIAL .. -122 106 java.base@21.0.13.1/java.util.concurrent.SynchronousQueue.poll(SynchronousQueue.java:338)
+SHOT TRIAL .. -122 107 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1069)
+SHOT TRIAL .. -122 108 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+SHOT TRIAL .. -122 109 java.base@21.0.13.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+SHOT TRIAL .. -122 110 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. -122 111 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
+SHOT TRIAL == Worker-Main-1
+SHOT TRIAL .. 116 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 116 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkUntil(LockSupport.java:449)
+SHOT TRIAL .. 116 103 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1891)
+SHOT TRIAL .. 116 104 java.base@21.0.13.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1809)
+SHOT TRIAL .. 116 105 java.base@21.0.13.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+SHOT TRIAL == Server thread
+SHOT TRIAL .. 103 101 java.base@21.0.13.1/jdk.internal.misc.Unsafe.park(Native Method)
+SHOT TRIAL .. 103 102 java.base@21.0.13.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+SHOT TRIAL .. 103 103 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.waitForTasks(BlockableEventLoop.java:143)
+SHOT TRIAL .. 103 104 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:133)
+SHOT TRIAL .. 103 105 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:533)
+SHOT TRIAL .. 103 106 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:159)
+SHOT TRIAL .. 103 107 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.lambda$getChunk$0(ServerChunkCache.java:138)
+SHOT TRIAL .. 103 108 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$$Lambda/0x00007f8db17392a0.get(Unknown Source)
+SHOT TRIAL .. 103 109 java.base@21.0.13.1/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+SHOT TRIAL .. 103 110 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148)
+SHOT TRIAL .. 103 111 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:559)
+SHOT TRIAL .. 103 112 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122)
+SHOT TRIAL .. 103 113 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:568)
+SHOT TRIAL .. 103 114 TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:132)
+SHOT TRIAL .. 103 115 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:533)
+SHOT TRIAL .. 103 116 TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java:159)
+SHOT TRIAL .. 103 117 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:202)
+SHOT TRIAL .. 103 118 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:134)
+SHOT TRIAL .. 103 119 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getChunk(Level.java:196)
+SHOT TRIAL .. 103 120 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.getBlockState(Level.java:382)
+SHOT TRIAL .. 103 121 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.lambda$isInWall$8(Entity.java:1909)
+SHOT TRIAL .. 103 122 TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity$$Lambda/0x00007f8db1633cc8.test(Unknown Source)
+SHOT TRIAL == Thread-15
+SHOT TRIAL .. 111 101 java.base@21.0.13.1/java.lang.Thread.dumpThreads(Native Method)
+SHOT TRIAL .. 111 102 java.base@21.0.13.1/java.lang.Thread.getAllStackTraces(Thread.java:2522)
+SHOT TRIAL .. 111 103 TRANSFORMER/jcraft@1.54.0/com.james.realm.SpaceTest.lambda$dump$10(SpaceTest.java:32)
+SHOT TRIAL .. 111 104 TRANSFORMER/jcraft@1.54.0/com.james.realm.SpaceTest$$Lambda/0x00007f8db16ebc70.run(Unknown Source)
+SHOT TRIAL .. 111 105 java.base@21.0.13.1/java.lang.Thread.runWith(Thread.java:1596)
+SHOT TRIAL .. 111 106 java.base@21.0.13.1/java.lang.Thread.run(Thread.java:1583)
